@@ -9,12 +9,14 @@
 /* Begin PBXBuildFile section */
 		2A84570B2FE9A6F4003CF308 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2A8457082FE9A6F4003CF308 /* Assets.xcassets */; };
 		2A84570C2FE9A6F4003CF308 /* AquilesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A8456F52FE9A6F4003CF308 /* AquilesApp.swift */; };
+		2A8458162FEB070B003CF308 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A8458152FEB070B003CF308 /* AppDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		2A8456F52FE9A6F4003CF308 /* AquilesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AquilesApp.swift; sourceTree = "<group>"; };
 		2A8457082FE9A6F4003CF308 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2A8457162FE9CCA3003CF308 /* Aquiles.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aquiles.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2A8458152FEB070B003CF308 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -22,6 +24,28 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				"History+Ext.swift",
+			);
+			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
+		};
+		2A8458122FEAFE54003CF308 /* Exceptions for "Screens" folder in "Aquiles" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				AppView.swift,
+				Categories/CategoriesView.swift,
+				Categories/CategoriesViewModel.swift,
+				Favorites/FavoritesView.swift,
+				Favorites/FavoritesViewModel.swift,
+				FloatingPanel/PanelContentView.swift,
+				Onboard/OnboardView.swift,
+				Onboard/OnboardViewModel.swift,
+				Recommended/RecommendedView.swift,
+				Recommended/RecommendedViewModel.swift,
+				Search/SearchView.swift,
+				Search/SearchViewModel.swift,
+				Settings/SettingsView.swift,
+				Settings/SettingsViewModel.swift,
+				Shortcut/ShortcutView.swift,
+				Shortcut/ShortcutViewModel.swift,
 			);
 			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
 		};
@@ -101,6 +125,29 @@
 			path = Extensions;
 			sourceTree = "<group>";
 		};
+		2A8457EB2FEAFE47003CF308 /* Screens */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				2A8458122FEAFE54003CF308 /* Exceptions for "Screens" folder in "Aquiles" target */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		2A8457EC2FEAFE4E003CF308 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		2A8458182FEB097F003CF308 /* MenuBar */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MenuBar;
+			sourceTree = "<group>";
+		};
+		2A8458192FEB0988003CF308 /* FloatingPanel */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FloatingPanel;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -126,6 +173,7 @@
 			isa = PBXGroup;
 			children = (
 				2A8456F52FE9A6F4003CF308 /* AquilesApp.swift */,
+				2A8458152FEB070B003CF308 /* AppDelegate.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -151,13 +199,8 @@
 		2A8457062FE9A6F4003CF308 /* Presentation */ = {
 			isa = PBXGroup;
 			children = (
-				2A84571C2FE9D22B003CF308 /* FloatingPanel */,
-				2A84571A2FE9D22B003CF308 /* Categories */,
-				2A84571B2FE9D22B003CF308 /* Onboard */,
-				2A8457182FE9D22B003CF308 /* Recommended */,
-				2A84571D2FE9D22B003CF308 /* Search */,
-				2A84571E2FE9D22B003CF308 /* Settings */,
-				2A8457192FE9D22B003CF308 /* Shortcut */,
+				2A8457EC2FEAFE4E003CF308 /* Shared */,
+				2A8457EB2FEAFE47003CF308 /* Screens */,
 			);
 			path = Presentation;
 			sourceTree = "<group>";
@@ -178,6 +221,7 @@
 				2A8457112FE9A78D003CF308 /* Resources */,
 				2A8456F62FE9A6F4003CF308 /* App */,
 				2A8457072FE9A6F4003CF308 /* Util */,
+				2A8458172FEB096E003CF308 /* Infra */,
 				2A8456FE2FE9A6F4003CF308 /* Domain */,
 				2A8456FA2FE9A6F4003CF308 /* Data */,
 				2A8457062FE9A6F4003CF308 /* Presentation */,
@@ -191,6 +235,15 @@
 				2A8457082FE9A6F4003CF308 /* Assets.xcassets */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		2A8458172FEB096E003CF308 /* Infra */ = {
+			isa = PBXGroup;
+			children = (
+				2A8458192FEB0988003CF308 /* FloatingPanel */,
+				2A8458182FEB097F003CF308 /* MenuBar */,
+			);
+			path = Infra;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -211,6 +264,8 @@
 			fileSystemSynchronizedGroups = (
 				2A8457202FE9D237003CF308 /* Entities */,
 				2A8457252FE9D23B003CF308 /* Models */,
+				2A8458182FEB097F003CF308 /* MenuBar */,
+				2A8458192FEB0988003CF308 /* FloatingPanel */,
 			);
 			name = Aquiles;
 			packageProductDependencies = (
@@ -269,6 +324,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2A8458162FEB070B003CF308 /* AppDelegate.swift in Sources */,
 				2A84570C2FE9A6F4003CF308 /* AquilesApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
