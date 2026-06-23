@@ -8,5 +8,11 @@
 import Foundation
 
 protocol AppSettingsRepositoryProtocol {
+    
+    func fetch() -> AppSettings?
+    
+    func save(_ settings: AppSettings)
+    
+    func markOnboardingDone()
 
 }

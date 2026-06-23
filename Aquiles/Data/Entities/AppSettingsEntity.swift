@@ -8,4 +8,20 @@
 import Foundation
 import SwiftData
 
+@Model
+final class AppSettingsEntity: Identifiable {
+    
+    @Attribute(.unique) var id: UUID
+    var menuBarIconStyle: String
+    var launchAtLogin: Bool
+    var onBoardingDone: Bool = false
+    
+    init(id: UUID, menuBarIconStyle: String, launchAtLogin: Bool, onBoardingDone: Bool = false) {
+        self.id = id
+        self.menuBarIconStyle = menuBarIconStyle
+        self.launchAtLogin = launchAtLogin
+        self.onBoardingDone = onBoardingDone
+    }
+}
+
 
