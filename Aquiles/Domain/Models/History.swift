@@ -7,4 +7,9 @@
 
 import Foundation
 
+struct History: Codable {
+    var id: UUID
+    var query: String
+    var searchedAt: String
+}
 
