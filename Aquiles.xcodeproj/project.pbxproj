@@ -271,14 +271,14 @@
 			path = Presentation;
 			sourceTree = "<group>";
 		};
-		2A8457072FE9A6F4003CF308 /* Shared */ = {
+		2A8457072FE9A6F4003CF308 /* Util */ = {
 			isa = PBXGroup;
 			children = (
 				2A8457272FE9D23E003CF308 /* Formatters */,
 				2A8457292FE9D23E003CF308 /* Extensions */,
 				2A8457282FE9D23E003CF308 /* Helpers */,
 			);
-			path = Shared;
+			path = Util;
 			sourceTree = "<group>";
 		};
 		2A84570A2FE9A6F4003CF308 /* Aquiles */ = {
@@ -286,7 +286,7 @@
 			children = (
 				2A8457112FE9A78D003CF308 /* Resources */,
 				2A8456F62FE9A6F4003CF308 /* App */,
-				2A8457072FE9A6F4003CF308 /* Shared */,
+				2A8457072FE9A6F4003CF308 /* Util */,
 				2A8456FE2FE9A6F4003CF308 /* Domain */,
 				2A8456FA2FE9A6F4003CF308 /* Data */,
 				2A8457062FE9A6F4003CF308 /* Presentation */,
