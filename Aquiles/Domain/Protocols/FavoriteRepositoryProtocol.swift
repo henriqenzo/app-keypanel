@@ -12,7 +12,7 @@ protocol FavoriteRepositoryProtocol {
     func fetchFavorites() throws -> [Shortcut]
     
     // Inverte o favorito de um atalho: se era true vira false, e vice-versa
-    func toggleFavorite(shortcutId: UUID) -> Void
+    func toggleFavorite(shortcutId: UUID) throws -> Void
     
     // Retorna true se o atalho for favorito, false se não for
     func isFavorited(shortcutId: UUID) throws -> Bool
