@@ -6,9 +6,9 @@
 //
 
 import Foundation
+import SwiftData
 
 final class CategoryRepository: CategoryRepositoryProtocol {
-    
     
     private let modelContext: ModelContext
     

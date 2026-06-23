@@ -20,10 +20,35 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		E72A1B0F2FEB00AC00BB1BCF /* Exceptions for "Extensions" folder in "Aquiles" target */ = {
+		2A84575B2FEAA927003CF308 /* Exceptions for "Repositories" folder in "Aquiles" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				"History+Ext.swift",
+				AppSettingsRepository.swift,
+				CategoryRepository.swift,
+				FavoriteRepository.swift,
+				HistoryRepository.swift,
+				ShortcutRepository.swift,
+				WidgetTipRepository.swift,
+			);
+			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
+		};
+		2A84575F2FEAA95D003CF308 /* Exceptions for "Protocols" folder in "Aquiles" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				AppSettingsRepositoryProtocol.swift,
+				CategoryRepositoryProtocol.swift,
+				FavoriteRepositoryProtocol.swift,
+				HistoryRepositoryProtocol.swift,
+				ShortcutRepositoryProtocol.swift,
+				WidgetTipRepositoryProtocol.swift,
+			);
+			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
+		};
+		2A8457742FEAB1D4003CF308 /* Exceptions for "Extensions" folder in "Aquiles" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"Category+Ext.swift",
+				"Shortcut+Ext.swift",
 			);
 			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
 		};
@@ -52,41 +77,6 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		2A8457182FE9D22B003CF308 /* Recommended */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Recommended;
-			sourceTree = "<group>";
-		};
-		2A8457192FE9D22B003CF308 /* Shortcut */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Shortcut;
-			sourceTree = "<group>";
-		};
-		2A84571A2FE9D22B003CF308 /* Categories */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Categories;
-			sourceTree = "<group>";
-		};
-		2A84571B2FE9D22B003CF308 /* Onboard */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Onboard;
-			sourceTree = "<group>";
-		};
-		2A84571C2FE9D22B003CF308 /* FloatingPanel */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = FloatingPanel;
-			sourceTree = "<group>";
-		};
-		2A84571D2FE9D22B003CF308 /* Search */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Search;
-			sourceTree = "<group>";
-		};
-		2A84571E2FE9D22B003CF308 /* Settings */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Settings;
-			sourceTree = "<group>";
-		};
 		2A8457202FE9D237003CF308 /* Entities */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Entities;
@@ -94,11 +84,17 @@
 		};
 		2A8457222FE9D237003CF308 /* Repositories */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				2A84575B2FEAA927003CF308 /* Exceptions for "Repositories" folder in "Aquiles" target */,
+			);
 			path = Repositories;
 			sourceTree = "<group>";
 		};
 		2A8457232FE9D23B003CF308 /* Protocols */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				2A84575F2FEAA95D003CF308 /* Exceptions for "Protocols" folder in "Aquiles" target */,
+			);
 			path = Protocols;
 			sourceTree = "<group>";
 		};
@@ -120,7 +116,7 @@
 		2A8457292FE9D23E003CF308 /* Extensions */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				E72A1B0F2FEB00AC00BB1BCF /* Exceptions for "Extensions" folder in "Aquiles" target */,
+				2A8457742FEAB1D4003CF308 /* Exceptions for "Extensions" folder in "Aquiles" target */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
