@@ -17,7 +17,7 @@ extension ShortcutEntity {
             shortcutDescription: self.shortcutDescription,
             searchTerms: self.searchTerms,
             favorited: self.favorited,
-            favorited_at: self.favorited_at
+            favoritedAt: self.favoritedAt
         )
     }
 }
@@ -32,7 +32,7 @@ extension Shortcut {
             shortcutDescription: self.shortcutDescription,
             searchTerms: self.searchTerms,
             favorited: self.favorited,
-            favorited_at: self.favorited_at
+            favoritedAt: self.favoritedAt
         )
     }
 }
