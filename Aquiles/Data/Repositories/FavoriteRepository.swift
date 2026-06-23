@@ -8,6 +8,7 @@
 import Foundation
 import SwiftData
 
+
 final class FavoriteRepository: FavoriteRepositoryProtocol {
     
     //O modelcontext é o que faz a conexão com o banco em SwiftData
@@ -22,7 +23,7 @@ final class FavoriteRepository: FavoriteRepositoryProtocol {
         
         //Crie um filtro #Predicated  que é aplicado ao SwiftData antes de buscar no BD
         //Esse filtro é aplicado na entidade Shortcut
-        let predicate = #Predicate<Shortcut>{ shortcut in
+        let predicate = #Predicate<ShortcutEntity>{ shortcut in
             //só deixa filtrar os objetos do tipo shortcut que tem o atributo favorited true
             shortcut.favorited == true
         }
@@ -32,7 +33,7 @@ final class FavoriteRepository: FavoriteRepositoryProtocol {
         //FetchDescriptor: faz uma busca no banco de dados
         //<Shortcut>: faz a busca de itens do tipo Shortcut
         //predicate: aplica essa filtro na busca
-        var descriptor = FetchDescriptor<Shortcut>(predicate: predicate)
+        var descriptor = FetchDescriptor<ShortcutEntity>(predicate: predicate)
         
         //SortDescriptor: ordene por
         //\. é o KeyPath: uma forma do Swift apontar pra um campo específico do objeto. Lê como: "o campo favoritedAt do Shortcut
@@ -43,18 +44,21 @@ final class FavoriteRepository: FavoriteRepositoryProtocol {
         //context: conexão com o BD
         //fetch(descriptor): execute esse pedido
         //try: como o BD pode falhar temos que usar o try
-        return try modelContext.fetch(descriptor)
+        let entities = try modelContext.fetch(descriptor)
+        
+        //Mapeia [ShortcutEntity] para [Shortcut] usando sua extensão .toDomain()
+        return entities.map { $0.toDomain() }
     }
     
     // Inverte o favorito de um atalho: se era true vira false, e vice-versa
     func toggleFavorite(shortcutId: UUID) throws -> Void{
         //Encontrando o atalho pelo ID
-        let predicate = #Predicate<Shortcut>{ shortcut in
+        let predicate = #Predicate<ShortcutEntity>{ shortcut in
             //Filtra no banco o atalho que tem esse ID específico
             shortcut.id == shortcutId
         }
         
-        let descriptor = FetchDescriptor<Shortcut>(predicate: predicate)
+        let descriptor = FetchDescriptor<ShortcutEntity>(predicate: predicate)
         let results = try modelContext.fetch(descriptor)
         
         //Pegamos o primeiro resultado, como o id é único só há um
@@ -80,12 +84,12 @@ final class FavoriteRepository: FavoriteRepositoryProtocol {
     
     // Retorna true se o atalho for favorito, false se não for
     func isFavorited(shortcutId: UUID) throws -> Bool{
-        let predicate = #Predicate<Shortcut>{ shortcut in
+        let predicate = #Predicate<ShortcutEntity>{ shortcut in
             //Filtra no banco o atalho que tem esse ID específico
             shortcut.id == shortcutId
         }
         
-        let descriptor = FetchDescriptor<Shortcut>(predicate: predicate)
+        let descriptor = FetchDescriptor<ShortcutEntity>(predicate: predicate)
         
         let results = try modelContext.fetch(descriptor)
         
