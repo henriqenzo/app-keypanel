@@ -17,6 +17,16 @@
 		2A8457162FE9CCA3003CF308 /* Aquiles.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aquiles.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		E72A1B0F2FEB00AC00BB1BCF /* Exceptions for "Extensions" folder in "Aquiles" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"History+Ext.swift",
+			);
+			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		2A8457182FE9D22B003CF308 /* Recommended */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
@@ -85,6 +95,9 @@
 		};
 		2A8457292FE9D23E003CF308 /* Extensions */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E72A1B0F2FEB00AC00BB1BCF /* Exceptions for "Extensions" folder in "Aquiles" target */,
+			);
 			path = Extensions;
 			sourceTree = "<group>";
 		};

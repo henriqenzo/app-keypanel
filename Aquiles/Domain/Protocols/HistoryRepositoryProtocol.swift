@@ -8,5 +8,7 @@
 import Foundation
 
 protocol HistoryRepositoryProtocol {
-
+    func fetchRecent(limit: Int) -> [History]
+    func upsert(query: String) -> Void
+    func isEmpty() -> Bool
 }
