@@ -9,9 +9,16 @@ import SwiftUI
 
 @main
 struct AquilesApp: App {
+    let panelManager = PanelManager()
+    
     var body: some Scene {
         WindowGroup {
             Text("Hello world!")
+                .onAppear {
+                    panelManager.showPanel()
+                }
         }
     }
 }
+
+
