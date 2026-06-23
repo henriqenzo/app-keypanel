@@ -17,152 +17,39 @@
 		2A8457162FE9CCA3003CF308 /* Aquiles.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aquiles.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		2A84572D2FE9D282003CF308 /* Exceptions for "FloatingPanel" folder in "Aquiles" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				FloatingPanel.swift,
-				PanelContentView.swift,
-				PanelManager.swift,
-			);
-			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
-		};
-		2A8457372FE9D77B003CF308 /* Exceptions for "Categories" folder in "Aquiles" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				CategoriesView.swift,
-				CategoriesViewModel.swift,
-			);
-			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
-		};
-		2A84573E2FE9D83A003CF308 /* Exceptions for "Onboard" folder in "Aquiles" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				OnboardView.swift,
-				OnboardViewModel.swift,
-			);
-			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
-		};
-		2A8457432FE9D853003CF308 /* Exceptions for "Recommended" folder in "Aquiles" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				RecommendedView.swift,
-				RecommendedViewModel.swift,
-			);
-			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
-		};
-		2A8457482FE9D861003CF308 /* Exceptions for "Search" folder in "Aquiles" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				SearchView.swift,
-				SearchViewModel.swift,
-			);
-			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
-		};
-		2A84574D2FE9D940003CF308 /* Exceptions for "Settings" folder in "Aquiles" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				SettingsView.swift,
-				SettingsViewModel.swift,
-			);
-			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
-		};
-		2A8457532FE9D955003CF308 /* Exceptions for "Shortcut" folder in "Aquiles" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				ShortcutView.swift,
-				ShortcutViewModel.swift,
-			);
-			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
-		};
-		2A84575B2FEAA927003CF308 /* Exceptions for "Repositories" folder in "Aquiles" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				AppSettingsRepository.swift,
-				CategoryRepository.swift,
-				FavoriteRepository.swift,
-				HistoryRepository.swift,
-				ShortcutRepository.swift,
-				WidgetTipRepository.swift,
-			);
-			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
-		};
-		2A84575F2FEAA95D003CF308 /* Exceptions for "Protocols" folder in "Aquiles" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				AppSettingsRepositoryProtocol.swift,
-				CategoryRepositoryProtocol.swift,
-				FavoriteRepositoryProtocol.swift,
-				HistoryRepositoryProtocol.swift,
-				ShortcutRepositoryProtocol.swift,
-				WidgetTipRepositoryProtocol.swift,
-			);
-			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
-		};
-		2A8457742FEAB1D4003CF308 /* Exceptions for "Extensions" folder in "Aquiles" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				"Category+Ext.swift",
-				"Shortcut+Ext.swift",
-			);
-			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		2A8457182FE9D22B003CF308 /* Recommended */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				2A8457432FE9D853003CF308 /* Exceptions for "Recommended" folder in "Aquiles" target */,
-			);
 			path = Recommended;
 			sourceTree = "<group>";
 		};
 		2A8457192FE9D22B003CF308 /* Shortcut */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				2A8457532FE9D955003CF308 /* Exceptions for "Shortcut" folder in "Aquiles" target */,
-			);
 			path = Shortcut;
 			sourceTree = "<group>";
 		};
 		2A84571A2FE9D22B003CF308 /* Categories */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				2A8457372FE9D77B003CF308 /* Exceptions for "Categories" folder in "Aquiles" target */,
-			);
 			path = Categories;
 			sourceTree = "<group>";
 		};
 		2A84571B2FE9D22B003CF308 /* Onboard */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				2A84573E2FE9D83A003CF308 /* Exceptions for "Onboard" folder in "Aquiles" target */,
-			);
 			path = Onboard;
 			sourceTree = "<group>";
 		};
 		2A84571C2FE9D22B003CF308 /* FloatingPanel */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				2A84572D2FE9D282003CF308 /* Exceptions for "FloatingPanel" folder in "Aquiles" target */,
-			);
 			path = FloatingPanel;
 			sourceTree = "<group>";
 		};
 		2A84571D2FE9D22B003CF308 /* Search */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				2A8457482FE9D861003CF308 /* Exceptions for "Search" folder in "Aquiles" target */,
-			);
 			path = Search;
 			sourceTree = "<group>";
 		};
 		2A84571E2FE9D22B003CF308 /* Settings */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				2A84574D2FE9D940003CF308 /* Exceptions for "Settings" folder in "Aquiles" target */,
-			);
 			path = Settings;
 			sourceTree = "<group>";
 		};
@@ -173,17 +60,11 @@
 		};
 		2A8457222FE9D237003CF308 /* Repositories */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				2A84575B2FEAA927003CF308 /* Exceptions for "Repositories" folder in "Aquiles" target */,
-			);
 			path = Repositories;
 			sourceTree = "<group>";
 		};
 		2A8457232FE9D23B003CF308 /* Protocols */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				2A84575F2FEAA95D003CF308 /* Exceptions for "Protocols" folder in "Aquiles" target */,
-			);
 			path = Protocols;
 			sourceTree = "<group>";
 		};
@@ -204,9 +85,6 @@
 		};
 		2A8457292FE9D23E003CF308 /* Extensions */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				2A8457742FEAB1D4003CF308 /* Exceptions for "Extensions" folder in "Aquiles" target */,
-			);
 			path = Extensions;
 			sourceTree = "<group>";
 		};
