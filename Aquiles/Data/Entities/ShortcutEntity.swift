@@ -17,7 +17,7 @@ final class ShortcutEntity {
     var shortcutDescription: String?
     var searchTerms: [String]
     var favorited: Bool
-    var favorited_at: Date?
+    var favoritedAt: Date?
     
     init(
         id: UUID = UUID(),
@@ -27,7 +27,7 @@ final class ShortcutEntity {
         shortcutDescription: String? = nil,
         searchTerms: [String],
         favorited: Bool = false,
-        favorited_at: Date? = nil
+        favoritedAt: Date? = nil
     ) {
         self.id = id
         self.category = category
@@ -36,6 +36,6 @@ final class ShortcutEntity {
         self.shortcutDescription = shortcutDescription
         self.searchTerms = searchTerms
         self.favorited = favorited
-        self.favorited_at = favorited_at
+        self.favoritedAt = favoritedAt
     }
 }

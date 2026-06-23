@@ -9,16 +9,18 @@ import SwiftUI
 
 @main
 struct AquilesApp: App {
-    let panelManager = PanelManager()
+    @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     
     var body: some Scene {
-        WindowGroup {
-            Text("Hello world!")
-                .onAppear {
-                    panelManager.showPanel()
-                }
+        Window("App", id: "main-window") {
+            AppView()
+                .environmentObject(appDelegate.panelManager)
+        }
+        .windowResizability(.contentSize)
+        
+        Settings {
+            EmptyView()
         }
     }
 }
-
 

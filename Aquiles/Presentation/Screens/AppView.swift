@@ -1,0 +1,63 @@
+//
+//  AppView.swift
+//  Aquiles
+//
+//  Created by Enzo Henrique Botelho Romão on 23/06/26.
+//
+
+import SwiftUI
+
+enum MenuItem: String, CaseIterable, Identifiable {
+    case library = "Biblioteca"
+    case favorites = "Favoritos"
+    case settings = "Configurações"
+
+    var id: Self { self }
+}
+
+struct AppView: View {
+
+    @State private var selectedItem: MenuItem? = .library
+
+    var body: some View {
+        NavigationSplitView {
+            List(MenuItem.allCases, selection: $selectedItem) { item in
+                Label(item.rawValue, systemImage: icon(for: item))
+            }
+        } detail: {
+            switch selectedItem {
+            case .library:
+                CategoriesView()
+
+            case .favorites:
+                FavoritesView()
+
+            case .settings:
+                SettingsView()
+
+            case nil:
+                ContentUnavailableView(
+                    "Selecione uma opção",
+                    systemImage: "sidebar.left"
+                )
+            }
+        }
+    }
+
+    private func icon(for item: MenuItem) -> String {
+        switch item {
+        case .library:
+            return "keyboard"
+
+        case .favorites:
+            return "star"
+
+        case .settings:
+            return "gear"
+        }
+    }
+}
+
+#Preview {
+    AppView()
+}
