@@ -7,4 +7,11 @@
 
 import Foundation
 
-
+struct AppSettings: Identifiable {
+    
+    var id: UUID = UUID()
+    let menuBarIconStyle: String
+    let launchAtLogin: Bool
+    let onBoardingDone: Bool
+    
+}
