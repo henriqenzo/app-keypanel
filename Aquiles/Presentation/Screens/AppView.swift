@@ -17,6 +17,7 @@ enum MenuItem: String, CaseIterable, Identifiable {
 
 struct AppView: View {
 
+    @EnvironmentObject private var panelManager: PanelManager
     @State private var selectedItem: MenuItem? = .library
 
     var body: some View {
@@ -45,6 +46,11 @@ struct AppView: View {
             }
             .navigationTitle(selectedItem?.rawValue ?? "Aquiles")
         }
+        .background(
+            WindowAccessor { window in
+                panelManager.appWindow = window
+            }
+        )
     }
 
     private func icon(for item: MenuItem) -> String {

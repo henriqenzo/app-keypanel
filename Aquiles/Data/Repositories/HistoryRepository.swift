@@ -25,7 +25,7 @@ final class HistoryRepository: HistoryRepositoryProtocol {
         //o FetchDescriptor é tipo o select do sql, o historyEntity fala qual tabela buscar
         //é como no SQL SELECT * FROM history ORDER BY searched_at DESC
         var descriptor = FetchDescriptor<HistoryEntity>(
-            sortBy: [SortDescriptor(\.searched_at, order: .reverse)]
+            sortBy: [SortDescriptor(\.searchedAt, order: .reverse)]
         )
         descriptor.fetchLimit = limit //aqui limita quantos registros serão retornados
  
@@ -49,9 +49,9 @@ final class HistoryRepository: HistoryRepositoryProtocol {
     
            //Tenta buscar o primeiro registro com aquela query. Se encontrar (if let faz o unwrap do optional), apenas atualiza o searched_at
            if let existing = try? modelContext.fetch(descriptor).first {
-               existing.searched_at = now
+               existing.searchedAt = now
            } else {//Se não encontrar, cria uma nova entidade e a registra no contexto com insert. O registro ainda não foi salvo em disco — só foi adicionado ao contexto em memória.
-               let newEntry = HistoryEntity(query: normalizedQuery, searched_at: now)
+               let newEntry = HistoryEntity(query: normalizedQuery, searchedAt: now)
                modelContext.insert(newEntry)
            }
            //Persiste tudo em disco.
