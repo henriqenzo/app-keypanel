@@ -9,7 +9,7 @@ import SwiftUI
 
 struct SettingsView: View {
     var body: some View {
-        Text("Config - Tela para o Pedro Santos trabalhar :)")
+        Text("Olá")
     }
 }
 

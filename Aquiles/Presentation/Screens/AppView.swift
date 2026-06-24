@@ -25,22 +25,25 @@ struct AppView: View {
                 Label(item.rawValue, systemImage: icon(for: item))
             }
         } detail: {
-            switch selectedItem {
-            case .library:
-                CategoriesView()
+            Group {
+                switch selectedItem {
+                case .library:
+                    CategoriesView()
 
-            case .favorites:
-                FavoritesView()
+                case .favorites:
+                    FavoritesView()
 
-            case .settings:
-                SettingsView()
+                case .settings:
+                    SettingsView()
 
-            case nil:
-                ContentUnavailableView(
-                    "Selecione uma opção",
-                    systemImage: "sidebar.left"
-                )
+                case nil:
+                    ContentUnavailableView(
+                        "Selecione uma opção",
+                        systemImage: "sidebar.left"
+                    )
+                }
             }
+            .navigationTitle(selectedItem?.rawValue ?? "Aquiles")
         }
     }
 
