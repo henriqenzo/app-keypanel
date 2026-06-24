@@ -8,4 +8,22 @@
 import Foundation
 import SwiftData
 
+@Model
+final class HistoryEntity: Identifiable {
+    @Attribute(.unique) var id: UUID
+    var query: String
+    var searchedAt: String
+    
+    init(
+        id: UUID = UUID(),
+        query: String,
+        searchedAt: String
+    ) {
+        self.id = id
+        self.query = query
+        self.searchedAt = searchedAt
+    }
+    
+}
+
 
