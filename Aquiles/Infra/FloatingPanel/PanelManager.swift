@@ -11,8 +11,11 @@ import Combine
 final class PanelManager: ObservableObject {
 
     var panel: FloatingPanel?
+    weak var appWindow: NSWindow?
 
     func showPanel() {
+        appWindow?.close()
+        
         if panel == nil {
             panel = FloatingPanel()
             panel?.contentView = NSHostingView(
@@ -20,8 +23,6 @@ final class PanelManager: ObservableObject {
                     .environmentObject(self)
             )
         }
-        
-        NSApp.keyWindow?.close()
 
         panel?.positionTopRight()
         panel?.makeKeyAndOrderFront(nil)
@@ -37,5 +38,13 @@ final class PanelManager: ObservableObject {
         } else {
             showPanel()
         }
+    }
+    
+    func showApp() {
+        panel?.close()
+
+        NSApp.activate(ignoringOtherApps: true)
+
+        appWindow?.makeKeyAndOrderFront(nil)
     }
 }

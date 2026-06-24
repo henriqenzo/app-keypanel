@@ -8,5 +8,6 @@
 import Foundation
 
 protocol CategoryRepositoryProtocol {
+    func fetchAll() -> [Category]
 
 }

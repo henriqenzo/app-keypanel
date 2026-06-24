@@ -15,5 +15,5 @@ struct Shortcut: Identifiable {
     let shortcutDescription: String?
     let searchTerms: [String]
     var favorited: Bool
-    var favorited_at: Date?
+    var favoritedAt: Date?
 }
