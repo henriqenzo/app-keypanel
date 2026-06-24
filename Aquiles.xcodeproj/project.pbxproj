@@ -74,6 +74,13 @@
 			);
 			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
 		};
+		2A8458242FEC4799003CF308 /* Exceptions for "Helpers" folder in "Aquiles" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				WindowAcessor.swift,
+			);
+			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -110,6 +117,9 @@
 		};
 		2A8457282FE9D23E003CF308 /* Helpers */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				2A8458242FEC4799003CF308 /* Exceptions for "Helpers" folder in "Aquiles" target */,
+			);
 			path = Helpers;
 			sourceTree = "<group>";
 		};
