@@ -28,8 +28,9 @@ final class AppSettingsRepository: AppSettingsRepositoryProtocol {
                 return AppSettings(
                     id: firstEntity.id,
                     menuBarIconStyle: firstEntity.menuBarIconStyle,
+                    showMenuBarIcon: firstEntity.showMenuBarIcon,
                     launchAtLogin: firstEntity.launchAtLogin,
-                    onBoardingDone: firstEntity.onBoardingDone,
+                    onBoardingDone: firstEntity.onBoardingDone
                 )
             }
         } catch {
@@ -45,8 +46,9 @@ final class AppSettingsRepository: AppSettingsRepositoryProtocol {
         let entityToSave = AppSettingsEntity(
             id: settings.id,
             menuBarIconStyle: settings.menuBarIconStyle,
+            showMenuBarIcon: settings.showMenuBarIcon,
             launchAtLogin: settings.launchAtLogin,
-            onBoardingDone: settings.onBoardingDone,
+            onBoardingDone: settings.onBoardingDone
         )
         
         context.insert(entityToSave)
@@ -77,8 +79,9 @@ final class AppSettingsRepository: AppSettingsRepositoryProtocol {
                 let newEntity = AppSettingsEntity(
                     id: UUID(),
                     menuBarIconStyle: "star.circle.fill",
+                    showMenuBarIcon: true,
                     launchAtLogin: false,
-                    onBoardingDone: true,
+                    onBoardingDone: true
                 )
                 context.insert(newEntity)
                 try context.save()
