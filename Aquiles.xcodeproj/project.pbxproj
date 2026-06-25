@@ -69,6 +69,9 @@
 				Recommended/RecommendedViewModel.swift,
 				Search/SearchView.swift,
 				Search/SearchViewModel.swift,
+				Settings/Components/LaunchAtLoginToggleView.swift,
+				Settings/Components/MenuBarIconPickerView.swift,
+				Settings/Components/MenuBarToggleView.swift,
 				Settings/SettingsView.swift,
 				Settings/SettingsViewModel.swift,
 				Shortcut/ShortcutView.swift,
@@ -481,7 +484,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 554786U9VB;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -515,7 +518,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 554786U9VB;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
