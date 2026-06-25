@@ -78,7 +78,16 @@
 		2A8458242FEC4799003CF308 /* Exceptions for "Helpers" folder in "Aquiles" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				PreviwMockContainer.swift,
 				WindowAcessor.swift,
+			);
+			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
+		};
+		57FD67832FEC657F000E4EE5 /* Exceptions for "Shared" folder in "Aquiles" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				FavoriteButton/FavoriteButtonView.swift,
+				FavoriteButton/FavoriteButtonViewModel.swift,
 			);
 			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
 		};
@@ -140,11 +149,6 @@
 			path = Screens;
 			sourceTree = "<group>";
 		};
-		2A8457EC2FEAFE4E003CF308 /* Shared */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Shared;
-			sourceTree = "<group>";
-		};
 		2A8458182FEB097F003CF308 /* MenuBar */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = MenuBar;
@@ -153,6 +157,14 @@
 		2A8458192FEB0988003CF308 /* FloatingPanel */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = FloatingPanel;
+			sourceTree = "<group>";
+		};
+		57FD677E2FEC5A66000E4EE5 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				57FD67832FEC657F000E4EE5 /* Exceptions for "Shared" folder in "Aquiles" target */,
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -206,7 +218,7 @@
 		2A8457062FE9A6F4003CF308 /* Presentation */ = {
 			isa = PBXGroup;
 			children = (
-				2A8457EC2FEAFE4E003CF308 /* Shared */,
+				57FD677E2FEC5A66000E4EE5 /* Shared */,
 				2A8457EB2FEAFE47003CF308 /* Screens */,
 			);
 			path = Presentation;
@@ -467,7 +479,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 554786U9VB;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -499,7 +511,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 554786U9VB;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
