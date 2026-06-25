@@ -21,7 +21,7 @@ struct FavoriteButtonView: View{
                 //Lógica da cor: amarelo se tiver favoritado, primária caso contrária
                 .foregroundColor(viewModel.isFavorited ? .yellow : .primary)
                 .padding(6)
-                .background(Color.primary.opacity(0.06))
+                .background(Color.primary.opacity(0.0))
                 .cornerRadius(8)
         }
         .buttonStyle(.plain)
