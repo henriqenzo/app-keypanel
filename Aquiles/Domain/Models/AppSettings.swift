@@ -11,6 +11,7 @@ struct AppSettings: Identifiable {
     
     var id: UUID = UUID()
     let menuBarIconStyle: String
+    let showMenuBarIcon: Bool
     let launchAtLogin: Bool
     let onBoardingDone: Bool
     
