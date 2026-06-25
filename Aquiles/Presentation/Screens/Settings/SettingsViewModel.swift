@@ -32,8 +32,6 @@ final class SettingsViewModel {
             self.menuBarIconStyle = settings.menuBarIconStyle
             self.showMenuBarIcon = settings.showMenuBarIcon
             self.onBoardingDone = settings.onBoardingDone
-            
-            // Sincroniza o banco de dados com a configuração real do sistema
             self.launchAtLogin = SMAppService.mainApp.status == .enabled
         }
     }
