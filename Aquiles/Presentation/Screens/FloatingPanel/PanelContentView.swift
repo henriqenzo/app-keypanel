@@ -11,8 +11,10 @@ struct PanelContentView: View {
     @EnvironmentObject var panelManager: PanelManager
     @State var selectedMenu: Int = 0
     
+    @State var selectedMenu: Int = 0
+    
     var body: some View {
-        VStack {
+        VStack(spacing: 4) {
             HStack {
                 SearchView()
                 Button {
@@ -21,6 +23,7 @@ struct PanelContentView: View {
                     Image(systemName: "house")
                 }
             }
+            
             Picker(selection: $selectedMenu, label: EmptyView()) {
                 Text("Recomendações").tag(0)
                 Text("Favoritos").tag(1)
