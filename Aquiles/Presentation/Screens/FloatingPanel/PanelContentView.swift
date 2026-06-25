@@ -9,15 +9,28 @@ import SwiftUI
 
 struct PanelContentView: View {
     @EnvironmentObject var panelManager: PanelManager
+    @State var selectedMenu: Int = 0
     
     var body: some View {
         VStack {
-            Text("Painel Flutuante")
+            HStack {
+                SearchView()
+                Button {
+                    panelManager.showApp()
+                } label: {
+                    Image(systemName: "house")
+                }
+            }
+            Picker(selection: $selectedMenu, label: EmptyView()) {
+                Text("Recomendações").tag(0)
+                Text("Favoritos").tag(1)
+            }
+            .pickerStyle(.segmented)
             
-            Button {
-                panelManager.showApp()
-            } label: {
-                Image(systemName: "house")
+            if selectedMenu == 0 {
+                RecommendedView()
+            } else {
+                FavoritesView()
             }
         }
         .frame(width: 400, height: 300)
