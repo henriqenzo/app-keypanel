@@ -10,8 +10,7 @@ import SwiftUI
 struct PanelContentView: View {
     @EnvironmentObject var panelManager: PanelManager
     @State var selectedMenu: Int = 0
-    
-    @State var selectedMenu: Int = 0
+
     
     var body: some View {
         VStack(spacing: 4) {
