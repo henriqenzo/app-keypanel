@@ -8,8 +8,16 @@
 import SwiftUI
 
 struct CategoriesView: View {
+    
+    @State private var viewModel: CategoriesViewModel = AppContainer.shared.makeCategoriesViewModel()
+    
     var body: some View {
         Text("Categories")
+        
+        List(viewModel.categories ?? []) { category in
+            Text(category.name)
+                .font(.title3)
+        }
     }
 }
 
