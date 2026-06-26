@@ -32,7 +32,7 @@ struct PanelContentView: View {
             if selectedMenu == 0 {
                 RecommendedView()
             } else {
-               // FavoritesView(viewModel: FavoritesViewModel)
+               FavoritesView(viewModel: AppContainer.shared.makeFavoritesViewModel())
             }
         }
         .frame(width: 400, height: 300)

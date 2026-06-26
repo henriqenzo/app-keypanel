@@ -14,7 +14,7 @@ struct FavoritesRowView: View{
     var onToggle: () -> Void //função que será avisada quando o botao for clicado
     
     //Captura o contexto do Swiftdata
-    @Environment(\.modelContext) private var modelContext
+//    @Environment(\.modelContext) private var modelContext
     
     var body: some View{
         HStack{
@@ -47,10 +47,7 @@ struct FavoritesRowView: View{
             
             //Coluna 3: botao estrela
             FavoriteButtonView(
-                viewModel: FavoriteButtonViewModel(
-                    repository: FavoriteRepository(modelContext: modelContext),
-                    shortcutId: shortcut.id
-                )
+                viewModel: AppContainer.shared.makeFavoriteButtonViewModel(shortcutId: shortcut.id)
             )
             .frame(width: 60, alignment: .center)
             .simultaneousGesture(TapGesture().onEnded{

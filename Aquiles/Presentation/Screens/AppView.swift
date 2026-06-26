@@ -37,9 +37,7 @@ struct AppView: View {
 
                     case .favorites:
                         FavoritesView(
-                            viewModel: FavoritesViewModel(
-                                repository: FavoriteRepository(modelContext: modelContext)
-                            )
+                            viewModel: AppContainer.shared.makeFavoritesViewModel()
                         )
                         .navigationTitle(selectedItem.rawValue)
 
