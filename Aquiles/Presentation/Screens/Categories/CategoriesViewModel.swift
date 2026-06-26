@@ -9,5 +9,9 @@ import Foundation
 
 @Observable
 class CategoriesViewModel {
+    private let repository: CategoryRepositoryProtocol
     
+    init(repository: CategoryRepositoryProtocol) {
+        self.repository = repository
+    }
 }

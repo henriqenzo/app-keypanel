@@ -13,9 +13,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var menuBarManager: MenuBarManager!
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        menuBarManager = MenuBarManager(
-            panelManager: panelManager
-        )
+        menuBarManager = AppContainer.shared.makeMenuBarManager(panelManager: panelManager)
     }
     
     func applicationShouldTerminateAfterLastWindowClosed(

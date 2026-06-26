@@ -12,7 +12,7 @@ final class MenuBarManager: NSObject {
     private let panelManager: PanelManager
     private let statusItem: NSStatusItem
 
-    init(panelManager: PanelManager) {
+    init(panelManager: PanelManager, settingsRepository: AppSettingsRepositoryProtocol) {
         self.panelManager = panelManager
 
         statusItem = NSStatusBar.system.statusItem(
@@ -21,7 +21,12 @@ final class MenuBarManager: NSObject {
 
         super.init()
 
-        configureStatusItem()
+        let settings = settingsRepository.fetch()
+        let initialIcon = settings?.menuBarIconStyle ?? "star.circle.fill"
+        let isVisible = settings?.showMenuBarIcon ?? true
+
+        configureStatusItem(initialIcon: initialIcon)
+        statusItem.isVisible = isVisible
         
         NotificationCenter.default.addObserver(
             self,
@@ -38,7 +43,7 @@ final class MenuBarManager: NSObject {
         )
     }
 
-    private func configureStatusItem() {
+    private func configureStatusItem(initialIcon: String) {
 
         guard let button = statusItem.button else {
             return
@@ -47,8 +52,8 @@ final class MenuBarManager: NSObject {
         button.target = self
         button.action = #selector(togglePanel)
         
-        // Define o ícone inicial
-        updateIcon(symbolName: "umbrella")
+        // Define o ícone inicial com base no banco de dados
+        updateIcon(symbolName: initialIcon)
     }
     
     @objc private func handleVisibilityChange(_ notification: Notification) {
