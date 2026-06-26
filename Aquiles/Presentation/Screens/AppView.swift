@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 enum MenuItem: String, CaseIterable, Identifiable {
     case library = "Biblioteca"
@@ -32,7 +33,11 @@ struct AppView: View {
                     CategoriesView()
 
                 case .favorites:
-                    FavoritesView()
+                    FavoritesView(
+                        viewModel: FavoritesViewModel(
+                            repository: FavoriteRepository(modelContext: modelContext)
+                        )
+                    )
 
                 case .settings:
                     SettingsView()

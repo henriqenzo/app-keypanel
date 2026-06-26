@@ -60,6 +60,7 @@
 				AppView.swift,
 				Categories/CategoriesView.swift,
 				Categories/CategoriesViewModel.swift,
+				Favorites/FavoritesRowView.swift,
 				Favorites/FavoritesView.swift,
 				Favorites/FavoritesViewModel.swift,
 				FloatingPanel/PanelContentView.swift,
@@ -82,7 +83,7 @@
 		2A8458242FEC4799003CF308 /* Exceptions for "Helpers" folder in "Aquiles" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				PreviwMockContainer.swift,
+				PreviewMockContainer.swift,
 				WindowAcessor.swift,
 			);
 			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
