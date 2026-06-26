@@ -85,7 +85,6 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				DataSeeder.swift,
-				PreviwMockContainer.swift,
 				WindowAcessor.swift,
 			);
 			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
