@@ -9,5 +9,9 @@ import Foundation
 
 @Observable
 class FavoritesViewModel {
+    private let repository: FavoriteRepositoryProtocol
     
+    init(repository: FavoriteRepositoryProtocol) {
+        self.repository = repository
+    }
 }

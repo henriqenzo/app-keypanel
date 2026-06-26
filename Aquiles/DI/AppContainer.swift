@@ -32,20 +32,6 @@ final class AppContainer {
     
     private init() {}
     
-    // MARK: - Repositories
-    
-//    private lazy var appSettingsRepository: AppSettingsRepositoryProtocol = AppSettingsRepository(context: context)
-//    
-//    private lazy var categoryRepository: CategoryRepositoryProtocol = CategoryRepository(modelContext: context)
-//    
-//    private lazy var favoriteRepository: FavoriteRepositoryProtocol = FavoriteRepository(modelContext: context)
-//    
-//    private lazy var historyRepository: HistoryRepositoryProtocol = HistoryRepository(modelContext: context)
-//    
-//    private lazy var shortcutRepository: ShortcutRepositoryProtocol = ShortcutRepository(modelContext: context)
-//    
-//    private lazy var widgetTipRepository: WidgetTipRepositoryProtocol = WidgetTipRepository()
-    
     // MARK: - ViewModels
     
     func makeSettingsViewModel() -> SettingsViewModel {
@@ -60,31 +46,27 @@ final class AppContainer {
     
     func makeCategoriesViewModel() -> CategoriesViewModel {
         let categoryRepository: CategoryRepositoryProtocol = CategoryRepository(modelContext: context)
-        return CategoriesViewModel()
+        return CategoriesViewModel(repository: categoryRepository)
     }
     
     func makeFavoritesViewModel() -> FavoritesViewModel {
         let favoriteRepository: FavoriteRepositoryProtocol = FavoriteRepository(modelContext: context)
-        return FavoritesViewModel()
+        return FavoritesViewModel(repository: favoriteRepository)
     }
     
     func makeOnboardViewModel() -> OnboardViewModel {
-        // Não existe ainda
         return OnboardViewModel()
     }
     
     func makeRecommendedViewModel() -> RecommendedViewModel {
-        // Não existe ainda
         return RecommendedViewModel()
     }
     
     func makeSearchViewModel() -> SearchViewModel {
-        // Não existe ainda
         return SearchViewModel()
     }
     
     func makeShortcutViewModel() -> ShortcutViewModel {
-        // Não existe ainda
         return ShortcutViewModel()
     }
 }
