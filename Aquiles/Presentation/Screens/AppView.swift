@@ -26,6 +26,7 @@ struct AppView: View {
             List(MenuItem.allCases, selection: $selectedItem) { item in
                 Label(item.rawValue, systemImage: icon(for: item))
             }
+            .navigationSplitViewColumnWidth(min: 180, ideal: 200, max: 400)
         } detail: {
             NavigationStack() {
                 Group {
@@ -44,7 +45,9 @@ struct AppView: View {
                     }
                 }
             }
+            .navigationSplitViewColumnWidth(min: 450, ideal: 600)
         }
+        .frame(minWidth: 600, minHeight: 400)
         .background(
             WindowAccessor { window in
                 panelManager.appWindow = window
