@@ -62,6 +62,7 @@
 				AppView.swift,
 				Categories/CategoriesView.swift,
 				Categories/CategoriesViewModel.swift,
+				Favorites/FavoritesRowView.swift,
 				Favorites/FavoritesView.swift,
 				Favorites/FavoritesViewModel.swift,
 				FloatingPanel/PanelContentView.swift,
@@ -85,6 +86,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				DataSeeder.swift,
+				PreviewMockContainer.swift,
 				WindowAcessor.swift,
 			);
 			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
