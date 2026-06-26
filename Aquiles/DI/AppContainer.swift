@@ -20,7 +20,12 @@ final class AppContainer {
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
         do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
+            let container = try ModelContainer(for: schema, configurations: [modelConfiguration])
+            
+            let seeder = DataSeeder(modelContext: container.mainContext)
+            seeder.seedIfNeeded()
+                        
+            return container
         } catch {
             fatalError("Erro ao criar ModelContainer: \(error)")
         }
@@ -30,7 +35,9 @@ final class AppContainer {
         modelContainer.mainContext
     }
     
-    private init() {}
+    private init() {
+        _ = modelContainer
+    }
     
     // MARK: - Infra / Managers
     
@@ -74,6 +81,7 @@ final class AppContainer {
     }
     
     func makeShortcutViewModel() -> ShortcutViewModel {
-        return ShortcutViewModel()
+        let shortcutRepository: ShortcutRepositoryProtocol = ShortcutRepository(modelContext: context)
+        return ShortcutViewModel(repository: shortcutRepository)
     }
 }

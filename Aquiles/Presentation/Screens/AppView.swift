@@ -12,13 +12,13 @@ enum MenuItem: String, CaseIterable, Identifiable {
     case favorites = "Favoritos"
     case settings = "Configurações"
 
-    var id: Self { self }
+    var id: MenuItem { self }
 }
 
 struct AppView: View {
 
     @EnvironmentObject private var panelManager: PanelManager
-    @State private var selectedItem: MenuItem? = .library
+    @State private var selectedItem: MenuItem = .library
 
     var body: some View {
         NavigationSplitView {
@@ -36,15 +36,9 @@ struct AppView: View {
 
                 case .settings:
                     SettingsView()
-
-                case nil:
-                    ContentUnavailableView(
-                        "Selecione uma opção",
-                        systemImage: "sidebar.left"
-                    )
                 }
             }
-            .navigationTitle(selectedItem?.rawValue ?? "Aquiles")
+            .navigationTitle(selectedItem.rawValue)
         }
         .background(
             WindowAccessor { window in

@@ -9,9 +9,17 @@ import Foundation
 
 @Observable
 class CategoriesViewModel {
+    
+    var categories: [Category]?
+    
     private let repository: CategoryRepositoryProtocol
     
     init(repository: CategoryRepositoryProtocol) {
         self.repository = repository
+        fetchAll()
+    }
+    
+    func fetchAll() {
+        self.categories = repository.fetchAll()
     }
 }
