@@ -2094,27 +2094,6 @@
     "favoritedAt": null
   },
   {
-    "id": "685a3c8e-0bd1-4275-990a-405e7e09b80f",
-    "category_id": "12b269d2-fb1d-4868-bb96-80a2fc1a248a",
-    "name": "Janela p/ Clipboard",
-    "keyCombination": "⌃ + ⇧ + ⌘ + 4 + ␣",
-    "shortcutDescription": "Captura janela e copia para área de transferência",
-    "searchTerms": [
-      "janela para clipboard",
-      "copiar janela",
-      "window to clipboard",
-      "control",
-      "ctrl",
-      "shift",
-      "cmd",
-      "command",
-      "4",
-      "espaco"
-    ],
-    "favorited": false,
-    "favoritedAt": null
-  },
-  {
     "id": "e1bf3931-709c-4662-bf06-a99eac8ac870",
     "category_id": "b449a142-4ade-43b4-8036-ea0409ddc721",
     "name": "Atalhos de Access.",
