@@ -13,13 +13,14 @@ enum MenuItem: String, CaseIterable, Identifiable {
     case favorites = "Favoritos"
     case settings = "Configurações"
 
-    var id: Self { self }
+    var id: MenuItem { self }
 }
 
 struct AppView: View {
 
     @EnvironmentObject private var panelManager: PanelManager
-    @State private var selectedItem: MenuItem? = .library
+    
+    @State private var selectedItem: MenuItem = .library
 
     var body: some View {
         NavigationSplitView {
@@ -27,29 +28,27 @@ struct AppView: View {
                 Label(item.rawValue, systemImage: icon(for: item))
             }
         } detail: {
-            Group {
-                switch selectedItem {
-                case .library:
-                    CategoriesView()
+            NavigationStack() {
+                Group {
+                    switch selectedItem {
+                    case .library:
+                        CategoriesView()
+                            .navigationTitle(selectedItem.rawValue)
 
-                case .favorites:
-                    FavoritesView(
-                        viewModel: FavoritesViewModel(
-                            repository: FavoriteRepository(modelContext: modelContext)
+                    case .favorites:
+                        FavoritesView(
+                            viewModel: FavoritesViewModel(
+                                repository: FavoriteRepository(modelContext: modelContext)
+                            )
                         )
-                    )
+                        .navigationTitle(selectedItem.rawValue)
 
-                case .settings:
-                    SettingsView()
-
-                case nil:
-                    ContentUnavailableView(
-                        "Selecione uma opção",
-                        systemImage: "sidebar.left"
-                    )
+                    case .settings:
+                        SettingsView()
+                            .navigationTitle(selectedItem.rawValue)
+                    }
                 }
             }
-            .navigationTitle(selectedItem?.rawValue ?? "Aquiles")
         }
         .background(
             WindowAccessor { window in
