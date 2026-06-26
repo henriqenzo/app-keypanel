@@ -18,6 +18,7 @@ enum MenuItem: String, CaseIterable, Identifiable {
 struct AppView: View {
 
     @EnvironmentObject private var panelManager: PanelManager
+    
     @State private var selectedItem: MenuItem = .library
 
     var body: some View {
@@ -26,19 +27,23 @@ struct AppView: View {
                 Label(item.rawValue, systemImage: icon(for: item))
             }
         } detail: {
-            Group {
-                switch selectedItem {
-                case .library:
-                    CategoriesView()
+            NavigationStack() {
+                Group {
+                    switch selectedItem {
+                    case .library:
+                        CategoriesView()
+                            .navigationTitle(selectedItem.rawValue)
 
-                case .favorites:
-                    FavoritesView()
+                    case .favorites:
+                        FavoritesView()
+                            .navigationTitle(selectedItem.rawValue)
 
-                case .settings:
-                    SettingsView()
+                    case .settings:
+                        SettingsView()
+                            .navigationTitle(selectedItem.rawValue)
+                    }
                 }
             }
-            .navigationTitle(selectedItem.rawValue)
         }
         .background(
             WindowAccessor { window in
