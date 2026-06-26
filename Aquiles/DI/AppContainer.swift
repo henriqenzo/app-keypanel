@@ -32,6 +32,13 @@ final class AppContainer {
     
     private init() {}
     
+    // MARK: - Infra / Managers
+    
+    func makeMenuBarManager(panelManager: PanelManager) -> MenuBarManager {
+        let appSettingsRepository: AppSettingsRepositoryProtocol = AppSettingsRepository(context: context)
+        return MenuBarManager(panelManager: panelManager, settingsRepository: appSettingsRepository)
+    }
+    
     // MARK: - ViewModels
     
     func makeSettingsViewModel() -> SettingsViewModel {
