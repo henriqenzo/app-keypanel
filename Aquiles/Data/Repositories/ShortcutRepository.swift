@@ -24,7 +24,6 @@ final class ShortcutRepository: ShortcutRepositoryProtocol {
             let entities = try modelContext.fetch(descriptor)
             return entities.map { $0.toDomain() }
         } catch {
-            print("Erro ao buscar todos os atalhos: \(error)")
             return []
         }
     }

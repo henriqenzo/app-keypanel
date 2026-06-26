@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Shortcut: Identifiable {
+struct Shortcut: Identifiable, Decodable {
     let id: UUID
     let category_id: UUID
     let name: String

@@ -84,6 +84,7 @@
 		2A8458242FEC4799003CF308 /* Exceptions for "Helpers" folder in "Aquiles" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				DataSeeder.swift,
 				PreviwMockContainer.swift,
 				WindowAcessor.swift,
 			);
@@ -163,6 +164,11 @@
 		2A8458192FEB0988003CF308 /* FloatingPanel */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = FloatingPanel;
+			sourceTree = "<group>";
+		};
+		2AD0E1F72FEE1FCE008AB0FE /* Seed */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Seed;
 			sourceTree = "<group>";
 		};
 		57FD677E2FEC5A66000E4EE5 /* Shared */ = {
@@ -259,6 +265,7 @@
 		2A8457112FE9A78D003CF308 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				2AD0E1F72FEE1FCE008AB0FE /* Seed */,
 				2A8457082FE9A6F4003CF308 /* Assets.xcassets */,
 			);
 			path = Resources;
@@ -301,6 +308,7 @@
 				2A8457252FE9D23B003CF308 /* Models */,
 				2A8458182FEB097F003CF308 /* MenuBar */,
 				2A8458192FEB0988003CF308 /* FloatingPanel */,
+				2AD0E1F72FEE1FCE008AB0FE /* Seed */,
 			);
 			name = Aquiles;
 			packageProductDependencies = (
