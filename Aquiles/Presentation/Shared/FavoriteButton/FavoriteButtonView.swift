@@ -32,7 +32,7 @@ struct FavoriteButtonView: View{
 
 #Preview {
     // Garante que os dados simulados estão inseridos no banco em memória
-    PreviewMockContainer.generateMockData()
+    _ = PreviewMockContainer.generateMockData()
     
     let repository = FavoriteRepository(modelContext: PreviewMockContainer.context)
     
