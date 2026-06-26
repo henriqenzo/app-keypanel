@@ -50,7 +50,7 @@ struct AppView: View {
             }
             .navigationSplitViewColumnWidth(min: 450, ideal: 600)
         }
-        .frame(minWidth: 600, minHeight: 400)
+        .frame(minWidth: 650, minHeight: 400)
         .background(
             WindowAccessor { window in
                 panelManager.appWindow = window
