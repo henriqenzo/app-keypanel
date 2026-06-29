@@ -21,6 +21,7 @@ struct AppView: View {
     @EnvironmentObject private var panelManager: PanelManager
     
     @State private var selectedItem: MenuItem = .library
+    @State private var searchViewModel = AppContainer.shared.makeSearchViewModel()
 
     var body: some View {
         NavigationSplitView {
@@ -28,22 +29,35 @@ struct AppView: View {
                 Label(item.rawValue, systemImage: icon(for: item))
             }
         } detail: {
-            NavigationStack() {
+            NavigationStack {
                 Group {
-                    switch selectedItem {
-                    case .library:
-                        CategoriesView()
-                            .navigationTitle(selectedItem.rawValue)
-
-                    case .favorites:
-                        FavoritesView(
-                            viewModel: AppContainer.shared.makeFavoritesViewModel()
+                    if searchViewModel.isSearching {
+                        SearchContentView(
+                            searchViewModel: searchViewModel,
+                            scope: .library,
+                            showsResultsHeader: false,
+                            cell: appSearchResultRow
                         )
-                        .navigationTitle(selectedItem.rawValue)
-
-                    case .settings:
-                        SettingsView()
+                            .navigationTitle("Buscando em \"Biblioteca\"")
+                            .toolbar { searchToolbarItem }
+                    } else {
+                        switch selectedItem {
+                        case .library:
+                            CategoriesView()
                             .navigationTitle(selectedItem.rawValue)
+                            .toolbar { searchToolbarItem }
+
+                        case .favorites:
+                            FavoritesView(
+                                viewModel: AppContainer.shared.makeFavoritesViewModel()
+                            )
+                            .navigationTitle(selectedItem.rawValue)
+                            .toolbar { searchToolbarItem }
+
+                        case .settings:
+                            SettingsView()
+                                .navigationTitle(selectedItem.rawValue)
+                        }
                     }
                 }
             }
@@ -55,16 +69,37 @@ struct AppView: View {
         )
     }
 
+    @ToolbarContentBuilder
+    private var searchToolbarItem: some ToolbarContent {
+        ToolbarItem(placement: .automatic) {
+            SearchBarView(viewModel: searchViewModel, context: .app, scope: .library)
+                .frame(width: 260)
+        }
+    }
+
+    private func appSearchResultRow(shortcut: Shortcut) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(shortcut.name)
+                .font(.body.weight(.medium))
+            Text(shortcut.keyCombination)
+                .font(.caption)
+                .foregroundColor(.secondary)
+            if let description = shortcut.shortcutDescription, !description.isEmpty {
+                Text(description)
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     private func icon(for item: MenuItem) -> String {
         switch item {
-        case .library:
-            return "keyboard"
-
-        case .favorites:
-            return "star"
-
-        case .settings:
-            return "gear"
+        case .library:   return "keyboard"
+        case .favorites: return "star"
+        case .settings:  return "gear"
         }
     }
 }

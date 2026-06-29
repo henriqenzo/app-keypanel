@@ -19,7 +19,6 @@ final class ShortcutRepository: ShortcutRepositoryProtocol {
         let descriptor = FetchDescriptor<ShortcutEntity>(
             sortBy: [SortDescriptor(\.name)]
         )
-        
         do {
             let entities = try modelContext.fetch(descriptor)
             return entities.map { $0.toDomain() }
@@ -29,45 +28,21 @@ final class ShortcutRepository: ShortcutRepositoryProtocol {
     }
     
     func fetchBy(category: Category) -> [Shortcut] {
-        let categoryId = category.id
-        
-        let descriptor = FetchDescriptor<ShortcutEntity>(
-            predicate: #Predicate<ShortcutEntity> { entity in
-                entity.category.id == categoryId
-            },
-            sortBy: [SortDescriptor(\.name)]
-        )
-        
-        do {
-            let entities = try modelContext.fetch(descriptor)
-            return entities.map { $0.toDomain() }
-        } catch {
-            print("Erro ao buscar atalhos por categoria: \(error)")
-            return []
+        fetchAll().filter { shortcut in
+            shortcut.category_id == category.id
         }
     }
     
     func search(query: String) -> [Shortcut] {
-        guard !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            return fetchAll()
-        }
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return fetchAll() }
         
-        let lowercasedQuery = query.lowercased()
-        
-        let descriptor = FetchDescriptor<ShortcutEntity>(
-            predicate: #Predicate<ShortcutEntity> { entity in
-                entity.name.localizedStandardContains(lowercasedQuery) ||
-                entity.searchTerms.contains { $0.localizedStandardContains(lowercasedQuery) }
-            },
-            sortBy: [SortDescriptor(\.name)]
-        )
-        
-        do {
-            let entities = try modelContext.fetch(descriptor)
-            return entities.map { $0.toDomain() }
-        } catch {
-            print("Erro ao realizar busca de atalhos: \(error)")
-            return []
+        //  SwiftData NÃO suporta #Predicate com .contains em arrays de String
+        // Solução: busca todos e filtra em memória
+        let lowercased = trimmed.lowercased()
+        return fetchAll().filter { shortcut in
+            shortcut.name.lowercased().contains(lowercased) ||
+            shortcut.searchTerms.contains { $0.lowercased().contains(lowercased) }
         }
     }
 }
