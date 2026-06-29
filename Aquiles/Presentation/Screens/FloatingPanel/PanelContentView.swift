@@ -40,16 +40,18 @@ struct PanelContentView: View {
                     scope: .library,
                     cell: panelShortcutRow
                 )
+            } else if searchViewModel.shouldShowHistoryOverlay {
+                // Histórico cobre toda a área do painel enquanto a busca
+                // está focada (sem texto/resultado ainda). Recomendações e
+                // Favoritos ficam ocultos até o usuário sair ou pesquisar.
+                ScrollView {
+                    SearchHistoryListView(
+                        searchViewModel: searchViewModel,
+                        context: .floatingPanel,
+                        scope: .library
+                    )
+                }
             } else {
-                SearchContentView(
-                    searchViewModel: searchViewModel,
-                    context: .floatingPanel,
-                    scope: .library,
-                    showsResultsHeader: false,
-                    cell: panelShortcutRow
-                )
-                Divider()
-
                 Picker(selection: $selectedMenu, label: EmptyView()) {
                     Text("Recomendações").tag(0)
                     Text("Favoritos").tag(1)
@@ -68,6 +70,13 @@ struct PanelContentView: View {
         .frame(width: 400, height: 300)
         .background(.ultraThinMaterial)
         .cornerRadius(16)
+        .onTapGesture {
+            // Clique fora da barra (em qualquer área do painel) fecha o histórico,
+            // sem afetar busca já confirmada (isSearching) nem o texto digitado.
+            if searchViewModel.shouldShowHistoryOverlay {
+                searchViewModel.dismissHistoryOverlay()
+            }
+        }
     }
 
     private func panelShortcutRow(shortcut: Shortcut) -> some View {

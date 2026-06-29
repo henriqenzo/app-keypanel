@@ -57,7 +57,7 @@ struct ShortcutView: View {
         }
         .navigationTitle(searchViewModel.isSearching ? "Buscando em \"\(selectedCategory.name)\"" : selectedCategory.name)
         .toolbar {
-            ToolbarItem(placement: .automatic) {
+            ToolbarItem(placement: .primaryAction) {
                 SearchBarView(
                     viewModel: searchViewModel,
                     context: .app,
@@ -66,6 +66,11 @@ struct ShortcutView: View {
                 .frame(width: 260)
             }
         }
+        .searchHistoryOverlay(
+            viewModel: searchViewModel,
+            context: .app,
+            scope: .category(selectedCategory)
+        )
         .onAppear {
             shortcutsInSelectedCategory = shortcutViewModel.fetchBy(category: selectedCategory)
         }

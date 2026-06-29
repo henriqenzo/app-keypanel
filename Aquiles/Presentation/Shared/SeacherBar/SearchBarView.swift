@@ -18,6 +18,8 @@ struct SearchBarView: View {
     var context: SearchBarContext = .app
     var scope: SearchScope = .library
 
+    @FocusState private var isTextFieldFocused: Bool
+
     private var fontSize: CGFloat {
         context == .floatingPanel ? 13 : 14
     }
@@ -43,6 +45,7 @@ struct SearchBarView: View {
             TextField(placeholder, text: $viewModel.searchText)
                 .textFieldStyle(.plain)
                 .font(.system(size: fontSize))
+                .focused($isTextFieldFocused)
                 .onSubmit {
                     viewModel.submitSearch(in: scope)
                 }
@@ -69,6 +72,16 @@ struct SearchBarView: View {
                         .strokeBorder(Color.secondary.opacity(0.2), lineWidth: 1)
                 )
         )
+        .onChange(of: isTextFieldFocused) { _, focused in
+            if focused {
+                viewModel.isFocused = true
+            }
+        }
+        .onChange(of: viewModel.isFocused) { _, focused in
+            if isTextFieldFocused != focused {
+                isTextFieldFocused = focused
+            }
+        }
     }
 
     private var placeholder: String {

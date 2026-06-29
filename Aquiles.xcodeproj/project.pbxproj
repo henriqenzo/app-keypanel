@@ -94,6 +94,7 @@
 			membershipExceptions = (
 				FavoriteButton/FavoriteButtonView.swift,
 				FavoriteButton/FavoriteButtonViewModel.swift,
+				SeacherBar/SeachHistoryOverlayView.swift,
 				SeacherBar/SearchBarView.swift,
 				SeacherBar/SearchConteinerView.swift,
 				SeacherBar/SearchViewModel.swift,

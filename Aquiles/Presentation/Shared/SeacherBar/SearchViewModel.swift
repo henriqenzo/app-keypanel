@@ -32,6 +32,17 @@ final class SearchViewModel {
     var isSearching: Bool = false
     var hasNoResults: Bool = false
 
+    /// Indica se a barra de busca está focada (clicada).
+    /// Usado apenas para controlar a exibição do overlay/seção de histórico —
+    /// não interfere na lógica de busca ou persistência.
+    var isFocused: Bool = false
+
+    /// true quando o histórico deve ser exibido (cobrindo o restante do conteúdo):
+    /// usuário focou a barra mas ainda não submeteu uma busca.
+    var shouldShowHistoryOverlay: Bool {
+        isFocused && !isSearching
+    }
+
     var hasSearchText: Bool {
         !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
@@ -101,6 +112,14 @@ final class SearchViewModel {
         results = []
         isSearching = false
         hasNoResults = false
+        isFocused = false
         loadHistory()
+    }
+
+
+    /// Fecha o overlay de histórico sem limpar texto/resultados de uma busca já confirmada.
+    /// Usado quando o usuário clica fora da barra de busca.
+    func dismissHistoryOverlay() {
+        isFocused = false
     }
 }

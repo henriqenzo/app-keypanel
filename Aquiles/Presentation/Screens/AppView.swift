@@ -62,6 +62,7 @@ struct AppView: View {
                 }
             }
         }
+        .searchHistoryOverlay(viewModel: searchViewModel, context: .app, scope: .library)
         .background(
             WindowAccessor { window in
                 panelManager.appWindow = window
@@ -71,7 +72,7 @@ struct AppView: View {
 
     @ToolbarContentBuilder
     private var searchToolbarItem: some ToolbarContent {
-        ToolbarItem(placement: .automatic) {
+        ToolbarItem(placement: .primaryAction) {
             SearchBarView(viewModel: searchViewModel, context: .app, scope: .library)
                 .frame(width: 260)
         }

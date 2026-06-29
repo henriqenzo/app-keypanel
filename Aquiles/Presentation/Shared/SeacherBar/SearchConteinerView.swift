@@ -1,6 +1,9 @@
 //
-//  SearchConteinerView.swift
+//  SearchViewModel.swift
 //  Aquiles
+//
+//  Created by Késia Silva Viana on 26/06/26.
+//
 
 import SwiftUI
 
@@ -16,44 +19,11 @@ struct SearchContentView<Cell: View>: View {
             if searchViewModel.isSearching {
                 resultsSection
             } else {
-                historySection
-            }
-        }
-    }
-
-    // MARK: - Histórico
-
-    @ViewBuilder
-    private var historySection: some View {
-        if searchViewModel.recentHistory.isEmpty {
-            Text("Explore a biblioteca para começar a buscar atalhos.")
-                .font(.caption)
-                .foregroundColor(.secondary)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
-        } else {
-            VStack(alignment: .leading, spacing: 0) {
-                ForEach(searchViewModel.recentHistory, id: \.id) { item in
-                    Button(action: {
-                        searchViewModel.repeatSearch(from: item, in: scope)
-                    }) {
-                        HStack(spacing: 8) {
-                            Image(systemName: "clock.arrow.circlepath")
-                                .font(.system(size: context == .floatingPanel ? 11 : 12))
-                                .foregroundColor(.secondary)
-                            Text(item.query)
-                                .font(.system(size: 13))
-                                .foregroundColor(.primary)
-                            Spacer()
-                        }
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 8)
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-
-                    Divider().padding(.leading, 36)
-                }
+                SearchHistoryListView(
+                    searchViewModel: searchViewModel,
+                    context: context,
+                    scope: scope
+                )
             }
         }
     }
@@ -98,6 +68,48 @@ struct SearchContentView<Cell: View>: View {
                         cell(shortcut)
                         Divider()
                     }
+                }
+            }
+        }
+    }
+}
+
+// MARK: - Lista de histórico (reutilizada no overlay e no conteúdo inline)
+
+struct SearchHistoryListView: View {
+    var searchViewModel: SearchViewModel
+    var context: SearchBarContext = .app
+    var scope: SearchScope = .library
+
+    var body: some View {
+        if searchViewModel.recentHistory.isEmpty {
+            Text("Explore a biblioteca para começar a buscar atalhos.")
+                .font(.caption)
+                .foregroundColor(.secondary)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+        } else {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(searchViewModel.recentHistory, id: \.id) { item in
+                    Button(action: {
+                        searchViewModel.repeatSearch(from: item, in: scope)
+                    }) {
+                        HStack(spacing: 8) {
+                            Image(systemName: "clock.arrow.circlepath")
+                                .font(.system(size: context == .floatingPanel ? 11 : 12))
+                                .foregroundColor(.secondary)
+                            Text(item.query)
+                                .font(.system(size: 13))
+                                .foregroundColor(.primary)
+                            Spacer()
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 8)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+
+                    Divider().padding(.leading, 36)
                 }
             }
         }
