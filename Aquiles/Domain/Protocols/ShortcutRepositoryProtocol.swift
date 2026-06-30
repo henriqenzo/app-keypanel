@@ -11,4 +11,5 @@ protocol ShortcutRepositoryProtocol {
     func fetchAll() throws -> [Shortcut]
     func fetchBy(category: Category) -> [Shortcut]
     func search(query: String) -> [Shortcut]
+    func fetchSpecificShortcuts(names: [String]) throws -> [Shortcut]
 }

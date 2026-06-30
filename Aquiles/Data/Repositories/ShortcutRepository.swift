@@ -70,4 +70,18 @@ final class ShortcutRepository: ShortcutRepositoryProtocol {
             return []
         }
     }
+    
+    func fetchSpecificShortcuts(names: [String]) throws -> [Shortcut] {
+        let predicate = #Predicate<ShortcutEntity> { entity in
+            names.contains(entity.name)
+        }
+        
+        let descriptor = FetchDescriptor<ShortcutEntity>(predicate: predicate)
+        
+        // Busca as entidades do banco de dados
+        let entities = try modelContext.fetch(descriptor)
+        
+        // Converte aqui dentro para objetos de domínio [Shortcut] antes de enviar para a ViewModel
+        return entities.map { $0.toDomain() }
+    }
 }
