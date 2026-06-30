@@ -12,7 +12,7 @@ struct SearchHistoryOverlayView: View {
     var context: SearchBarContext = .app
     var scope: SearchScope = .library
 
-    // Largura do overlay
+    // Largura do overlay (por padrão acompanha a largura real da barra de busca)
     var width: CGFloat = 260
 
     var body: some View {
@@ -34,65 +34,95 @@ struct SearchHistoryOverlayView: View {
             RoundedRectangle(cornerRadius: 10)
                 .strokeBorder(Color.secondary.opacity(0.15), lineWidth: 1)
         )
-        .shadow(color: .black.opacity(0.15), radius: 12, x: 0, y: 6)
+       
+        .compositingGroup()
     }
 }
 
 // Modificador de conveniência: anexa o mini overlay de histórico,
-// alinhado ao topo-direito (mesma posição da barra de busca na toolbar),
+// ancorado exatamente embaixo da barra de busca real (usando a posição
+// publicada por SearchBarView via SearchBarFramePreferenceKey),
 // e fecha automaticamente ao clicar fora.
 struct SearchHistoryOverlayModifier: ViewModifier {
     var searchViewModel: SearchViewModel
     var context: SearchBarContext = .app
     var scope: SearchScope = .library
-    var width: CGFloat = 260
+
+    /// Gap vertical entre a barra de busca e o topo do overlay
+    var verticalGap: CGFloat = 6
+
+    @State private var searchBarFrame: CGRect = .zero
 
     func body(content: Content) -> some View {
-        content
-            .overlay(alignment: .topTrailing) {
-                if searchViewModel.shouldShowHistoryOverlay {
-                    SearchHistoryOverlayView(
-                        searchViewModel: searchViewModel,
-                        context: context,
-                        scope: scope,
-                        width: width
-                    )
-                    .padding(.top, 6)
-                    .padding(.trailing, 16)
-                    .transition(.opacity.combined(with: .move(edge: .top)))
-                    .zIndex(1)
+        GeometryReader { containerProxy in
+            content
+                .coordinateSpace(name: SearchBarView.coordinateSpaceName)
+                // Catcher invisível: precisa ser .overlay (acima do conteúdo),
+                // não .background, senão Lists/ScrollViews/Tables do conteúdo
+                // principal "roubam" o toque antes dele chegar até aqui.
+                .overlay {
+                    if searchViewModel.shouldShowHistoryOverlay {
+                        Color.black.opacity(0.0001)
+                            .ignoresSafeArea()
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                searchViewModel.dismissHistoryOverlay()
+                            }
+                    }
                 }
-            }
-            .background(alignment: .topLeading) {
-                // Área invisível que cobre a janela; clicar fora do overlay fecha o histórico.
-                if searchViewModel.shouldShowHistoryOverlay {
-                    Color.black.opacity(0.0001)
-                        .ignoresSafeArea()
-                        .onTapGesture {
-                            searchViewModel.dismissHistoryOverlay()
-                        }
+                .overlay(alignment: .topLeading) {
+                    if searchViewModel.shouldShowHistoryOverlay, searchBarFrame != .zero {
+                        // Posição local = frame global da barra de busca menos a origem
+                        // do container (que mede a si mesmo no mesmo coordinate space).
+                        let localX = searchBarFrame.minX - containerProxy.frame(in: .named(SearchBarView.coordinateSpaceName)).minX
+                        let localY = searchBarFrame.maxY - containerProxy.frame(in: .named(SearchBarView.coordinateSpaceName)).minY
+
+                        SearchHistoryOverlayView(
+                            searchViewModel: searchViewModel,
+                            context: context,
+                            scope: scope,
+                            width: searchBarFrame.width
+                        )
+                        .offset(x: localX, y: localY + verticalGap)
+                        .transition(.opacity.combined(with: .move(edge: .top)))
+                    }
                 }
-            }
-            .animation(.easeOut(duration: 0.15), value: searchViewModel.shouldShowHistoryOverlay)
+                .onPreferenceChange(SearchBarFramePreferenceKey.self) { frame in
+                    searchBarFrame = frame
+                }
+        }
+        .animation(.easeOut(duration: 0.15), value: searchViewModel.shouldShowHistoryOverlay)
     }
 }
 
 extension View {
     // Exibe o mini overlay de histórico de busca por cima do conteúdo,
-    // no canto superior direito, quando a barra de busca estiver focada.
+    // ancorado dinamicamente embaixo da barra de busca, quando ela
+    // estiver focada.
     func searchHistoryOverlay(
         viewModel: SearchViewModel,
         context: SearchBarContext = .app,
-        scope: SearchScope = .library,
-        width: CGFloat = 260
+        scope: SearchScope = .library
     ) -> some View {
         modifier(
             SearchHistoryOverlayModifier(
                 searchViewModel: viewModel,
                 context: context,
-                scope: scope,
-                width: width
+                scope: scope
             )
         )
     }
 }
+
+///  Criado para permitir que o overlay de histórico se posicione
+struct SearchBarFramePreferenceKey: PreferenceKey {
+    static var defaultValue: CGRect = .zero
+ 
+    static func reduce(value: inout CGRect, nextValue: () -> CGRect) {
+        let next = nextValue()
+        if next != .zero {
+            value = next
+        }
+    }
+}
+ 

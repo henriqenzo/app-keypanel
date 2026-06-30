@@ -43,7 +43,8 @@ final class SearchViewModel {
     /// true quando o histórico deve ser exibido (cobrindo o restante do conteúdo):
     /// usuário focou a barra mas ainda não submeteu uma busca.
     var shouldShowHistoryOverlay: Bool {
-        isFocused && !isSearching
+        let result = isFocused && !isSearching
+        return result
     }
 
     var hasSearchText: Bool {

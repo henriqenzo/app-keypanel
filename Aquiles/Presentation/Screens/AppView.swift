@@ -12,17 +12,17 @@ enum MenuItem: String, CaseIterable, Identifiable {
     case library = "Biblioteca"
     case favorites = "Favoritos"
     case settings = "Configurações"
-
+    
     var id: MenuItem { self }
 }
 
 struct AppView: View {
-
+    
     @EnvironmentObject private var panelManager: PanelManager
     
     @State private var selectedItem: MenuItem = .library
     @State private var searchViewModel = AppContainer.shared.makeSearchViewModel()
-
+    
     /// Scope de busca varia de acordo com a aba selecionada:
     /// na Biblioteca busca em todos os atalhos, em Favoritos busca apenas
     /// entre os atalhos favoritados.
@@ -36,7 +36,7 @@ struct AppView: View {
             return .library
         }
     }
-
+    
     var body: some View {
         NavigationSplitView {
             List(MenuItem.allCases, selection: $selectedItem) { item in
@@ -52,22 +52,22 @@ struct AppView: View {
                             showsResultsHeader: false,
                             cell: appSearchResultRow
                         )
-                            .navigationTitle("Buscando em \"\(currentScope.title)\"")
-                            .toolbar { searchToolbarItem }
+                        .navigationTitle("Buscando em \"\(currentScope.title)\"")
+                        .toolbar { searchToolbarItem }
                     } else {
                         switch selectedItem {
                         case .library:
                             CategoriesView()
-                            .navigationTitle(selectedItem.rawValue)
-                            .toolbar { searchToolbarItem }
-
+                                .navigationTitle(selectedItem.rawValue)
+                                .toolbar { searchToolbarItem }
+                            
                         case .favorites:
                             FavoritesView(
                                 viewModel: AppContainer.shared.makeFavoritesViewModel()
                             )
                             .navigationTitle(selectedItem.rawValue)
                             .toolbar { searchToolbarItem }
-
+                            
                         case .settings:
                             SettingsView()
                                 .navigationTitle(selectedItem.rawValue)
@@ -88,10 +88,11 @@ struct AppView: View {
     private var searchToolbarItem: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
             SearchBarView(viewModel: searchViewModel, context: .app, scope: currentScope)
-                .frame(width: 260)
+                .frame(width: 260, height: 28) //  Define uma altura explícita padrão para barras do macOS
+                            .clipped()
         }
     }
-
+    
     private func appSearchResultRow(shortcut: Shortcut) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
@@ -106,9 +107,9 @@ struct AppView: View {
                         .foregroundColor(.secondary)
                 }
             }
-
+            
             Spacer()
-
+            
             FavoriteButtonView(
                 viewModel: AppContainer.shared.makeFavoriteButtonViewModel(shortcutId: shortcut.id)
             )
@@ -117,7 +118,7 @@ struct AppView: View {
         .padding(.vertical, 8)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
-
+    
     private func icon(for item: MenuItem) -> String {
         switch item {
         case .library:   return "keyboard"
