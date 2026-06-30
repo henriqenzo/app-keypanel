@@ -71,8 +71,6 @@
 				Onboard/OnboardViewModel.swift,
 				Recommended/RecommendedView.swift,
 				Recommended/RecommendedViewModel.swift,
-				Search/SearchView.swift,
-				Search/SearchViewModel.swift,
 				Settings/Components/LaunchAtLoginToggleView.swift,
 				Settings/Components/MenuBarIconPickerView.swift,
 				Settings/Components/MenuBarToggleView.swift,
