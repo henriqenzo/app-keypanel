@@ -93,17 +93,25 @@ struct AppView: View {
     }
 
     private func appSearchResultRow(shortcut: Shortcut) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(shortcut.name)
-                .font(.body.weight(.medium))
-            Text(shortcut.keyCombination)
-                .font(.caption)
-                .foregroundColor(.secondary)
-            if let description = shortcut.shortcutDescription, !description.isEmpty {
-                Text(description)
+        HStack {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(shortcut.name)
+                    .font(.body.weight(.medium))
+                Text(shortcut.keyCombination)
                     .font(.caption)
                     .foregroundColor(.secondary)
+                if let description = shortcut.shortcutDescription, !description.isEmpty {
+                    Text(description)
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
             }
+
+            Spacer()
+
+            FavoriteButtonView(
+                viewModel: AppContainer.shared.makeFavoriteButtonViewModel(shortcutId: shortcut.id)
+            )
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)

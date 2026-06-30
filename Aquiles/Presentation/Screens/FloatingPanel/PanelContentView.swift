@@ -89,6 +89,10 @@ struct PanelContentView: View {
                     .foregroundColor(.secondary)
             }
             Spacer()
+
+            FavoriteButtonView(
+                viewModel: AppContainer.shared.makeFavoriteButtonViewModel(shortcutId: shortcut.id)
+            )
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 7)
