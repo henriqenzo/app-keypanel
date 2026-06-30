@@ -26,7 +26,7 @@ struct MenuBarToggleView: View {
             Toggle("", isOn: $showMenuBarIcon)
                 .labelsHidden()
                 .toggleStyle(.switch)
-                .tint(.blue)
+                .tint(.accentColor)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 16)
