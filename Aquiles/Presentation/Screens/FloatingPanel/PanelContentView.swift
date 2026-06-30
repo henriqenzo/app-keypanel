@@ -61,7 +61,7 @@ struct PanelContentView: View {
                 .padding(.vertical, 8)
 
                 if selectedMenu == 0 {
-                    RecommendedView()
+                    RecommendedView(viewModel: AppContainer.shared.makeRecommendedViewModel())
                 } else {
                     FavoritesView(viewModel: AppContainer.shared.makeFavoritesViewModel())
                 }

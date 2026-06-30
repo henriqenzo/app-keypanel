@@ -53,6 +53,7 @@
 				"Category+Ext.swift",
 				"History+Ext.swift",
 				"Shortcut+Ext.swift",
+				"String+Ext.swift",
 			);
 			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
 		};
@@ -75,6 +76,7 @@
 				Settings/Components/MenuBarToggleView.swift,
 				Settings/SettingsView.swift,
 				Settings/SettingsViewModel.swift,
+				Shortcut/ShortcutTableView.swift,
 				Shortcut/ShortcutView.swift,
 				Shortcut/ShortcutViewModel.swift,
 			);
@@ -94,6 +96,8 @@
 			membershipExceptions = (
 				FavoriteButton/FavoriteButtonView.swift,
 				FavoriteButton/FavoriteButtonViewModel.swift,
+				Key/KeyCombinationView.swift,
+				Key/KeyView.swift,
 				SeacherBar/SeachHistoryOverlayView.swift,
 				SeacherBar/SearchBarView.swift,
 				SeacherBar/SearchConteinerView.swift,
