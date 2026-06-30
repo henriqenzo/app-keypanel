@@ -98,10 +98,6 @@
 				FavoriteButton/FavoriteButtonViewModel.swift,
 				Key/KeyCombinationView.swift,
 				Key/KeyView.swift,
-				SeacherBar/SeachHistoryOverlayView.swift,
-				SeacherBar/SearchBarView.swift,
-				SeacherBar/SearchConteinerView.swift,
-				SeacherBar/SearchViewModel.swift,
 			);
 			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
 		};

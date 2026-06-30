@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct RecommendedView: View {
-    // Injetamos ou mantemos o estado da ViewModel
+
     @State var viewModel: RecommendedViewModel
     
     var body: some View {
@@ -12,9 +12,7 @@ struct RecommendedView: View {
             VStack(spacing: 0) {
                 ForEach(viewModel.recommendedShortcuts) { shortcut in
                     
-                    // Note: Ajustei para FavoriteRowView para coincidir com o componente sem o "s" extra
                     FavoritesRowView(shortcut: shortcut, onToggle: {
-                        // Quando houver uma alteração de estado no botão, recarregamos do banco
                         viewModel.fetchRecommendations()
                     })
                     .padding(.horizontal, 16)
