@@ -24,26 +24,14 @@ struct FavoritesRowView: View{
                 Text(shortcut.name)
                     .font(.body)
                     .fontWeight(.medium)
-                
-                if let description = shortcut.shortcutDescription{
-                    Text(description)
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
-                }
             }
             
             Spacer()
             
             //Coluna 2: combinação de teclas
-            HStack(spacing: 4){
-                Text(shortcut.keyCombination)
-                    .font(.system(size: 11, weight: .bold, design: .monospaced)) // Fonte estilo código
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 4)
-                    .background(Color.primary.opacity(0.1)) // Fundo cinza bem claro adaptável (Dark/Light mode)
-                    .cornerRadius(4)
-            }
-            .frame(width: 80, alignment: .center)
+            KeyCombinationView(keys: shortcut.keyCombination.parseKeyCombination())
+                .padding(.trailing, 8)
+
             
             //Coluna 3: botao estrela
             FavoriteButtonView(

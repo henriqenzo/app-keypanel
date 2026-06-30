@@ -39,7 +39,7 @@ struct PreviewMockContainer {
             id: UUID(uuidString: "11111111-1111-1111-1111-111111111111")!, // ID fixo para testes se precisar
             category: mockCategory,
             name: "Copiar",
-            keyCombination: "⌘C",
+            keyCombination: "⌘ + C",
             searchTerms: ["copy", "copiar"],
             favorited: false
         )
@@ -48,7 +48,7 @@ struct PreviewMockContainer {
             id: UUID(),
             category: mockCategory,
             name: "Colar",
-            keyCombination: "⌘V",
+            keyCombination: "⌘ + V",
             searchTerms: ["paste", "colar"],
             favorited: true // Um já favoritado para testar a estrela amarela!
         )
