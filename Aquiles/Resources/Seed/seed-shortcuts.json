@@ -1849,7 +1849,7 @@
     "id": "80adee22-57a5-49c9-b89d-8fdeec724f01",
     "category_id": "b9708a03-07ee-4a2d-9902-dfaaa07e49fd",
     "name": "Ajustes de Brilho",
-    "keyCombination": "⌥ + Brilho",
+    "keyCombination": "⌥ + F1",
     "shortcutDescription": "Abre os ajustes de tela diretamente",
     "searchTerms": [
       "ajustes de brilho",
@@ -1857,7 +1857,8 @@
       "configuracoes de tela",
       "option",
       "alt",
-      "brilho"
+      "brilho",
+      "f1"
     ],
     "favorited": false,
     "favoritedAt": null
@@ -1912,7 +1913,7 @@
     "id": "b678ee6a-1d94-4311-8d9c-d5d1daab09b1",
     "category_id": "b9708a03-07ee-4a2d-9902-dfaaa07e49fd",
     "name": "Ajustes de Som",
-    "keyCombination": "⌥ + Volume",
+    "keyCombination": "⌥ + F11",
     "shortcutDescription": "Abre os ajustes de som diretamente",
     "searchTerms": [
       "ajustes de som",
@@ -1920,7 +1921,8 @@
       "configuracoes de audio",
       "option",
       "alt",
-      "volume"
+      "volume",
+      "f11"
     ],
     "favorited": false,
     "favoritedAt": null
@@ -2001,7 +2003,7 @@
     "id": "2f53c872-938b-4219-a32b-dd3c51d62cb9",
     "category_id": "12b269d2-fb1d-4868-bb96-80a2fc1a248a",
     "name": "Janela Específica",
-    "keyCombination": "⇧ + ⌘ + 4 + ␣",
+    "keyCombination": "⇧ + ⌘ + 4 + Espaço",
     "shortcutDescription": "Captura uma janela específica com um clique",
     "searchTerms": [
       "janela especifica",
@@ -2595,7 +2597,7 @@
     "id": "a88231ab-25e3-4f1c-a691-4060170b8848",
     "category_id": "ce3a6fa3-930f-460d-831b-1a4f5dae4315",
     "name": "Aba por Número",
-    "keyCombination": "⌘ + 1 a 9",
+    "keyCombination": "⌘ + 1-9",
     "shortcutDescription": "Vai diretamente para a aba de número correspondente",
     "searchTerms": [
       "aba por numero",
@@ -2603,7 +2605,9 @@
       "ir para aba especifica",
       "cmd",
       "command",
-      "1 a 9"
+      "1 a 9",
+      "1-9",
+      "numeros"
     ],
     "favorited": false,
     "favoritedAt": null
