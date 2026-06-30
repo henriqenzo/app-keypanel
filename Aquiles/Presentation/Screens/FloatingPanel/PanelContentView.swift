@@ -30,7 +30,7 @@ struct PanelContentView: View {
             .pickerStyle(.segmented)
             
             if selectedMenu == 0 {
-                RecommendedView()
+                RecommendedView(viewModel: AppContainer.shared.makeRecommendedViewModel())
             } else {
                FavoritesView(viewModel: AppContainer.shared.makeFavoritesViewModel())
             }
