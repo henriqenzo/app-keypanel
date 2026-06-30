@@ -32,7 +32,7 @@ struct ShortcutView: View {
                     cell: categorySearchResultRow
                 )
             } else {
-                ShortcutTableView(shortcutsInSelectedCategory: shortcutsInSelectedCategory)
+                ShortcutTableView(shortcuts: shortcutsInSelectedCategory)
             }
         }
         .navigationTitle(searchViewModel.isSearching ? "Buscando em \"\(selectedCategory.name)\"" : selectedCategory.name)
