@@ -76,9 +76,16 @@ final class AppContainer {
         let shortcutRepository: ShortcutRepositoryProtocol = ShortcutRepository(modelContext: context)
         return RecommendedViewModel(repository: shortcutRepository)
     }
-    
+
+    // MARK: - Search
+    /// SearchViewModel com histórico persistido + busca nos atalhos
     func makeSearchViewModel() -> SearchViewModel {
-        return SearchViewModel()
+        let historyRepository: HistoryRepositoryProtocol = HistoryRepository(modelContext: context)
+        let shortcutRepository: ShortcutRepositoryProtocol = ShortcutRepository(modelContext: context)
+        return SearchViewModel(
+            historyRepository: historyRepository,
+            shortcutRepository: shortcutRepository
+        )
     }
     
     func makeShortcutViewModel() -> ShortcutViewModel {

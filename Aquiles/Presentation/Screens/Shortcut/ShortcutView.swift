@@ -10,6 +10,7 @@ import SwiftUI
 struct ShortcutView: View {
     
     @State private var shortcutViewModel: ShortcutViewModel
+    @State private var searchViewModel = AppContainer.shared.makeSearchViewModel()
         
     let selectedCategory: Category
     @State private var shortcutsInSelectedCategory: [Shortcut] = []
@@ -23,12 +24,57 @@ struct ShortcutView: View {
     
     var body: some View {
         VStack {
-            ShortcutTableView(shortcutsInSelectedCategory: shortcutsInSelectedCategory)
+            if searchViewModel.isSearching {
+                SearchContentView(
+                    searchViewModel: searchViewModel,
+                    scope: .category(selectedCategory),
+                    showsResultsHeader: false,
+                    cell: categorySearchResultRow
+                )
+            } else {
+                ShortcutTableView(shortcutsInSelectedCategory: shortcutsInSelectedCategory)
+            }
         }
-        .navigationTitle(selectedCategory.name)
+        .navigationTitle(searchViewModel.isSearching ? "Buscando em \"\(selectedCategory.name)\"" : selectedCategory.name)
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                SearchBarView(
+                    viewModel: searchViewModel,
+                    context: .app,
+                    scope: .category(selectedCategory)
+                )
+                .frame(width: 260)
+            }
+        }
+        .searchHistoryOverlay(
+            viewModel: searchViewModel,
+            context: .app,
+            scope: .category(selectedCategory)
+        )
         .onAppear {
             shortcutsInSelectedCategory = shortcutViewModel.fetchBy(category: selectedCategory)
         }
+    }
+
+    private func categorySearchResultRow(shortcut: Shortcut) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(shortcut.name)
+                    .font(.body.weight(.medium))
+                Text(shortcut.keyCombination)
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
+
+            Spacer()
+
+            FavoriteButtonView(
+                viewModel: AppContainer.shared.makeFavoriteButtonViewModel(shortcutId: shortcut.id)
+            )
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

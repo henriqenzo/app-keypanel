@@ -25,6 +25,7 @@ final class PanelManager: ObservableObject {
         }
 
         panel?.positionTopRight()
+        NSApp.activate(ignoringOtherApps: true)
         panel?.makeKeyAndOrderFront(nil)
     }
 

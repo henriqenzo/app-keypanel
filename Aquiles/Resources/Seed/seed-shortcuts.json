@@ -1231,6 +1231,50 @@
     "favorited": false,
     "favoritedAt": null
   },
+    {
+      "id": "d9a6b1e2-6b24-4fd8-9c95-3d88d4e4d001",
+      "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
+      "name": "Copiar formatação",
+      "keyCombination": "⌥ + ⌘ + C",
+      "shortcutDescription": "Copia a formatação (estilo) de um texto para aplicá-la em outro.",
+      "searchTerms": [
+        "copiar formatação",
+        "copiar estilo",
+        "copy formatting",
+        "copy style",
+        "estilo",
+        "formatação",
+        "option",
+        "alt",
+        "cmd",
+        "command",
+        "c"
+      ],
+      "favorited": false,
+      "favoritedAt": null
+    },
+    {
+      "id": "1f84f32a-71d6-4d61-89b5-65a8efea7002",
+      "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
+      "name": "Colar formatação",
+      "keyCombination": "⌥ + ⌘ + V",
+      "shortcutDescription": "Aplica a formatação (estilo) copiada de outro lugar.",
+      "searchTerms": [
+        "colar formatação",
+        "colar estilo",
+        "paste formatting",
+        "paste style",
+        "estilo",
+        "formatação",
+        "option",
+        "alt",
+        "cmd",
+        "command",
+        "v"
+      ],
+      "favorited": false,
+      "favoritedAt": null
+    },
   {
     "id": "38ad2e70-e6c7-4e9e-b97f-b33051d841a3",
     "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
