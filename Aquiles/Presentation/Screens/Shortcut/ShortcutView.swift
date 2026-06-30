@@ -32,27 +32,7 @@ struct ShortcutView: View {
                     cell: categorySearchResultRow
                 )
             } else {
-                Table(shortcutsInSelectedCategory) {
-                    TableColumn(
-                        Text("Ação do atalho").fontWeight(.bold)
-                    ) { shortcut in
-                        Text(shortcut.name)
-                    }
-                    TableColumn(
-                        Text("Teclas")
-                            .fontWeight(.medium)
-                            .foregroundStyle(.primary.opacity(0.5))
-                    ) { shortcut in
-                        Text(shortcut.keyCombination)
-                    }
-                    TableColumn(
-                        Text("Favorito")
-                            .fontWeight(.medium)
-                            .foregroundStyle(.primary.opacity(0.5))
-                    ) { shortcut in
-                        FavoriteButtonView(viewModel: AppContainer.shared.makeFavoriteButtonViewModel(shortcutId: shortcut.id))
-                    }
-                }
+                ShortcutTableView(shortcutsInSelectedCategory: shortcutsInSelectedCategory)
             }
         }
         .navigationTitle(searchViewModel.isSearching ? "Buscando em \"\(selectedCategory.name)\"" : selectedCategory.name)

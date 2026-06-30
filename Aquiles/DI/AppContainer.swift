@@ -73,7 +73,8 @@ final class AppContainer {
     }
     
     func makeRecommendedViewModel() -> RecommendedViewModel {
-        return RecommendedViewModel()
+        let shortcutRepository: ShortcutRepositoryProtocol = ShortcutRepository(modelContext: context)
+        return RecommendedViewModel(repository: shortcutRepository)
     }
 
     // MARK: - Search

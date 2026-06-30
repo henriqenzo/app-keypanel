@@ -42,6 +42,7 @@ struct AppView: View {
             List(MenuItem.allCases, selection: $selectedItem) { item in
                 Label(item.rawValue, systemImage: icon(for: item))
             }
+            .navigationSplitViewColumnWidth(min: 180, ideal: 200, max: 400)
         } detail: {
             NavigationStack {
                 Group {
@@ -75,8 +76,10 @@ struct AppView: View {
                     }
                 }
             }
+            .navigationSplitViewColumnWidth(min: 450, ideal: 600)
         }
         .searchHistoryOverlay(viewModel: searchViewModel, context: .app, scope: currentScope)
+        .frame(minWidth: 650, minHeight: 400)
         .background(
             WindowAccessor { window in
                 panelManager.appWindow = window
