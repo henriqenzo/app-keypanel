@@ -11,6 +11,7 @@ import Observation
 enum SearchScope {
     case library
     case category(Category)
+    case favorites
 
     var title: String {
         switch self {
@@ -18,6 +19,8 @@ enum SearchScope {
             return "Biblioteca"
         case .category(let category):
             return category.name
+        case .favorites:
+            return "Favoritos"
         }
     }
 }
@@ -89,6 +92,10 @@ final class SearchViewModel {
         case .category(let category):
             found = shortcutRepository.search(query: trimmed).filter {
                 $0.category_id == category.id
+            }
+        case .favorites:
+            found = shortcutRepository.search(query: trimmed).filter {
+                $0.favorited
             }
         }
 

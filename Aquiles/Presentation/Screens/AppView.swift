@@ -23,6 +23,20 @@ struct AppView: View {
     @State private var selectedItem: MenuItem = .library
     @State private var searchViewModel = AppContainer.shared.makeSearchViewModel()
 
+    /// Scope de busca varia de acordo com a aba selecionada:
+    /// na Biblioteca busca em todos os atalhos, em Favoritos busca apenas
+    /// entre os atalhos favoritados.
+    private var currentScope: SearchScope {
+        switch selectedItem {
+        case .library:
+            return .library
+        case .favorites:
+            return .favorites
+        case .settings:
+            return .library
+        }
+    }
+
     var body: some View {
         NavigationSplitView {
             List(MenuItem.allCases, selection: $selectedItem) { item in
@@ -34,11 +48,11 @@ struct AppView: View {
                     if searchViewModel.isSearching {
                         SearchContentView(
                             searchViewModel: searchViewModel,
-                            scope: .library,
+                            scope: currentScope,
                             showsResultsHeader: false,
                             cell: appSearchResultRow
                         )
-                            .navigationTitle("Buscando em \"Biblioteca\"")
+                            .navigationTitle("Buscando em \"\(currentScope.title)\"")
                             .toolbar { searchToolbarItem }
                     } else {
                         switch selectedItem {
@@ -62,7 +76,7 @@ struct AppView: View {
                 }
             }
         }
-        .searchHistoryOverlay(viewModel: searchViewModel, context: .app, scope: .library)
+        .searchHistoryOverlay(viewModel: searchViewModel, context: .app, scope: currentScope)
         .background(
             WindowAccessor { window in
                 panelManager.appWindow = window
@@ -73,7 +87,7 @@ struct AppView: View {
     @ToolbarContentBuilder
     private var searchToolbarItem: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
-            SearchBarView(viewModel: searchViewModel, context: .app, scope: .library)
+            SearchBarView(viewModel: searchViewModel, context: .app, scope: currentScope)
                 .frame(width: 260)
         }
     }
