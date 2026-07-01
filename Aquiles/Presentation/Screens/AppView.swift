@@ -21,17 +21,17 @@ struct AppView: View {
     @EnvironmentObject private var panelManager: PanelManager
     
     @State private var selectedItem: MenuItem = .library
+    
+    // Instancia o gerenciador de busca principal que cuidará das pesquisas na janela do app
     @State private var searchViewModel = AppContainer.shared.makeSearchViewModel()
     
-    /// Scope de busca varia de acordo com a aba selecionada:
-    /// na Biblioteca busca em todos os atalhos, em Favoritos busca apenas
-    /// entre os atalhos favoritados.
+    // Define onde a busca deve procurar dependendo de qual aba do menu lateral está selecionada
     private var currentScope: SearchScope {
         switch selectedItem {
         case .library:
-            return .library
+            return .library     // Busca na biblioteca inteira
         case .favorites:
-            return .favorites
+            return .favorites   // Filtra e busca apenas entre os favoritos
         case .settings:
             return .library
         }
@@ -46,16 +46,18 @@ struct AppView: View {
         } detail: {
             NavigationStack {
                 Group {
+                    // INTERCEPTOR: Se o usuário iniciou uma busca, congela a aba atual do app
+                    // e joga na tela a View de resultados da pesquisa global.
                     if searchViewModel.isSearching {
                         SearchContentView(
                             searchViewModel: searchViewModel,
                             scope: currentScope,
-                            showsResultsHeader: false,
-                            cell: appSearchResultRow
+                            showsResultsHeader: false
                         )
                         .navigationTitle("Buscando em \"\(currentScope.title)\"")
                         .toolbar { searchToolbarItem }
                     } else {
+                        // Fluxo de visualização padrão caso o usuário NÃO esteja pesquisando nada
                         switch selectedItem {
                         case .library:
                             CategoriesView()
@@ -78,6 +80,7 @@ struct AppView: View {
             }
             .navigationSplitViewColumnWidth(min: 450, ideal: 600)
         }
+        // Aplica o histórico flutuante configurado para seguir a barra superior da janela principal
         .searchHistoryOverlay(viewModel: searchViewModel, context: .app, scope: currentScope)
         .frame(minWidth: 650, minHeight: 400)
         .background(
@@ -87,39 +90,14 @@ struct AppView: View {
         )
     }
 
+    // MARK: - Injeção da Barra de Busca na Toolbar Principal do Mac
     @ToolbarContentBuilder
     private var searchToolbarItem: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
             SearchBarView(viewModel: searchViewModel, context: .app, scope: currentScope)
-                .frame(width: 260, height: 28) //  Define uma altura explícita padrão para barras do macOS
-                            .clipped()
+                .frame(width: 260, height: 28) // Altura padrão bem adaptada para o design do macOS
+                .clipped()
         }
-    }
-    
-    private func appSearchResultRow(shortcut: Shortcut) -> some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(shortcut.name)
-                    .font(.body.weight(.medium))
-                Text(shortcut.keyCombination)
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-                if let description = shortcut.shortcutDescription, !description.isEmpty {
-                    Text(description)
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                }
-            }
-            
-            Spacer()
-            
-            FavoriteButtonView(
-                viewModel: AppContainer.shared.makeFavoriteButtonViewModel(shortcutId: shortcut.id)
-            )
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 8)
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
     
     private func icon(for item: MenuItem) -> String {
