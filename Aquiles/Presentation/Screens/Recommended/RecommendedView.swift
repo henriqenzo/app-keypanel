@@ -12,13 +12,15 @@ struct RecommendedView: View {
             VStack(spacing: 0) {
                 ForEach(viewModel.recommendedShortcuts) { shortcut in
                     
-                    ShortcutRowView(shortcut: shortcut)
-                    .padding(.horizontal, 16)
+                    FavoritesRowView(shortcut: shortcut, onToggle: {
+                        viewModel.fetchRecommendations()
+                    })
+                    .padding(.horizontal, 20)
                     
                     // Verifica se não é o último item da lista para desenhar o divisor
                     if shortcut.id != viewModel.recommendedShortcuts.last?.id {
                         Divider()
-                            .padding(.horizontal, 16)
+                            .padding(.horizontal, 20)
                     }
                 }
             }
