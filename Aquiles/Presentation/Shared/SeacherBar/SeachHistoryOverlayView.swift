@@ -28,13 +28,17 @@ struct SearchHistoryOverlayView: View {
         .frame(maxHeight: 280)
         .fixedSize(horizontal: false, vertical: true)
         .background(
-            RoundedRectangle(cornerRadius: 10)
-                .fill(.regularMaterial) // Fundo borrado nativo do macOS
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 10)
-                .strokeBorder(Color.secondary.opacity(0.15), lineWidth: 1) // Bordinha fina cinza
-        )
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(.ultraThinMaterial) // O material de vidro fosco mais fino e transparente do sistema
+                )
+                .background(
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(Color(nsColor: .windowBackgroundColor)) // Apenas uma névoa mínima para dar contraste no modo claro/escuro
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12)
+                        .strokeBorder(Color.primary.opacity(0.06), lineWidth: 1) // Bordinha ultra fina quase imperceptível, igual ao protótipo
+                )
         .compositingGroup()
     }
 }

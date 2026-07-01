@@ -135,7 +135,7 @@ struct SearchHistoryListView: View {
                     }
                     .buttonStyle(.plain)
 
-                    Divider().padding(.leading, 36)
+                
                 }
             }
         }
