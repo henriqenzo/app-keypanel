@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// O conteúdo visual interno do mini painel flutuante compacto (janela menor ativada por atalho do teclado).
 struct PanelContentView: View {
     
     @EnvironmentObject var panelManager: PanelManager
@@ -19,6 +20,7 @@ struct PanelContentView: View {
     var body: some View {
         VStack(spacing: 0) {
 
+            // Linha do topo: Barra de pesquisa compacta alinhada com o botão de "Home"
             HStack(spacing: 8) {
                 SearchBarView(viewModel: searchViewModel, context: .floatingPanel, scope: .library)
                     .frame(maxWidth: .infinity)
@@ -36,17 +38,18 @@ struct PanelContentView: View {
 
             //Divider()
 
+            // MARK: - Controle de Telas do Painel Flutuante
             if searchViewModel.isSearching {
+                // Caso 1: Busca concluída -> Mostra a lista compacta com os resultados encontrados
                 SearchContentView(
-                    searchViewModel: searchViewModel,
-                    context: .floatingPanel,
-                    scope: .library,
-                    cell: panelShortcutRow
-                )
+                       searchViewModel: searchViewModel,
+                       context: .floatingPanel,
+                       scope: .library,
+                       showsResultsHeader: false
+                   )
             } else if searchViewModel.shouldShowHistoryOverlay {
-                // Histórico cobre toda a área do painel enquanto a busca
-                // está focada (sem texto/resultado ainda). Recomendações e
-                // Favoritos ficam ocultos até o usuário sair ou pesquisar.
+                // Caso 2: Usuário clicou no campo de texto -> Como o painel tem tamanho fixo e pequeno (400x300),
+                // o histórico ocupa o corpo inteiro do painel temporariamente, escondendo o menu inferior.
                 ScrollView {
                     SearchHistoryListView(
                         searchViewModel: searchViewModel,
@@ -55,6 +58,10 @@ struct PanelContentView: View {
                     )
                 }
             } else {
+                // Caso 3: Estado inicial em repouso -> Mostra o seletor normal entre Recomendações e Favoritos
+                Picker(selection: $selectedMenu, label: EmptyView()) {
+                    Text("Recomendações").tag(0)
+                    Text("Favoritos").tag(1)
                 
                 HStack(spacing: 8){
                     
@@ -106,6 +113,8 @@ struct PanelContentView: View {
         .background(.ultraThinMaterial)
         .cornerRadius(16)
         .onTapGesture {
+            // Se o histórico estiver aberto cobrindo o painel e o usuário clicar em qualquer espacinho
+            // vazio fora da barra, remove o foco e faz a tela voltar para as Recomendações/Favoritos.
             if searchViewModel.shouldShowHistoryOverlay {
                 searchViewModel.dismissHistoryOverlay()
             }
@@ -117,16 +126,6 @@ struct PanelContentView: View {
         }
     }
 
-    private func panelShortcutRow(shortcut: Shortcut) -> some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(shortcut.name)
-                    .font(.system(size: 13, weight: .medium))
-                Text(shortcut.keyCombination)
-                    .font(.system(size: 11))
-                    .foregroundColor(.secondary)
-            }
-            Spacer()
 
             FavoriteButtonView(
                 viewModel: AppContainer.shared.makeFavoriteButtonViewModel(shortcutId: shortcut.id)

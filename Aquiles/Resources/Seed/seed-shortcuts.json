@@ -295,7 +295,7 @@
   {
     "id": "358adab2-c4ab-40c1-bf4f-88a6f6859fe4",
     "category_id": "d6dabe91-61af-4a7c-8a8e-0a6ac91fb717",
-    "name": "Fechar Tudo",
+    "name": "Fechar Todas as Janelas",
     "keyCombination": "⌥ + ⌘ + W",
     "shortcutDescription": "Fecha todas as janelas do app atual",
     "searchTerms": [
@@ -314,7 +314,7 @@
   {
     "id": "0e85abcf-6aff-47f3-85d7-3a4de156f40e",
     "category_id": "d6dabe91-61af-4a7c-8a8e-0a6ac91fb717",
-    "name": "Encerrar App",
+    "name": "Encerrar Aplicativo",
     "keyCombination": "⌘ + Q",
     "shortcutDescription": "Encerra o aplicativo atual",
     "searchTerms": [
@@ -354,7 +354,7 @@
   {
     "id": "868df0df-e4fe-4244-95b2-46b4814381d6",
     "category_id": "d6dabe91-61af-4a7c-8a8e-0a6ac91fb717",
-    "name": "Ajustes do App",
+    "name": "Ajustes do Aplicativo",
     "keyCombination": "⌘ + ,",
     "shortcutDescription": "Abre a janela de preferências do app atual",
     "searchTerms": [
@@ -372,7 +372,7 @@
   {
     "id": "a8a05b97-bdb8-4aaa-9ee4-78f274100583",
     "category_id": "d6dabe91-61af-4a7c-8a8e-0a6ac91fb717",
-    "name": "Ajuda do App",
+    "name": "Ajuda do Aplicativo",
     "keyCombination": "⌘ + ?",
     "shortcutDescription": "Abre o menu de Ajuda do aplicativo",
     "searchTerms": [
@@ -408,7 +408,7 @@
   {
     "id": "edd65d1d-74ff-4a3d-898d-b19f75c33548",
     "category_id": "d6dabe91-61af-4a7c-8a8e-0a6ac91fb717",
-    "name": "Alternar Apps",
+    "name": "Alternar Aplicativos",
     "keyCombination": "⌘ + Tab",
     "shortcutDescription": "Alterna entre os apps abertos",
     "searchTerms": [
@@ -445,7 +445,7 @@
   {
     "id": "e1b52325-6a5c-4a69-8569-4d1f7b9e1594",
     "category_id": "d6dabe91-61af-4a7c-8a8e-0a6ac91fb717",
-    "name": "Ocultar App",
+    "name": "Ocultar Aplicativo",
     "keyCombination": "⌘ + H",
     "shortcutDescription": "Oculta as janelas do app atual",
     "searchTerms": [
@@ -555,7 +555,7 @@
   {
     "id": "0ff5b2bd-1b6c-45a7-a93b-e7e9c08297f1",
     "category_id": "be307e60-c426-4909-9980-eda9ffcf297a",
-    "name": "Nova Janela Finder",
+    "name": "Nova Janela do Finder",
     "keyCombination": "⌘ + N",
     "shortcutDescription": "Abre uma nova janela no Finder",
     "searchTerms": [
@@ -609,7 +609,7 @@
   {
     "id": "452b9b38-e581-4b02-88b6-a31795e19bae",
     "category_id": "be307e60-c426-4909-9980-eda9ffcf297a",
-    "name": "Mover para Lixo",
+    "name": "Mover para o Lixo",
     "keyCombination": "⌘ + Delete",
     "shortcutDescription": "Move o item selecionado para o Lixo",
     "searchTerms": [
@@ -809,7 +809,7 @@
     "favoritedAt": null
   },
   {
-    "id": "97b3fad9-a1e6-466f-9a16-aa32b7d328a0",
+    "id": "77b3fad9-a1e6-466f-9a16-aa32b7d328a0",
     "category_id": "be307e60-c426-4909-9980-eda9ffcf297a",
     "name": "Pasta Pessoal",
     "keyCombination": "⇧ + ⌘ + H",
@@ -1008,7 +1008,7 @@
     "favoritedAt": null
   },
   {
-    "id": "c721c386-52e6-44cb-b9a0-c0ecfda113bc",
+    "id": "c421c386-52e6-44cb-b9a0-c0ecfda113bc",
     "category_id": "be307e60-c426-4909-9980-eda9ffcf297a",
     "name": "Mostrar Dock",
     "keyCombination": "⌥ + ⌘ + D",
@@ -1231,50 +1231,50 @@
     "favorited": false,
     "favoritedAt": null
   },
-    {
-      "id": "d9a6b1e2-6b24-4fd8-9c95-3d88d4e4d001",
-      "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
-      "name": "Copiar formatação",
-      "keyCombination": "⌥ + ⌘ + C",
-      "shortcutDescription": "Copia a formatação (estilo) de um texto para aplicá-la em outro.",
-      "searchTerms": [
-        "copiar formatação",
-        "copiar estilo",
-        "copy formatting",
-        "copy style",
-        "estilo",
-        "formatação",
-        "option",
-        "alt",
-        "cmd",
-        "command",
-        "c"
-      ],
-      "favorited": false,
-      "favoritedAt": null
-    },
-    {
-      "id": "1f84f32a-71d6-4d61-89b5-65a8efea7002",
-      "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
-      "name": "Colar formatação",
-      "keyCombination": "⌥ + ⌘ + V",
-      "shortcutDescription": "Aplica a formatação (estilo) copiada de outro lugar.",
-      "searchTerms": [
-        "colar formatação",
-        "colar estilo",
-        "paste formatting",
-        "paste style",
-        "estilo",
-        "formatação",
-        "option",
-        "alt",
-        "cmd",
-        "command",
-        "v"
-      ],
-      "favorited": false,
-      "favoritedAt": null
-    },
+  {
+    "id": "d9a6b1e2-6b24-4fd8-9c95-3d88d4e4d001",
+    "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
+    "name": "Copiar Formatação",
+    "keyCombination": "⌥ + ⌘ + C",
+    "shortcutDescription": "Copia a formatação (estilo) de um texto para aplicá-la em outro.",
+    "searchTerms": [
+      "copiar formatação",
+      "copiar estilo",
+      "copy formatting",
+      "copy style",
+      "estilo",
+      "formatação",
+      "option",
+      "alt",
+      "cmd",
+      "command",
+      "c"
+    ],
+    "favorited": false,
+    "favoritedAt": null
+  },
+  {
+    "id": "1f84f32a-71d6-4d61-89b5-65a8efea7002",
+    "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
+    "name": "Colar Formatação",
+    "keyCombination": "⌥ + ⌘ + V",
+    "shortcutDescription": "Aplica a formatação (estilo) copiada de outro lugar.",
+    "searchTerms": [
+      "colar formatação",
+      "colar estilo",
+      "paste formatting",
+      "paste style",
+      "estilo",
+      "formatação",
+      "option",
+      "alt",
+      "cmd",
+      "command",
+      "v"
+    ],
+    "favorited": false,
+    "favoritedAt": null
+  },
   {
     "id": "38ad2e70-e6c7-4e9e-b97f-b33051d841a3",
     "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
@@ -1386,7 +1386,7 @@
   {
     "id": "65b5478f-1acc-4aa6-a7de-2f5f8deac1e1",
     "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
-    "name": "Sel. até Início Doc.",
+    "name": "Selecionar até o Início do Documento",
     "keyCombination": "⇧ + ⌘ + ↑",
     "shortcutDescription": "Seleciona do cursor até o início do documento",
     "searchTerms": [
@@ -1404,7 +1404,7 @@
   {
     "id": "2b207e50-df37-408e-9952-18de42984d9f",
     "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
-    "name": "Sel. até Fim Doc.",
+    "name": "Selecionar até o Fim do Documento",
     "keyCombination": "⇧ + ⌘ + ↓",
     "shortcutDescription": "Seleciona do cursor até o fim do documento",
     "searchTerms": [
@@ -1422,7 +1422,7 @@
   {
     "id": "f8acf1f9-2d39-49d3-b920-5a792c17589c",
     "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
-    "name": "Sel. até Início Linha",
+    "name": "Selecionar até o Início da Linha",
     "keyCombination": "⇧ + ⌘ + ←",
     "shortcutDescription": "Seleciona do cursor até o início da linha",
     "searchTerms": [
@@ -1440,7 +1440,7 @@
   {
     "id": "2b550bb7-b4b6-48a6-9588-aee7c62b003a",
     "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
-    "name": "Sel. até Fim Linha",
+    "name": "Selecionar até o Fim da Linha",
     "keyCombination": "⇧ + ⌘ + →",
     "shortcutDescription": "Seleciona do cursor até o fim da linha",
     "searchTerms": [
@@ -1458,7 +1458,7 @@
   {
     "id": "9595da10-f306-42c5-926c-acee71549086",
     "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
-    "name": "Sel. Linha Acima",
+    "name": "Selecionar Linha Acima",
     "keyCombination": "⇧ + ↑",
     "shortcutDescription": "Estende a seleção uma linha acima",
     "searchTerms": [
@@ -1475,7 +1475,7 @@
   {
     "id": "e6573e77-eeb5-4a11-823a-aa07348e53cf",
     "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
-    "name": "Sel. Linha Abaixo",
+    "name": "Selecionar Linha Abaixo",
     "keyCombination": "⇧ + ↓",
     "shortcutDescription": "Estende a seleção uma linha abaixo",
     "searchTerms": [
@@ -1492,7 +1492,7 @@
   {
     "id": "43c675c1-23d2-4074-820c-2f2c241ae97c",
     "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
-    "name": "Sel. Caractere Esq.",
+    "name": "Selecionar Caractere à Esquerda",
     "keyCombination": "⇧ + ←",
     "shortcutDescription": "Estende a seleção um caractere à esquerda",
     "searchTerms": [
@@ -1508,7 +1508,7 @@
   {
     "id": "3d4c6998-f946-4e78-9007-76cce9acd209",
     "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
-    "name": "Sel. Caractere Dir.",
+    "name": "Selecionar Caractere à Direita",
     "keyCombination": "⇧ + →",
     "shortcutDescription": "Estende a seleção um caractere à direita",
     "searchTerms": [
@@ -1524,7 +1524,7 @@
   {
     "id": "e96c5422-f457-4c11-a90e-2d43d15422f5",
     "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
-    "name": "Sel. Palavra Ant.",
+    "name": "Selecionar Palavra Anterior",
     "keyCombination": "⇧ + ⌥ + ←",
     "shortcutDescription": "Seleciona até o início da palavra anterior",
     "searchTerms": [
@@ -1541,7 +1541,7 @@
   {
     "id": "1d60415b-c320-4e3e-a429-13acb64f1c90",
     "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
-    "name": "Sel. Próxima Palavra",
+    "name": "Selecionar Próxima Palavra",
     "keyCombination": "⇧ + ⌥ + →",
     "shortcutDescription": "Seleciona até o fim da próxima palavra",
     "searchTerms": [
@@ -1558,7 +1558,7 @@
   {
     "id": "9f03a730-1e77-47ff-9c08-ef5d3e92929c",
     "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
-    "name": "Apagar Palavra Esq.",
+    "name": "Apagar Palavra à Esquerda",
     "keyCombination": "⌥ + Delete",
     "shortcutDescription": "Apaga a palavra inteira à esquerda do cursor",
     "searchTerms": [
@@ -1575,7 +1575,7 @@
   {
     "id": "96195a58-3e09-4e46-87a2-65bdf725410c",
     "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
-    "name": "Apagar Char. Dir.",
+    "name": "Apagar Caractere à Direita",
     "keyCombination": "Fn + Delete",
     "shortcutDescription": "Apaga o caractere à direita do cursor",
     "searchTerms": [
@@ -1591,7 +1591,7 @@
   {
     "id": "a7a5314c-0605-4ba3-8ae0-d78b1a8c4e52",
     "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
-    "name": "Page Up",
+    "name": "Rolar Página Para Cima",
     "keyCombination": "Fn + ↑",
     "shortcutDescription": "Rola a página para cima",
     "searchTerms": [
@@ -1608,7 +1608,7 @@
   {
     "id": "517eb79b-5b05-4491-9386-54704946e9b6",
     "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
-    "name": "Page Down",
+    "name": "Rolar Página Para Baixo",
     "keyCombination": "Fn + ↓",
     "shortcutDescription": "Rola a página para baixo",
     "searchTerms": [
@@ -1645,7 +1645,7 @@
   {
     "id": "814b92e3-b215-469a-a2a5-561ccb8ecefb",
     "category_id": "1ffe5527-e259-46db-9b34-a471968e2b66",
-    "name": "Ortografia e Gramát.",
+    "name": "Ortografia e Gramática",
     "keyCombination": "⇧ + ⌘ + :",
     "shortcutDescription": "Abre o verificador ortográfico e gramatical",
     "searchTerms": [
@@ -1702,7 +1702,7 @@
   {
     "id": "acbc26f2-1579-426f-92c8-86e00a21d8b1",
     "category_id": "b9708a03-07ee-4a2d-9902-dfaaa07e49fd",
-    "name": "Finaliz. Imediata",
+    "name": "Finalização Imediata",
     "keyCombination": "⌥ + ⇧ + ⌘ + Q",
     "shortcutDescription": "Finaliza a sessão imediatamente, sem confirmação",
     "searchTerms": [
@@ -1740,7 +1740,7 @@
   {
     "id": "075d6331-1f2e-441e-ba7a-2233dc95dbf1",
     "category_id": "b9708a03-07ee-4a2d-9902-dfaaa07e49fd",
-    "name": "Janelas do App",
+    "name": "Janelas do Aplicativo",
     "keyCombination": "⌃ + ↓",
     "shortcutDescription": "Mostra todas as janelas do app ativo",
     "searchTerms": [
@@ -1844,7 +1844,7 @@
   {
     "id": "e81bd3ba-8c1b-4333-a666-fa119b3991f2",
     "category_id": "b9708a03-07ee-4a2d-9902-dfaaa07e49fd",
-    "name": "Notificações",
+    "name": "Central de Notificações",
     "keyCombination": "Fn + N",
     "shortcutDescription": "Abre ou fecha a Central de Notificações",
     "searchTerms": [
@@ -1974,7 +1974,7 @@
   {
     "id": "b674b9ea-8bf1-4089-85a8-a6ea6ca88329",
     "category_id": "b9708a03-07ee-4a2d-9902-dfaaa07e49fd",
-    "name": "Ejeto / Bloquear",
+    "name": "Ejetar Mídia ou Bloquear",
     "keyCombination": "Fn + E",
     "shortcutDescription": "Ejeta mídia ou bloqueia a tela (depende do modelo)",
     "searchTerms": [
@@ -1991,7 +1991,7 @@
   {
     "id": "11105a53-e56a-48c9-aaf6-3b170fb23820",
     "category_id": "b9708a03-07ee-4a2d-9902-dfaaa07e49fd",
-    "name": "Ditado",
+    "name": "Ditado por Voz",
     "keyCombination": "Fn + D",
     "shortcutDescription": "Ativa o ditado por voz",
     "searchTerms": [
@@ -2008,7 +2008,7 @@
   {
     "id": "0a609207-2413-46ae-b736-fccb6e8423b3",
     "category_id": "12b269d2-fb1d-4868-bb96-80a2fc1a248a",
-    "name": "Tela Inteira",
+    "name": "Capturar Tela Inteira",
     "keyCombination": "⇧ + ⌘ + 3",
     "shortcutDescription": "Captura a tela inteira e salva como arquivo no Desktop",
     "searchTerms": [
@@ -2027,7 +2027,7 @@
   {
     "id": "f08dbec3-b4b9-4593-80ec-7d8f0d2d2f5c",
     "category_id": "12b269d2-fb1d-4868-bb96-80a2fc1a248a",
-    "name": "Área Selecionada",
+    "name": "Capturar Área Selecionada",
     "keyCombination": "⇧ + ⌘ + 4",
     "shortcutDescription": "Captura uma área selecionada com cursor de cruz",
     "searchTerms": [
@@ -2046,7 +2046,7 @@
   {
     "id": "2f53c872-938b-4219-a32b-dd3c51d62cb9",
     "category_id": "12b269d2-fb1d-4868-bb96-80a2fc1a248a",
-    "name": "Janela Específica",
+    "name": "Capturar Janela Específica",
     "keyCombination": "⇧ + ⌘ + 4 + Espaço",
     "shortcutDescription": "Captura uma janela específica com um clique",
     "searchTerms": [
@@ -2065,7 +2065,7 @@
   {
     "id": "272bfb1a-73c3-4875-bd09-c38b565b3967",
     "category_id": "12b269d2-fb1d-4868-bb96-80a2fc1a248a",
-    "name": "Painel de Captura",
+    "name": "Painel de Captura de Tela",
     "keyCombination": "⇧ + ⌘ + 5",
     "shortcutDescription": "Abre o painel de captura e gravação de tela",
     "searchTerms": [
@@ -2084,7 +2084,7 @@
   {
     "id": "83fb9dca-b5b5-4f2e-953e-5f964a15b89f",
     "category_id": "12b269d2-fb1d-4868-bb96-80a2fc1a248a",
-    "name": "Touch Bar",
+    "name": "Capturar Touch Bar",
     "keyCombination": "⇧ + ⌘ + 6",
     "shortcutDescription": "Captura o conteúdo da Touch Bar (modelos com Touch Bar)",
     "searchTerms": [
@@ -2102,7 +2102,7 @@
   {
     "id": "dbc1f757-bce8-4b4f-b1e3-fc6c04573b1e",
     "category_id": "12b269d2-fb1d-4868-bb96-80a2fc1a248a",
-    "name": "Tela p/ Clipboard",
+    "name": "Capturar Janela para Área de Transferência",
     "keyCombination": "⌃ + ⇧ + ⌘ + 3",
     "shortcutDescription": "Captura tela inteira e copia para área de transferência",
     "searchTerms": [
@@ -2122,7 +2122,7 @@
   {
     "id": "1fc56d7f-e61d-4952-a902-d4f1482e8df9",
     "category_id": "12b269d2-fb1d-4868-bb96-80a2fc1a248a",
-    "name": "Área p/ Clipboard",
+    "name": "Capturar Área para Área de Transferência",
     "keyCombination": "⌃ + ⇧ + ⌘ + 4",
     "shortcutDescription": "Captura área selecionada e copia para área de transferência",
     "searchTerms": [
@@ -2142,7 +2142,7 @@
   {
     "id": "e1bf3931-709c-4662-bf06-a99eac8ac870",
     "category_id": "b449a142-4ade-43b4-8036-ea0409ddc721",
-    "name": "Atalhos de Access.",
+    "name": "Atalhos de Acessibilidade",
     "keyCombination": "⌥ + ⌘ + F5",
     "shortcutDescription": "Abre o painel de Atalhos de Acessibilidade",
     "searchTerms": [
@@ -2275,7 +2275,7 @@
   {
     "id": "fa55eb77-75eb-40a5-8876-1444fc085f6d",
     "category_id": "b449a142-4ade-43b4-8036-ea0409ddc721",
-    "name": "Foco na Barra Tools",
+    "name": "Foco na Barra de Ferramentas",
     "keyCombination": "⌃ + F5",
     "shortcutDescription": "Move o foco para a barra de ferramentas do app",
     "searchTerms": [
@@ -2292,7 +2292,7 @@
   {
     "id": "63b380d9-14fc-4fd0-a297-103c6ee6826e",
     "category_id": "b449a142-4ade-43b4-8036-ea0409ddc721",
-    "name": "Foco na Janela Flutu.",
+    "name": "Foco na Janela Flutuante",
     "keyCombination": "⌃ + F6",
     "shortcutDescription": "Move o foco para a janela flutuante aberta",
     "searchTerms": [
@@ -2308,7 +2308,7 @@
   {
     "id": "025c91e4-63f4-4d4f-bbcf-ffb19912ef59",
     "category_id": "b449a142-4ade-43b4-8036-ea0409ddc721",
-    "name": "Nav. Todos Controles",
+    "name": "Navegação por Todos os Controles",
     "keyCombination": "⌃ + F7",
     "shortcutDescription": "Ativa ou desativa a navegação por todos os controles",
     "searchTerms": [
@@ -2325,7 +2325,7 @@
   {
     "id": "a8b88b63-bf4f-4d15-919c-6029d9e63d2e",
     "category_id": "b449a142-4ade-43b4-8036-ea0409ddc721",
-    "name": "Foco no Menu Status",
+    "name": "Foco no Menu de Status",
     "keyCombination": "⌃ + F8",
     "shortcutDescription": "Move o foco para o menu de status na barra de menus",
     "searchTerms": [
@@ -2373,7 +2373,7 @@
   {
     "id": "ab7c77bb-c6b6-4aa5-b4de-0985b29eb99f",
     "category_id": "b449a142-4ade-43b4-8036-ea0409ddc721",
-    "name": "Zoom In",
+    "name": "Aumentar Zoom da Tela",
     "keyCombination": "⌥ + ⌘ + =",
     "shortcutDescription": "Amplia a tela (requer Zoom ativado em Acessibilidade)",
     "searchTerms": [
@@ -2392,7 +2392,7 @@
   {
     "id": "85a8c80e-337a-4703-b64d-e254ba887efb",
     "category_id": "b449a142-4ade-43b4-8036-ea0409ddc721",
-    "name": "Zoom Out",
+    "name": "Reduzir Zoom da Tela",
     "keyCombination": "⌥ + ⌘ + -",
     "shortcutDescription": "Reduz o zoom da tela",
     "searchTerms": [
@@ -2411,7 +2411,7 @@
   {
     "id": "0bbe969e-15a7-458f-9a06-c9430c8ea649",
     "category_id": "ce3a6fa3-930f-460d-831b-1a4f5dae4315",
-    "name": "Nova Aba",
+    "name": "Nova Aba no Safari",
     "keyCombination": "⌘ + T",
     "shortcutDescription": "Abre uma nova aba no Safari",
     "searchTerms": [
@@ -2428,7 +2428,7 @@
   {
     "id": "f0fbf19e-b73b-4102-9282-587abed6deb1",
     "category_id": "ce3a6fa3-930f-460d-831b-1a4f5dae4315",
-    "name": "Nova Janela",
+    "name": "Nova Janela no Safari",
     "keyCombination": "⌘ + N",
     "shortcutDescription": "Abre uma nova janela do Safari",
     "searchTerms": [
@@ -2445,7 +2445,7 @@
   {
     "id": "2c8d324a-eea0-4915-8683-febb1202932f",
     "category_id": "ce3a6fa3-930f-460d-831b-1a4f5dae4315",
-    "name": "Janela Privada",
+    "name": "Nova Janela Privada",
     "keyCombination": "⇧ + ⌘ + N",
     "shortcutDescription": "Abre uma nova janela de navegação privada",
     "searchTerms": [
@@ -2464,7 +2464,7 @@
   {
     "id": "abafb140-737d-46d9-be96-35a057d67d53",
     "category_id": "ce3a6fa3-930f-460d-831b-1a4f5dae4315",
-    "name": "Fechar Aba",
+    "name": "Fechar Aba no Safari",
     "keyCombination": "⌘ + W",
     "shortcutDescription": "Fecha a aba atual",
     "searchTerms": [
@@ -2479,7 +2479,7 @@
     "favoritedAt": null
   },
   {
-    "id": "ad252a93-d2ab-43ed-bb19-3d0feb732180",
+    "id": "ad252a93-d2ab-43ed-bb19-3d0feb732100",
     "category_id": "ce3a6fa3-930f-460d-831b-1a4f5dae4315",
     "name": "Reabrir Aba Fechada",
     "keyCombination": "⇧ + ⌘ + T",
@@ -2534,7 +2534,7 @@
   {
     "id": "01cda530-8a6b-4d01-ba02-1128abc4c131",
     "category_id": "ce3a6fa3-930f-460d-831b-1a4f5dae4315",
-    "name": "Adicionar Favorito",
+    "name": "Adicionar aos Favoritos",
     "keyCombination": "⌘ + D",
     "shortcutDescription": "Adiciona a página atual aos favoritos",
     "searchTerms": [
@@ -2569,7 +2569,7 @@
   {
     "id": "8eb2b65d-6d34-480e-b0b8-5782826fdd9c",
     "category_id": "ce3a6fa3-930f-460d-831b-1a4f5dae4315",
-    "name": "Voltar",
+    "name": "Voltar na Navegação",
     "keyCombination": "⌘ + [",
     "shortcutDescription": "Volta para a página anterior no histórico",
     "searchTerms": [
@@ -2587,7 +2587,7 @@
   {
     "id": "b23d284a-4bd3-4341-b75d-24c7924274bf",
     "category_id": "ce3a6fa3-930f-460d-831b-1a4f5dae4315",
-    "name": "Avançar",
+    "name": "Avançar na Navegação",
     "keyCombination": "⌘ + ]",
     "shortcutDescription": "Avança para a próxima página no histórico",
     "searchTerms": [
@@ -2644,7 +2644,6 @@
     "keyCombination": "⌘ + 1-9",
     "shortcutDescription": "Vai diretamente para a aba de número correspondente",
     "searchTerms": [
-      "aba por numero",
       "jump to tab",
       "ir para aba especifica",
       "cmd",
@@ -2659,7 +2658,7 @@
   {
     "id": "42281483-209c-439d-a988-1aab2df184f6",
     "category_id": "ce3a6fa3-930f-460d-831b-1a4f5dae4315",
-    "name": "Aumentar Zoom",
+    "name": "Aumentar Zoom da Página",
     "keyCombination": "⌘ + +",
     "shortcutDescription": "Aumenta o zoom da página",
     "searchTerms": [
@@ -2676,7 +2675,7 @@
   {
     "id": "c5102450-3f92-4bcf-bfae-8f34164d19c7",
     "category_id": "ce3a6fa3-930f-460d-831b-1a4f5dae4315",
-    "name": "Reduzir Zoom",
+    "name": "Reduzir Zoom da Página",
     "keyCombination": "⌘ + -",
     "shortcutDescription": "Reduz o zoom da página",
     "searchTerms": [
@@ -2764,7 +2763,7 @@
   {
     "id": "227c57b7-0559-4c59-9d42-ac4632d09973",
     "category_id": "1c0c8925-efbe-455c-a631-53c86c8a2500",
-    "name": "Novo E-mail (Mail)",
+    "name": "Novo E-mail",
     "keyCombination": "⌘ + N",
     "shortcutDescription": "[Mail] Cria uma nova mensagem de e-mail",
     "searchTerms": [
@@ -2782,7 +2781,7 @@
   {
     "id": "7095f927-2623-4b38-8b06-af91a96b9e39",
     "category_id": "1c0c8925-efbe-455c-a631-53c86c8a2500",
-    "name": "Responder (Mail)",
+    "name": "Responder E-mail",
     "keyCombination": "⌘ + R",
     "shortcutDescription": "[Mail] Responde ao e-mail selecionado",
     "searchTerms": [
@@ -2800,7 +2799,7 @@
   {
     "id": "5a06ba49-d16e-4597-9759-8b6c28a725b1",
     "category_id": "1c0c8925-efbe-455c-a631-53c86c8a2500",
-    "name": "Resp. a Todos (Mail)",
+    "name": "Responder a Todos",
     "keyCombination": "⇧ + ⌘ + R",
     "shortcutDescription": "[Mail] Responde a todos os destinatários do e-mail",
     "searchTerms": [
@@ -2818,7 +2817,7 @@
   {
     "id": "b401fbf5-4958-4285-90ae-e62e8ef9550f",
     "category_id": "1c0c8925-efbe-455c-a631-53c86c8a2500",
-    "name": "Encaminhar (Mail)",
+    "name": "Encaminhar E-mail",
     "keyCombination": "⇧ + ⌘ + F",
     "shortcutDescription": "[Mail] Encaminha o e-mail selecionado",
     "searchTerms": [
@@ -2836,7 +2835,7 @@
   {
     "id": "333907f0-b8cf-4309-b15f-4cec21f635cf",
     "category_id": "1c0c8925-efbe-455c-a631-53c86c8a2500",
-    "name": "Enviar (Mail)",
+    "name": "Enviar E-mail",
     "keyCombination": "⇧ + ⌘ + D",
     "shortcutDescription": "[Mail] Envia a mensagem redigida",
     "searchTerms": [
@@ -2854,7 +2853,7 @@
   {
     "id": "70466e9b-0792-4582-9de7-587e20eac04c",
     "category_id": "1c0c8925-efbe-455c-a631-53c86c8a2500",
-    "name": "Marcar Lido (Mail)",
+    "name": "Marcar Como Lido",
     "keyCombination": "⇧ + ⌘ + U",
     "shortcutDescription": "[Mail] Alterna status de lido/não lido do e-mail",
     "searchTerms": [
@@ -2873,7 +2872,7 @@
   {
     "id": "142f0dbb-9522-4bfc-8c4a-545d3e028854",
     "category_id": "1c0c8925-efbe-455c-a631-53c86c8a2500",
-    "name": "Nova Nota (Notas)",
+    "name": "Nova Nota",
     "keyCombination": "⌘ + N",
     "shortcutDescription": "[Notas] Cria uma nova nota",
     "searchTerms": [
@@ -2908,7 +2907,7 @@
   {
     "id": "1cdec04b-b6b3-4938-ade3-0182c614fa39",
     "category_id": "1c0c8925-efbe-455c-a631-53c86c8a2500",
-    "name": "Nova Aba (Terminal)",
+    "name": "Nova Aba no Terminal",
     "keyCombination": "⌘ + T",
     "shortcutDescription": "[Terminal] Abre uma nova aba no Terminal",
     "searchTerms": [
@@ -2925,7 +2924,7 @@
   {
     "id": "c4d28bd7-9c1a-4dce-9d5e-422a298716ca",
     "category_id": "1c0c8925-efbe-455c-a631-53c86c8a2500",
-    "name": "Nova Janela (Terminal)",
+    "name": "Nova Janela no Terminal",
     "keyCombination": "⌘ + N",
     "shortcutDescription": "[Terminal] Abre uma nova janela no Terminal",
     "searchTerms": [
@@ -2942,7 +2941,7 @@
   {
     "id": "0acd8a6f-fce8-46a8-a17e-8c6aa902e82f",
     "category_id": "1c0c8925-efbe-455c-a631-53c86c8a2500",
-    "name": "Limpar Tela (Terminal)",
+    "name": "Limpar Tela do Terminal",
     "keyCombination": "⌃ + L",
     "shortcutDescription": "[Terminal] Limpa o conteúdo visível do terminal",
     "searchTerms": [
@@ -2960,7 +2959,7 @@
   {
     "id": "7d33162c-368c-4d27-9b6a-35ff82367a4d",
     "category_id": "1c0c8925-efbe-455c-a631-53c86c8a2500",
-    "name": "Interromper Proc. (Term.)",
+    "name": "Interromper Processo no Terminal",
     "keyCombination": "⌃ + C",
     "shortcutDescription": "[Terminal] Interrompe o processo em execução",
     "searchTerms": [
@@ -3014,7 +3013,7 @@
   {
     "id": "c77855e3-a885-4a7c-a130-b151d109cd81",
     "category_id": "1c0c8925-efbe-455c-a631-53c86c8a2500",
-    "name": "Novo Evento (Calendário)",
+    "name": "Novo Evento",
     "keyCombination": "⌘ + N",
     "shortcutDescription": "[Calendário] Cria um novo evento",
     "searchTerms": [
@@ -3031,7 +3030,7 @@
   {
     "id": "fff06c0f-27ee-4c9e-9337-2fa4186c8141",
     "category_id": "1c0c8925-efbe-455c-a631-53c86c8a2500",
-    "name": "Ver por Dia",
+    "name": "Visualizar por Dia",
     "keyCombination": "⌘ + 1",
     "shortcutDescription": "[Calendário] Muda para visualização diária",
     "searchTerms": [
@@ -3049,7 +3048,7 @@
   {
     "id": "fdb20aad-d3d8-44e5-a091-7fc419dad6fe",
     "category_id": "1c0c8925-efbe-455c-a631-53c86c8a2500",
-    "name": "Ver por Semana",
+    "name": "Visualizar por Semana",
     "keyCombination": "⌘ + 2",
     "shortcutDescription": "[Calendário] Muda para visualização semanal",
     "searchTerms": [
@@ -3067,7 +3066,7 @@
   {
     "id": "28be5fd6-ad7d-4e68-ad99-2dd28a074f6b",
     "category_id": "1c0c8925-efbe-455c-a631-53c86c8a2500",
-    "name": "Ver por Mês",
+    "name": "Visualizar por Mês",
     "keyCombination": "⌘ + 3",
     "shortcutDescription": "[Calendário] Muda para visualização mensal",
     "searchTerms": [
@@ -3085,7 +3084,7 @@
   {
     "id": "bca085ca-ef0f-4073-a6c8-fdbdf623ab67",
     "category_id": "1c0c8925-efbe-455c-a631-53c86c8a2500",
-    "name": "Hoje (Calendário)",
+    "name": "Ir para o Dia de Hoje",
     "keyCombination": "⌘ + T",
     "shortcutDescription": "[Calendário] Vai para a data de hoje",
     "searchTerms": [
