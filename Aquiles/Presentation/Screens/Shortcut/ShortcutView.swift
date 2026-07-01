@@ -37,7 +37,7 @@ struct ShortcutView: View {
                 )
             } else {
                 // Caso contrário, mostra a tabela normal contendo todos os atalhos daquela categoria
-                ShortcutTableView(shortcutsInSelectedCategory: shortcutsInSelectedCategory)
+                ShortcutTableView(shortcuts: shortcutsInSelectedCategory)
             }
         }
         // Muda o título da barra superior caso esteja rolando uma pesquisa

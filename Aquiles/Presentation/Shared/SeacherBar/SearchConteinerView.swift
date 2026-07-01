@@ -81,7 +81,7 @@ struct SearchContentView: View {
                             .padding(.horizontal, 16)
 
                             if shortcut.id != searchViewModel.results.last?.id {
-                                Divider().padding(.horizontal, 16)
+//                                Divider().padding(.horizontal, 16)
                             }
                         }
                     }
@@ -90,7 +90,7 @@ struct SearchContentView: View {
 
             case .app:
                 // Layout em tabela completa usado na janela principal do macOS
-                ShortcutTableView(shortcutsInSelectedCategory: searchViewModel.results)
+                ShortcutTableView(shortcuts: searchViewModel.results)
             }
         }
     }

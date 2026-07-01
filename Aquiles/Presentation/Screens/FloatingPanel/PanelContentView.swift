@@ -55,11 +55,6 @@ struct PanelContentView: View {
                     )
                 }
             } else {
-                // Caso 3: Estado inicial em repouso -> Mostra o seletor normal entre Recomendações e Favoritos
-                Picker(selection: $selectedMenu, label: EmptyView()) {
-                    Text("Recomendações").tag(0)
-                    Text("Favoritos").tag(1)
-                } // <-- CORREÇÃO 1: Fechando o bloco do Picker corretamente
                 
                 // Barra de abas customizada (os botões que alteram o selectedMenu)
                 HStack(spacing: 8){

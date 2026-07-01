@@ -70,6 +70,7 @@
 				AppView.swift,
 				Categories/CategoriesView.swift,
 				Categories/CategoriesViewModel.swift,
+				Favorites/FavoritesRowView.swift,
 				Favorites/FavoritesView.swift,
 				Favorites/FavoritesViewModel.swift,
 				FloatingPanel/PanelContentView.swift,
