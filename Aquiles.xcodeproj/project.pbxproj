@@ -23,6 +23,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		2A1947D72FF44BD900C32D35 /* Exceptions for "Enums" folder in "Aquiles" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				WindowOrigin.swift,
+			);
+			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
+		};
 		2A84575B2FEAA927003CF308 /* Exceptions for "Repositories" folder in "Aquiles" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -63,7 +70,6 @@
 				AppView.swift,
 				Categories/CategoriesView.swift,
 				Categories/CategoriesViewModel.swift,
-				Favorites/FavoritesRowView.swift,
 				Favorites/FavoritesView.swift,
 				Favorites/FavoritesViewModel.swift,
 				FloatingPanel/PanelContentView.swift,
@@ -76,7 +82,6 @@
 				Settings/Components/MenuBarToggleView.swift,
 				Settings/SettingsView.swift,
 				Settings/SettingsViewModel.swift,
-				Shortcut/ShortcutTableView.swift,
 				Shortcut/ShortcutView.swift,
 				Shortcut/ShortcutViewModel.swift,
 			);
@@ -102,12 +107,22 @@
 				SeacherBar/SearchBarView.swift,
 				SeacherBar/SearchConteinerView.swift,
 				SeacherBar/SearchViewModel.swift,
+				Shortcut/ShortcutRowView.swift,
+				Shortcut/ShortcutTableView.swift,
 			);
 			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		2A1947D42FF44BD000C32D35 /* Enums */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				2A1947D72FF44BD900C32D35 /* Exceptions for "Enums" folder in "Aquiles" target */,
+			);
+			path = Enums;
+			sourceTree = "<group>";
+		};
 		2A8457202FE9D237003CF308 /* Entities */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Entities;
@@ -132,11 +147,6 @@
 		2A8457252FE9D23B003CF308 /* Models */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Models;
-			sourceTree = "<group>";
-		};
-		2A8457272FE9D23E003CF308 /* Formatters */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Formatters;
 			sourceTree = "<group>";
 		};
 		2A8457282FE9D23E003CF308 /* Helpers */ = {
@@ -246,7 +256,7 @@
 		2A8457072FE9A6F4003CF308 /* Util */ = {
 			isa = PBXGroup;
 			children = (
-				2A8457272FE9D23E003CF308 /* Formatters */,
+				2A1947D42FF44BD000C32D35 /* Enums */,
 				2A8457292FE9D23E003CF308 /* Extensions */,
 				2A8457282FE9D23E003CF308 /* Helpers */,
 			);

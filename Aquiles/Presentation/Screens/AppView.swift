@@ -66,7 +66,7 @@ struct AppView: View {
                             
                         case .favorites:
                             FavoritesView(
-                                viewModel: AppContainer.shared.makeFavoritesViewModel()
+                                viewModel: AppContainer.shared.makeFavoritesViewModel(), windowOrigin: .app
                             )
                             .navigationTitle(selectedItem.rawValue)
                             .toolbar { searchToolbarItem }

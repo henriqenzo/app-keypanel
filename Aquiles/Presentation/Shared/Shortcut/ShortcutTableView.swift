@@ -9,10 +9,10 @@ import SwiftUI
 
 struct ShortcutTableView: View {
     
-    var shortcutsInSelectedCategory: [Shortcut]
+    var shortcuts: [Shortcut]
     
     var body: some View {
-        Table(shortcutsInSelectedCategory) {
+        Table(shortcuts) {
             TableColumn(
                 Text("Ação do atalho")
                     .font(.system(size: 12))
@@ -52,7 +52,7 @@ struct ShortcutTableView: View {
 }
 
 #Preview {
-    ShortcutTableView(shortcutsInSelectedCategory: [
+    ShortcutTableView(shortcuts: [
         Shortcut(
             id: UUID(),
             category_id: UUID(),

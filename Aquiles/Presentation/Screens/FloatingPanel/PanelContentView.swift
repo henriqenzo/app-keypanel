@@ -9,11 +9,13 @@ import SwiftUI
 
 /// O conteúdo visual interno do mini painel flutuante compacto (janela menor ativada por atalho do teclado).
 struct PanelContentView: View {
+    
     @EnvironmentObject var panelManager: PanelManager
-    @State var selectedMenu: Int = 0
-
-    // Instancia o gerenciador de busca exclusivo para controlar as pesquisas dentro do painel flutuante
+    
     @State private var searchViewModel = AppContainer.shared.makeSearchViewModel()
+    
+    @State var selectedMenu: Int = 0
+    @State private var refreshID = UUID()
 
     var body: some View {
         VStack(spacing: 0) {
@@ -67,8 +69,10 @@ struct PanelContentView: View {
 
                 if selectedMenu == 0 {
                     RecommendedView(viewModel: AppContainer.shared.makeRecommendedViewModel())
+                        .id(refreshID)
                 } else {
-                    FavoritesView(viewModel: AppContainer.shared.makeFavoritesViewModel())
+                    FavoritesView(viewModel: AppContainer.shared.makeFavoritesViewModel(), windowOrigin: .panel)
+                        .id(refreshID)
                 }
             }
         }
@@ -81,6 +85,10 @@ struct PanelContentView: View {
             if searchViewModel.shouldShowHistoryOverlay {
                 searchViewModel.dismissHistoryOverlay()
             }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+            self.selectedMenu = 0
+            self.refreshID = UUID()
         }
     }
 
