@@ -26,6 +26,7 @@ struct FavoritesRowView: View{
                     .fontWeight(.medium)
             }
             
+            //Testando
             Spacer()
             
             //Coluna 2: combinação de teclas
