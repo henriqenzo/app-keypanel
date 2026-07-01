@@ -30,11 +30,11 @@ struct PanelContentView: View {
                 }
                 .buttonStyle(.plain)
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, 20)
             .padding(.top, 10)
             .padding(.bottom, 8)
 
-            Divider()
+            //Divider()
 
             if searchViewModel.isSearching {
                 SearchContentView(
@@ -55,14 +55,44 @@ struct PanelContentView: View {
                     )
                 }
             } else {
-                Picker(selection: $selectedMenu, label: EmptyView()) {
-                    Text("Recomendações").tag(0)
-                    Text("Favoritos").tag(1)
+                
+                HStack(spacing: 8){
+                    
+                    Button{
+                        selectedMenu = 0
+                    }label:{
+                        Text("Recomendações")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundColor(selectedMenu == 0 ? .white : .secondary )
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 6)
+                            .background(
+                                RoundedRectangle(cornerRadius: 6)
+                                    .fill(selectedMenu == 0 ? Color.black : Color.clear)
+                            )
+                    }.buttonStyle(.plain)
+                    
+                    Button{
+                        selectedMenu = 1
+                    }label:{
+                        Text("Favoritos")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundColor(selectedMenu == 1 ? .white : .secondary )
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 6)
+                            .background(
+                                RoundedRectangle(cornerRadius: 6)
+                                    .fill(selectedMenu == 1 ? Color.black : Color.clear)
+                            )
+                    }.buttonStyle(.plain)
                 }
-                .pickerStyle(.segmented)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
+                .padding(.bottom, 12)
+                
+                Divider()
+                    .padding(.horizontal, 20)
+                
                 if selectedMenu == 0 {
                     RecommendedView(viewModel: AppContainer.shared.makeRecommendedViewModel())
                         .id(refreshID)
@@ -70,7 +100,7 @@ struct PanelContentView: View {
                     FavoritesView(viewModel: AppContainer.shared.makeFavoritesViewModel(), windowOrigin: .panel)
                         .id(refreshID)
                 }
-            }
+            }//end else
         }
         .frame(width: 400, height: 300)
         .background(.ultraThinMaterial)
@@ -80,6 +110,7 @@ struct PanelContentView: View {
                 searchViewModel.dismissHistoryOverlay()
             }
         }
+        
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
             self.selectedMenu = 0
             self.refreshID = UUID()
@@ -101,7 +132,7 @@ struct PanelContentView: View {
                 viewModel: AppContainer.shared.makeFavoriteButtonViewModel(shortcutId: shortcut.id)
             )
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, 20)
         .padding(.vertical, 7)
         .contentShape(Rectangle())
     }
