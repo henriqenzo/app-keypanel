@@ -83,6 +83,8 @@
 				Settings/Components/MenuBarToggleView.swift,
 				Settings/SettingsView.swift,
 				Settings/SettingsViewModel.swift,
+				Shortcut/ShortcutRowView.swift,
+				Shortcut/ShortcutTableView.swift,
 				Shortcut/ShortcutView.swift,
 				Shortcut/ShortcutViewModel.swift,
 			);
@@ -108,8 +110,6 @@
 				SeacherBar/SearchBarView.swift,
 				SeacherBar/SearchConteinerView.swift,
 				SeacherBar/SearchViewModel.swift,
-				Shortcut/ShortcutRowView.swift,
-				Shortcut/ShortcutTableView.swift,
 			);
 			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
 		};
