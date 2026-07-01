@@ -8,10 +8,13 @@
 import SwiftUI
 
 struct PanelContentView: View {
+    
     @EnvironmentObject var panelManager: PanelManager
-    @State var selectedMenu: Int = 0
-
+    
     @State private var searchViewModel = AppContainer.shared.makeSearchViewModel()
+    
+    @State var selectedMenu: Int = 0
+    @State private var refreshID = UUID()
 
     var body: some View {
         VStack(spacing: 0) {
@@ -92,8 +95,10 @@ struct PanelContentView: View {
                 
                 if selectedMenu == 0 {
                     RecommendedView(viewModel: AppContainer.shared.makeRecommendedViewModel())
+                        .id(refreshID)
                 } else {
-                    FavoritesView(viewModel: AppContainer.shared.makeFavoritesViewModel())
+                    FavoritesView(viewModel: AppContainer.shared.makeFavoritesViewModel(), windowOrigin: .panel)
+                        .id(refreshID)
                 }
             }//end else
         }
@@ -101,13 +106,15 @@ struct PanelContentView: View {
         .background(.ultraThinMaterial)
         .cornerRadius(16)
         .onTapGesture {
-            // Clique fora da barra (em qualquer área do painel) fecha o histórico,
-            // sem afetar busca já confirmada (isSearching) nem o texto digitado.
             if searchViewModel.shouldShowHistoryOverlay {
                 searchViewModel.dismissHistoryOverlay()
             }
         }
         
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+            self.selectedMenu = 0
+            self.refreshID = UUID()
+        }
     }
 
     private func panelShortcutRow(shortcut: Shortcut) -> some View {
