@@ -65,6 +65,8 @@ struct SearchContentView: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 24)
             .padding(.horizontal, 16)
+            
+            Spacer() //para manter a barra de pesquisa no topo mesmo apos nao encontrar nenhum resultado.
         } else {
             // Se encontrou atalhos, escolhe o layout com base no contexto (Painel Flutuante ou App Principal)
             switch context {
