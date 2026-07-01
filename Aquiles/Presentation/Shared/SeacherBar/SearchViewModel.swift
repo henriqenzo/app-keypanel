@@ -55,6 +55,13 @@ final class SearchViewModel {
     private let historyRepository: HistoryRepositoryProtocol
     private let shortcutRepository: ShortcutRepositoryProtocol
 
+    // MARK: - Estado privado
+
+    /// Guarda o escopo da última busca confirmada, para permitir recarregar
+    /// os resultados (ex: após favoritar/desfavoritar) sem precisar que a
+    /// View repasse o scope de novo.
+    private var lastScope: SearchScope = .library
+
     // MARK: - Init
     init(
         historyRepository: HistoryRepositoryProtocol,
@@ -78,6 +85,8 @@ final class SearchViewModel {
     }
 
     func search(query: String, in scope: SearchScope = .library) {
+        lastScope = scope
+
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
         searchText = trimmed
 
@@ -86,23 +95,37 @@ final class SearchViewModel {
         historyRepository.upsert(query: trimmed)
         loadHistory()
 
-        let found: [Shortcut]
-        switch scope {
-        case .library:
-            found = shortcutRepository.search(query: trimmed)
-        case .category(let category):
-            found = shortcutRepository.search(query: trimmed).filter {
-                $0.category_id == category.id
-            }
-        case .favorites:
-            found = shortcutRepository.search(query: trimmed).filter {
-                $0.favorited
-            }
-        }
+        let found = fetchResults(for: trimmed, in: scope)
 
         results = found
         isSearching = true
         hasNoResults = found.isEmpty
+    }
+
+    /// Reexecuta a busca atual (mesmo texto e escopo), sem duplicar entrada
+    /// no histórico. Usado quando o estado de um atalho muda enquanto os
+    /// resultados de busca estão na tela (ex: favoritar/desfavoritar).
+    func refreshResults() {
+        guard isSearching, !searchText.isEmpty else { return }
+
+        let found = fetchResults(for: searchText, in: lastScope)
+        results = found
+        hasNoResults = found.isEmpty
+    }
+
+    private func fetchResults(for query: String, in scope: SearchScope) -> [Shortcut] {
+        switch scope {
+        case .library:
+            return shortcutRepository.search(query: query)
+        case .category(let category):
+            return shortcutRepository.search(query: query).filter {
+                $0.category_id == category.id
+            }
+        case .favorites:
+            return shortcutRepository.search(query: query).filter {
+                $0.favorited
+            }
+        }
     }
 
     // MARK: - Repetir do histórico

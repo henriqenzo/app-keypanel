@@ -28,8 +28,7 @@ struct ShortcutView: View {
                 SearchContentView(
                     searchViewModel: searchViewModel,
                     scope: .category(selectedCategory),
-                    showsResultsHeader: false,
-                    cell: categorySearchResultRow
+                    showsResultsHeader: false
                 )
             } else {
                 ShortcutTableView(shortcutsInSelectedCategory: shortcutsInSelectedCategory)
@@ -56,26 +55,7 @@ struct ShortcutView: View {
         }
     }
 
-    private func categorySearchResultRow(shortcut: Shortcut) -> some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(shortcut.name)
-                    .font(.body.weight(.medium))
-                Text(shortcut.keyCombination)
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
 
-            Spacer()
-
-            FavoriteButtonView(
-                viewModel: AppContainer.shared.makeFavoriteButtonViewModel(shortcutId: shortcut.id)
-            )
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 8)
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
 }
 
 #Preview {

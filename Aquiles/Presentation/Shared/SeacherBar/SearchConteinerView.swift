@@ -7,12 +7,11 @@
 
 import SwiftUI
 
-struct SearchContentView<Cell: View>: View {
+struct SearchContentView: View {
     var searchViewModel: SearchViewModel
     var context: SearchBarContext = .app
     var scope: SearchScope = .library
     var showsResultsHeader: Bool = true
-    var cell: (Shortcut) -> Cell
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -62,16 +61,31 @@ struct SearchContentView<Cell: View>: View {
             .padding(.vertical, 24)
             .padding(.horizontal, 16)
         } else {
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 0) {
-                    ForEach(searchViewModel.results, id: \.id) { shortcut in
-                        cell(shortcut)
-                        Divider()
+            switch context {
+            case .floatingPanel:
+                // Mesmo padrão compacto (sem descrição) usado em Recomendações e Favoritos
+                ScrollView {
+                    VStack(spacing: 0) {
+                        ForEach(searchViewModel.results, id: \.id) { shortcut in
+                            FavoritesRowView(shortcut: shortcut, onToggle: {
+                                searchViewModel.refreshResults()
+                            })
+                            .padding(.horizontal, 16)
+
+                            if shortcut.id != searchViewModel.results.last?.id {
+                                Divider().padding(.horizontal, 16)
+                            }
+                        }
                     }
+                    .padding(.vertical, 8)
                 }
+
+            case .app:
+                ShortcutTableView(shortcutsInSelectedCategory: searchViewModel.results)
             }
         }
     }
+   
 }
 
 // MARK: - Lista de histórico (reutilizada no overlay e no conteúdo inline)

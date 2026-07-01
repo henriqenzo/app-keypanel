@@ -35,11 +35,11 @@ struct PanelContentView: View {
 
             if searchViewModel.isSearching {
                 SearchContentView(
-                    searchViewModel: searchViewModel,
-                    context: .floatingPanel,
-                    scope: .library,
-                    cell: panelShortcutRow
-                )
+                       searchViewModel: searchViewModel,
+                       context: .floatingPanel,
+                       scope: .library,
+                       showsResultsHeader: false
+                   )
             } else if searchViewModel.shouldShowHistoryOverlay {
                 // Histórico cobre toda a área do painel enquanto a busca
                 // está focada (sem texto/resultado ainda). Recomendações e
@@ -79,25 +79,7 @@ struct PanelContentView: View {
         }
     }
 
-    private func panelShortcutRow(shortcut: Shortcut) -> some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(shortcut.name)
-                    .font(.system(size: 13, weight: .medium))
-                Text(shortcut.keyCombination)
-                    .font(.system(size: 11))
-                    .foregroundColor(.secondary)
-            }
-            Spacer()
 
-            FavoriteButtonView(
-                viewModel: AppContainer.shared.makeFavoriteButtonViewModel(shortcutId: shortcut.id)
-            )
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 7)
-        .contentShape(Rectangle())
-    }
 }
 
 #Preview {
