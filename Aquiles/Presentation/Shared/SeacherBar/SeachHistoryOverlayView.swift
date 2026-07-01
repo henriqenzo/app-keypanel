@@ -7,12 +7,13 @@
 
 import SwiftUI
 
+/// A caixinha flutuante que mostra a lista de pesquisas recentes logo abaixo da barra de pesquisa. (componetizado)
 struct SearchHistoryOverlayView: View {
     var searchViewModel: SearchViewModel
     var context: SearchBarContext = .app
     var scope: SearchScope = .library
 
-    // Largura do overlay (por padrão acompanha a largura real da barra de busca)
+    // Largura padrão (será substituída pela largura real da barra de busca)
     var width: CGFloat = 260
 
     var body: some View {
@@ -28,38 +29,36 @@ struct SearchHistoryOverlayView: View {
         .fixedSize(horizontal: false, vertical: true)
         .background(
             RoundedRectangle(cornerRadius: 10)
-                .fill(.regularMaterial)
+                .fill(.regularMaterial) // Fundo borrado nativo do macOS
         )
         .overlay(
             RoundedRectangle(cornerRadius: 10)
-                .strokeBorder(Color.secondary.opacity(0.15), lineWidth: 1)
+                .strokeBorder(Color.secondary.opacity(0.15), lineWidth: 1) // Bordinha fina cinza
         )
-       
         .compositingGroup()
     }
 }
 
-// Modificador de conveniência: anexa o mini overlay de histórico,
-// ancorado exatamente embaixo da barra de busca real (usando a posição
-// publicada por SearchBarView via SearchBarFramePreferenceKey),
-// e fecha automaticamente ao clicar fora.
+/// Modificador (Modifier) que calcula onde colocar a caixinha de histórico na tela e fecha ela caso o usuário clique fora.
 struct SearchHistoryOverlayModifier: ViewModifier {
     var searchViewModel: SearchViewModel
     var context: SearchBarContext = .app
     var scope: SearchScope = .library
 
-    /// Gap vertical entre a barra de busca e o topo do overlay
+    /// Distância (espaço) entre a barra de busca e a caixinha de histórico
     var verticalGap: CGFloat = 6
 
+    // Armazena o tamanho e posição da barra de busca recebidos do PreferenceKey
     @State private var searchBarFrame: CGRect = .zero
 
     func body(content: Content) -> some View {
         GeometryReader { containerProxy in
             content
                 .coordinateSpace(name: SearchBarView.coordinateSpaceName)
-                // Catcher invisível: precisa ser .overlay (acima do conteúdo),
-                // não .background, senão Lists/ScrollViews/Tables do conteúdo
-                // principal "roubam" o toque antes dele chegar até aqui.
+                
+                // MARK: - Detectar Clique Fora (Dismiss)
+                // Cria uma camada transparente invisível por trás do histórico. Se o usuário clicar
+                // em qualquer lugar fora da barra ou do histórico, fecha a caixinha.
                 .overlay {
                     if searchViewModel.shouldShowHistoryOverlay {
                         Color.black.opacity(0.0001)
@@ -70,13 +69,15 @@ struct SearchHistoryOverlayModifier: ViewModifier {
                             }
                     }
                 }
+                
+                // MARK: - Desenhar o Histórico no Lugar Certo
                 .overlay(alignment: .topLeading) {
                     if searchViewModel.shouldShowHistoryOverlay, searchBarFrame != .zero {
-                        // Posição local = frame global da barra de busca menos a origem
-                        // do container (que mede a si mesmo no mesmo coordinate space).
+                        // Faz o cálculo matemático para descobrir onde a barra está em relação à janela do app
                         let localX = searchBarFrame.minX - containerProxy.frame(in: .named(SearchBarView.coordinateSpaceName)).minX
                         let localY = searchBarFrame.maxY - containerProxy.frame(in: .named(SearchBarView.coordinateSpaceName)).minY
 
+                        // Renderiza a caixinha aplicando o tamanho correto da barra e a posição calculada
                         SearchHistoryOverlayView(
                             searchViewModel: searchViewModel,
                             context: context,
@@ -84,9 +85,10 @@ struct SearchHistoryOverlayModifier: ViewModifier {
                             width: searchBarFrame.width
                         )
                         .offset(x: localX, y: localY + verticalGap)
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                        .transition(.opacity.combined(with: .move(edge: .top))) // Efeito sutil ao aparecer
                     }
                 }
+                // Escuta as atualizações de tamanho/posição enviadas pela barra de busca
                 .onPreferenceChange(SearchBarFramePreferenceKey.self) { frame in
                     searchBarFrame = frame
                 }
@@ -96,9 +98,7 @@ struct SearchHistoryOverlayModifier: ViewModifier {
 }
 
 extension View {
-    // Exibe o mini overlay de histórico de busca por cima do conteúdo,
-    // ancorado dinamicamente embaixo da barra de busca, quando ela
-    // estiver focada.
+    /// Extensão prática para anexar o histórico flutuante em qualquer View do projeto de forma simples.
     func searchHistoryOverlay(
         viewModel: SearchViewModel,
         context: SearchBarContext = .app,
@@ -114,7 +114,7 @@ extension View {
     }
 }
 
-///  Criado para permitir que o overlay de histórico se posicione
+/// Canal de comunicação que transporta os dados de tamanho/posição da barra de busca de baixo para cima na árvore de Views.
 struct SearchBarFramePreferenceKey: PreferenceKey {
     static var defaultValue: CGRect = .zero
  
@@ -125,4 +125,3 @@ struct SearchBarFramePreferenceKey: PreferenceKey {
         }
     }
 }
- 

@@ -7,15 +7,18 @@
 
 import SwiftUI
 
+/// O conteúdo visual interno do mini painel flutuante compacto (janela menor ativada por atalho do teclado).
 struct PanelContentView: View {
     @EnvironmentObject var panelManager: PanelManager
     @State var selectedMenu: Int = 0
 
+    // Instancia o gerenciador de busca exclusivo para controlar as pesquisas dentro do painel flutuante
     @State private var searchViewModel = AppContainer.shared.makeSearchViewModel()
 
     var body: some View {
         VStack(spacing: 0) {
 
+            // Linha do topo: Barra de pesquisa compacta alinhada com o botão de "Home"
             HStack(spacing: 8) {
                 SearchBarView(viewModel: searchViewModel, context: .floatingPanel, scope: .library)
                     .frame(maxWidth: .infinity)
@@ -33,7 +36,9 @@ struct PanelContentView: View {
 
             Divider()
 
+            // MARK: - Controle de Telas do Painel Flutuante
             if searchViewModel.isSearching {
+                // Caso 1: Busca concluída -> Mostra a lista compacta com os resultados encontrados
                 SearchContentView(
                        searchViewModel: searchViewModel,
                        context: .floatingPanel,
@@ -41,9 +46,8 @@ struct PanelContentView: View {
                        showsResultsHeader: false
                    )
             } else if searchViewModel.shouldShowHistoryOverlay {
-                // Histórico cobre toda a área do painel enquanto a busca
-                // está focada (sem texto/resultado ainda). Recomendações e
-                // Favoritos ficam ocultos até o usuário sair ou pesquisar.
+                // Caso 2: Usuário clicou no campo de texto -> Como o painel tem tamanho fixo e pequeno (400x300),
+                // o histórico ocupa o corpo inteiro do painel temporariamente, escondendo o menu inferior.
                 ScrollView {
                     SearchHistoryListView(
                         searchViewModel: searchViewModel,
@@ -52,6 +56,7 @@ struct PanelContentView: View {
                     )
                 }
             } else {
+                // Caso 3: Estado inicial em repouso -> Mostra o seletor normal entre Recomendações e Favoritos
                 Picker(selection: $selectedMenu, label: EmptyView()) {
                     Text("Recomendações").tag(0)
                     Text("Favoritos").tag(1)
@@ -71,8 +76,8 @@ struct PanelContentView: View {
         .background(.ultraThinMaterial)
         .cornerRadius(16)
         .onTapGesture {
-            // Clique fora da barra (em qualquer área do painel) fecha o histórico,
-            // sem afetar busca já confirmada (isSearching) nem o texto digitado.
+            // Se o histórico estiver aberto cobrindo o painel e o usuário clicar em qualquer espacinho
+            // vazio fora da barra, remove o foco e faz a tela voltar para as Recomendações/Favoritos.
             if searchViewModel.shouldShowHistoryOverlay {
                 searchViewModel.dismissHistoryOverlay()
             }

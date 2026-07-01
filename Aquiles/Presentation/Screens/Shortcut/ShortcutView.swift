@@ -7,9 +7,12 @@
 
 import SwiftUI
 
+/// Tela que exibe os atalhos de uma categoria específica que o usuário selecionou.
 struct ShortcutView: View {
     
     @State private var shortcutViewModel: ShortcutViewModel
+    
+    // Cria o estado de busca dedicado exclusivamente para esta tela de categoria
     @State private var searchViewModel = AppContainer.shared.makeSearchViewModel()
         
     let selectedCategory: Category
@@ -24,6 +27,8 @@ struct ShortcutView: View {
     
     var body: some View {
         VStack {
+            // Se o usuário estiver ativamente buscando algo, esconde a tabela padrão da categoria
+            // e renderiza a tela de resultados filtrados.
             if searchViewModel.isSearching {
                 SearchContentView(
                     searchViewModel: searchViewModel,
@@ -31,10 +36,14 @@ struct ShortcutView: View {
                     showsResultsHeader: false
                 )
             } else {
+                // Caso contrário, mostra a tabela normal contendo todos os atalhos daquela categoria
                 ShortcutTableView(shortcutsInSelectedCategory: shortcutsInSelectedCategory)
             }
         }
+        // Muda o título da barra superior caso esteja rolando uma pesquisa
         .navigationTitle(searchViewModel.isSearching ? "Buscando em \"\(selectedCategory.name)\"" : selectedCategory.name)
+        
+        // Adiciona a barra de pesquisa física no topo direito (Toolbar) da tela
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 SearchBarView(
@@ -45,6 +54,7 @@ struct ShortcutView: View {
                 .frame(width: 260)
             }
         }
+        // Ativa o histórico flutuante embaixo da barra de pesquisa dessa tela
         .searchHistoryOverlay(
             viewModel: searchViewModel,
             context: .app,
