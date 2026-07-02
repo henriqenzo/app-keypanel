@@ -34,11 +34,11 @@ struct FavoritesView: View {
                         VStack(spacing: 0) {
                             ForEach(viewModel.favoriteShortcuts) { shortcut in
                                 ShortcutRowView(shortcut: shortcut)
-                                .padding(.horizontal, 16)
+                                .padding(.horizontal, 20)
                                 
                                 if shortcut.id != viewModel.favoriteShortcuts.last?.id {
                                     Divider()
-                                        .padding(.horizontal, 16)
+                                        .padding(.horizontal, 20)
                                 }
                             }
                         }

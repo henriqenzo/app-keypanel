@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// O conteúdo visual interno do mini painel flutuante compacto (janela menor ativada por atalho do teclado).
 struct PanelContentView: View {
     
     @EnvironmentObject var panelManager: PanelManager
@@ -19,6 +20,7 @@ struct PanelContentView: View {
     var body: some View {
         VStack(spacing: 0) {
 
+            // Linha do topo: Barra de pesquisa compacta alinhada com o botão de "Home"
             HStack(spacing: 8) {
                 SearchBarView(viewModel: searchViewModel, context: .floatingPanel, scope: .library)
                     .frame(maxWidth: .infinity)
@@ -30,23 +32,21 @@ struct PanelContentView: View {
                 }
                 .buttonStyle(.plain)
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, 20)
             .padding(.top, 10)
             .padding(.bottom, 8)
 
-            Divider()
-
+            // MARK: - Controle de Telas do Painel Flutuante
             if searchViewModel.isSearching {
+                // Caso 1: Busca concluída -> Mostra a lista compacta com os resultados encontrados
                 SearchContentView(
-                    searchViewModel: searchViewModel,
-                    context: .floatingPanel,
-                    scope: .library,
-                    cell: panelShortcutRow
-                )
+                       searchViewModel: searchViewModel,
+                       context: .floatingPanel,
+                       scope: .library,
+                       showsResultsHeader: false
+                   )
             } else if searchViewModel.shouldShowHistoryOverlay {
-                // Histórico cobre toda a área do painel enquanto a busca
-                // está focada (sem texto/resultado ainda). Recomendações e
-                // Favoritos ficam ocultos até o usuário sair ou pesquisar.
+                // Caso 2: Usuário clicou no campo de texto -> O histórico ocupa o corpo inteiro temporariamente
                 ScrollView {
                     SearchHistoryListView(
                         searchViewModel: searchViewModel,
@@ -55,14 +55,47 @@ struct PanelContentView: View {
                     )
                 }
             } else {
-                Picker(selection: $selectedMenu, label: EmptyView()) {
-                    Text("Recomendações").tag(0)
-                    Text("Favoritos").tag(1)
+                
+                // Barra de abas customizada (os botões que alteram o selectedMenu)
+                HStack(spacing: 8){
+                    Button {
+                        selectedMenu = 0
+                    } label: {
+                        Text("Recomendações")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundColor(selectedMenu == 0 ? .white : .secondary )
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 6)
+                            .background(
+                                RoundedRectangle(cornerRadius: 6)
+                                    .fill(selectedMenu == 0 ? Color.black : Color.clear)
+                            )
+                    }
+                    .buttonStyle(.plain)
+                    
+                    Button {
+                        selectedMenu = 1
+                    } label: {
+                        Text("Favoritos")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundColor(selectedMenu == 1 ? .white : .secondary )
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 6)
+                            .background(
+                                RoundedRectangle(cornerRadius: 6)
+                                    .fill(selectedMenu == 1 ? Color.black : Color.clear)
+                            )
+                    }
+                    .buttonStyle(.plain)
                 }
-                .pickerStyle(.segmented)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
+                .padding(.bottom, 12)
+                
+                Divider()
+                    .padding(.horizontal, 20)
+                
+                // Chaveia as visões internas baseado na aba ativa
                 if selectedMenu == 0 {
                     RecommendedView(viewModel: AppContainer.shared.makeRecommendedViewModel())
                         .id(refreshID)
@@ -70,7 +103,7 @@ struct PanelContentView: View {
                     FavoritesView(viewModel: AppContainer.shared.makeFavoritesViewModel(), windowOrigin: .panel)
                         .id(refreshID)
                 }
-            }
+            } //end else
         }
         .frame(width: 400, height: 300)
         .background(.ultraThinMaterial)
@@ -84,26 +117,6 @@ struct PanelContentView: View {
             self.selectedMenu = 0
             self.refreshID = UUID()
         }
-    }
-
-    private func panelShortcutRow(shortcut: Shortcut) -> some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(shortcut.name)
-                    .font(.system(size: 13, weight: .medium))
-                Text(shortcut.keyCombination)
-                    .font(.system(size: 11))
-                    .foregroundColor(.secondary)
-            }
-            Spacer()
-
-            FavoriteButtonView(
-                viewModel: AppContainer.shared.makeFavoriteButtonViewModel(shortcutId: shortcut.id)
-            )
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 7)
-        .contentShape(Rectangle())
     }
 }
 
