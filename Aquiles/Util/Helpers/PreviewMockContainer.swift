@@ -26,7 +26,7 @@ struct PreviewMockContainer {
     }
     
     // 3. Método gerador para criar dados fakes iniciais sempre que o Preview abrir
-    static func generateMockData() {
+    static func generateMockData() -> Category {
         // Limpa o banco em memória para não duplicar dados entre re-renderizações do Preview
         try? context.delete(model: ShortcutEntity.self)
         try? context.delete(model: CategoryEntity.self)
@@ -39,7 +39,7 @@ struct PreviewMockContainer {
             id: UUID(uuidString: "11111111-1111-1111-1111-111111111111")!, // ID fixo para testes se precisar
             category: mockCategory,
             name: "Copiar",
-            keyCombination: "⌘C",
+            keyCombination: "⌘ + C",
             searchTerms: ["copy", "copiar"],
             favorited: false
         )
@@ -48,7 +48,7 @@ struct PreviewMockContainer {
             id: UUID(),
             category: mockCategory,
             name: "Colar",
-            keyCombination: "⌘V",
+            keyCombination: "⌘ + V",
             searchTerms: ["paste", "colar"],
             favorited: true // Um já favoritado para testar a estrela amarela!
         )
@@ -57,5 +57,7 @@ struct PreviewMockContainer {
         context.insert(pasteShortcut)
         
         try? context.save()
+        
+        return mockCategory.toDomain()
     }
 }

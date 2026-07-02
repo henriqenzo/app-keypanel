@@ -6,13 +6,58 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct FavoritesView: View {
+    
+    @State var viewModel: FavoritesViewModel
+    
+    let windowOrigin: WindowOrigin
+    
     var body: some View {
-        Text("Favorites")
+        Group{
+            if viewModel.isLoading{
+                ProgressView("Carregando favoritos")
+            } else if viewModel.favoriteShortcuts.isEmpty{
+                ContentUnavailableView(
+                    "Sua lista está vazia.",
+                    systemImage: "",
+                    description: Text("Toque no ícone de estrela ao lado de qualquer ação do atalho para guardá-lo aqui.")
+                )
+            }else{
+                if windowOrigin == .app {
+                    VStack {
+                        ShortcutTableView(shortcuts: viewModel.favoriteShortcuts)
+                    }
+                } else {
+                    ScrollView {
+                        VStack(spacing: 0) {
+                            ForEach(viewModel.favoriteShortcuts) { shortcut in
+                                ShortcutRowView(shortcut: shortcut)
+                                .padding(.horizontal, 20)
+                                
+                                if shortcut.id != viewModel.favoriteShortcuts.last?.id {
+                                    Divider()
+                                        .padding(.horizontal, 20)
+                                }
+                            }
+                        }
+                    }
+                    .padding(.vertical, 8)
+                }
+            }
+        }
+        .onAppear(){
+            viewModel.loadFavorites()
+        }
     }
 }
 
 #Preview {
-    FavoritesView()
+    _ = PreviewMockContainer.generateMockData()
+    
+    let mockRepo = FavoriteRepository(modelContext: PreviewMockContainer.context)
+    let mockViewModel = FavoritesViewModel(repository: mockRepo)
+    
+    return FavoritesView(viewModel: mockViewModel, windowOrigin: .app)
 }

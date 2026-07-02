@@ -9,6 +9,9 @@ import SwiftUI
 
 final class FloatingPanel: NSPanel {
 
+    override var canBecomeKey: Bool { true }
+    override var canBecomeMain: Bool { true }
+
     init() {
         super.init(
             contentRect: NSRect(x: 0, y: 0, width: 400, height: 500),

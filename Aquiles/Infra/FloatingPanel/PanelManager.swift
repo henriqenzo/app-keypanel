@@ -25,6 +25,7 @@ final class PanelManager: ObservableObject {
         }
 
         panel?.positionTopRight()
+        NSApp.activate(ignoringOtherApps: true)
         panel?.makeKeyAndOrderFront(nil)
     }
 
@@ -43,8 +44,8 @@ final class PanelManager: ObservableObject {
     func showApp() {
         panel?.close()
 
-        NSApp.activate(ignoringOtherApps: true)
-
         appWindow?.makeKeyAndOrderFront(nil)
+        appWindow?.orderFrontRegardless()
+        NSApp.activate(ignoringOtherApps: true)
     }
 }
