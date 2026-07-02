@@ -22,6 +22,14 @@ struct PanelContentView: View {
 
             // Linha do topo: Barra de pesquisa compacta alinhada com o botão de "Home"
             HStack(spacing: 8) {
+                Button {
+                    panelManager.closePanel()
+                } label: {
+                    Image(systemName: "x.circle.fill")
+                        .foregroundStyle(.red)
+                }
+                .buttonStyle(.plain)
+                
                 SearchBarView(viewModel: searchViewModel, context: .floatingPanel, scope: .library)
                     .frame(maxWidth: .infinity)
 
