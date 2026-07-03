@@ -50,15 +50,6 @@
             ReferencedContainer = "container:Aquiles.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
-<<<<<<< HEAD
-      <CommandLineArguments>
-         <CommandLineArgument
-            argument = "-com.apple.CoreData.SQLDebug 1"
-            isEnabled = "YES">
-         </CommandLineArgument>
-      </CommandLineArguments>
-=======
->>>>>>> 086658c6ae3624a4fa03bdfc27b865e978567b23
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"
