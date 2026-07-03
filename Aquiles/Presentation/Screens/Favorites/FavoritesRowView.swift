@@ -39,14 +39,7 @@ struct FavoritesRowView: View{
                 viewModel: AppContainer.shared.makeFavoriteButtonViewModel(shortcutId: shortcut.id)
             )
             .frame(width: 60, alignment: .center)
-            .simultaneousGesture(TapGesture().onEnded{
-                //coloca uma fração de segundos de segundos de espera
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.2){
-                    onToggle() //Executa a ação de recarregar a lista na tela principal
-                }
-            })
         }
         .padding(.vertical, 6) //espaçamento interno superior e inferior da linha
     }//end body
-    
 }//end View
