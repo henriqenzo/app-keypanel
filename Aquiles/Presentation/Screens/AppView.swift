@@ -92,7 +92,7 @@ struct AppView: View {
             }
         }
         // Modificadores de tamanho e background aplicados ao container externo (serve para ambas as interfaces)
-        .frame(minWidth: 650, minHeight: 400)
+        .frame(minWidth: 750, minHeight: 400)
         .background(
             WindowAccessor { window in
                 panelManager.appWindow = window
