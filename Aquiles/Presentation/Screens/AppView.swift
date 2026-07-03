@@ -78,7 +78,7 @@ struct AppView: View {
                     }
                 }
             }
-            .navigationSplitViewColumnWidth(min: 450, ideal: 600)
+            .navigationSplitViewColumnWidth(min: 500, ideal: 600)
         }
         // Aplica o histórico flutuante configurado para seguir a barra superior da janela principal
         .searchHistoryOverlay(viewModel: searchViewModel, context: .app, scope: currentScope)
