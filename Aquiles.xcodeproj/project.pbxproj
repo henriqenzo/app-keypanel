@@ -113,6 +113,7 @@
 				Favorites/FavoritesView.swift,
 				Favorites/FavoritesViewModel.swift,
 				FloatingPanel/PanelContentView.swift,
+				Onboard/OnboardStepContent.swift,
 				Onboard/OnboardView.swift,
 				Onboard/OnboardViewModel.swift,
 				Recommended/RecommendedView.swift,
@@ -149,6 +150,13 @@
 				SeacherBar/SearchBarView.swift,
 				SeacherBar/SearchConteinerView.swift,
 				SeacherBar/SearchViewModel.swift,
+			);
+			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
+		};
+		E7EC4F422FF704A300A236D0 /* Exceptions for "DesignSystem" folder in "Aquiles" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Typography.swift,
 			);
 			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
 		};
@@ -234,6 +242,14 @@
 				57FD67832FEC657F000E4EE5 /* Exceptions for "Shared" folder in "Aquiles" target */,
 			);
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		E7EC4F3F2FF7044400A236D0 /* DesignSystem */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E7EC4F422FF704A300A236D0 /* Exceptions for "DesignSystem" folder in "Aquiles" target */,
+			);
+			path = DesignSystem;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -366,6 +382,7 @@
 			children = (
 				2AD0E1F72FEE1FCE008AB0FE /* Seed */,
 				2A8457082FE9A6F4003CF308 /* Assets.xcassets */,
+				E7EC4F3F2FF7044400A236D0 /* DesignSystem */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
