@@ -49,9 +49,14 @@ final class AppContainer {
     // MARK: - ViewModels
     
     func makeSettingsViewModel() -> SettingsViewModel {
-        let appSettingsRepository: AppSettingsRepositoryProtocol = AppSettingsRepository(context: context)
-        return SettingsViewModel(repository: appSettingsRepository)
-    }
+            let appSettingsRepository: AppSettingsRepositoryProtocol = AppSettingsRepository(context: context)
+            return SettingsViewModel(repository: appSettingsRepository)
+        }
+
+        // Atualize o seu método para aceitar a settingsViewModel necessária
+        func makeOnboardViewModel(settingsViewModel: SettingsViewModel) -> OnboardViewModel {
+            return OnboardViewModel(settingsViewModel: settingsViewModel)
+        }
     
     func makeFavoriteButtonViewModel(shortcutId: UUID) -> FavoriteButtonViewModel {
         let favoriteRepository: FavoriteRepositoryProtocol = FavoriteRepository(modelContext: context)
@@ -68,10 +73,10 @@ final class AppContainer {
         return FavoritesViewModel(repository: favoriteRepository)
     }
     
-    func makeOnboardViewModel() -> OnboardViewModel {
-        return OnboardViewModel()
-    }
-    
+//    func makeOnboardViewModel() -> OnboardViewModel {
+//        return OnboardViewModel()
+//    }
+//
     func makeRecommendedViewModel() -> RecommendedViewModel {
         let shortcutRepository: ShortcutRepositoryProtocol = ShortcutRepository(modelContext: context)
         return RecommendedViewModel(repository: shortcutRepository)

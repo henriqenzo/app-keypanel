@@ -6,8 +6,47 @@
 //
 
 import Foundation
+import SwiftUI
 
 @Observable
 class OnboardViewModel {
     
+    // Pega automaticamente todos os passos definidos no Enum
+    let steps = OnboardStepContent.allCases
+    var currentStepIndex: Int = 0
+    
+    var settingsViewModel: SettingsViewModel
+    
+    init(settingsViewModel: SettingsViewModel) {
+        self.settingsViewModel = settingsViewModel
+    }
+    
+    // Retorna o caso atual do Enum de conteúdo
+    var currentStep: OnboardStepContent {
+        steps[currentStepIndex]
+    }
+    
+    var isLastStep: Bool {
+        currentStepIndex == steps.count - 1
+    }
+    
+    func nextStep() {
+        if isLastStep {
+            finishOnboarding()
+        } else {
+            currentStepIndex += 1
+        }
+    }
+    
+    func previousStep() {
+        if currentStepIndex > 0 {
+            currentStepIndex -= 1
+        }
+    }
+    
+    private func finishOnboarding() {
+        settingsViewModel.save()
+        settingsViewModel.markOnBoarding()
+        print("Onboarding finalizado com sucesso!")
+    }
 }

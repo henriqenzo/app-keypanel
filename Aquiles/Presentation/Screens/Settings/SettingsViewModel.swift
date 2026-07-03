@@ -80,4 +80,17 @@ final class SettingsViewModel {
         self.onBoardingDone = true
     }
     
+    /// Apenas para facilitar testes durante o desenvolvimento: volta a flag de onboarding
+    /// para `false`, persiste e avisa quem estiver escutando (ex: AppView) pra recarregar
+    /// o estado sem precisar fechar/reinstalar o app.
+    func resetOnboarding() {
+        self.onBoardingDone = false
+        save()
+        
+        NotificationCenter.default.post(
+            name: NSNotification.Name("OnboardingReset"),
+            object: nil
+        )
+    }
+    
 }

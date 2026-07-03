@@ -39,9 +39,21 @@ struct SettingsView: View {
                         viewModel.save()
                     }
                 
+                #if DEBUG
+                Divider()
+                
+                Button(role: .destructive) {
+                    viewModel.resetOnboarding()
+                } label: {
+                    Label("Resetar Onboarding (Debug)", systemImage: "arrow.counterclockwise")
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                #endif
+                
                 Spacer()
             }
-            .frame(maxWidth: .infinity, alignment: .leading) 
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }
