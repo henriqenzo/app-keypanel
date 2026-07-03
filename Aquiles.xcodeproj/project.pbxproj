@@ -113,7 +113,6 @@
 				Favorites/FavoritesView.swift,
 				Favorites/FavoritesViewModel.swift,
 				FloatingPanel/PanelContentView.swift,
-				Onboard/OnboardStepContent.swift,
 				Onboard/OnboardView.swift,
 				Onboard/OnboardViewModel.swift,
 				Recommended/RecommendedView.swift,
