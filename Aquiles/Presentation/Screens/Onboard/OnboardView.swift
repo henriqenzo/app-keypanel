@@ -14,38 +14,25 @@ struct OnboardView: View {
     var body: some View {
         VStack(spacing: 0) {
             
-            // Conteúdo principal: texto à esquerda + área reservada de design à direita
-            HStack(alignment: .top, spacing: 48) {
+            // CONTEÚDO PRINCIPAL
+            // Mantém .center para as telas de 1 a 4 e usa .top na última tela sem quebrar a harmonia
+            HStack(alignment: viewModel.currentStep.isSettingsStep ? .top : .center, spacing: 48) {
                 
-                // Coluna de texto (título, descrição e, na última etapa, os controles reais)
+                // Coluna de texto (título, descrição e controles de configuração)
                 VStack(alignment: .leading, spacing: 16) {
-                    Text(viewModel.currentStep.title)
-                        .font(OnboardDesignSystem.titleFont)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .id("title_\(viewModel.currentStepIndex)")
-                        .transition(.opacity)
+                    textGroup
                     
-                    Text(viewModel.currentStep.description)
-                        .font(OnboardDesignSystem.descriptionFont)
-                        .foregroundColor(.secondary)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .id("desc_\(viewModel.currentStepIndex)")
-                        .transition(.opacity)
-                    
-                    // Apenas a última etapa mostra os controles de configuração,
-                    // reaproveitando os mesmos componentes da SettingsView.
                     if viewModel.currentStep.isSettingsStep {
                         settingsControls
-                            .padding(.top, 4)
+                            .padding(.top, 12)
                             .transition(.opacity)
                     }
                 }
+                // Fixa rigidamente a largura da coluna para dar estabilidade aos componentes
                 .frame(width: 320, alignment: .leading)
                 .animation(.easeInOut, value: viewModel.currentStepIndex)
                 
-                // Quadrado reservado para o design/animação de cada etapa (ainda em construção)
+                // Quadrado reservado para o design/animação
                 RoundedRectangle(cornerRadius: OnboardDesignSystem.containerCornerRadius)
                     .fill(OnboardDesignSystem.containerBackground)
                     .overlay(
@@ -59,31 +46,46 @@ struct OnboardView: View {
                     )
             }
             .padding(.horizontal, 48)
-            .padding(.top, 56)
+            // Padding perfeito do topo para manter o texto alinhado visualmente com o protótipo
+            .padding(.top, 85)
             
             Spacer()
             
-            // Barra de navegação inferior
+            // MARK: - Barra de navegação inferior (Botões Simétricos)
             HStack {
                 if viewModel.currentStepIndex > 0 {
-                    Button("Voltar") {
+                    Button(action: {
                         withAnimation { viewModel.previousStep() }
+                    }) {
+                        Text("Voltar")
+                            .font(OnboardDesignSystem.buttonFont)
+                            .foregroundColor(.primary)
+                            .padding(.vertical, 8)
+                            .frame(minWidth: 120)
+                            .background(Color.clear)
+                            .clipShape(Capsule())
+                            .overlay(
+                                Capsule()
+                                    .stroke(Color.black, lineWidth: 1)
+                            )
                     }
-                    .font(OnboardDesignSystem.buttonFont)
-                    .buttonStyle(.bordered)
-                    .clipShape(Capsule())
-                    .controlSize(.large)
+                    .buttonStyle(.plain)
                 }
                 
                 Spacer()
                 
-                Button(viewModel.isLastStep ? "Começar a usar" : "Continuar") {
+                Button(action: {
                     withAnimation { viewModel.nextStep() }
+                }) {
+                    Text(viewModel.isLastStep ? "Começar a usar" : "Continuar")
+                        .font(OnboardDesignSystem.buttonFont)
+                        .foregroundColor(.white)
+                        .padding(.vertical, 8)
+                        .frame(minWidth: 120)
+                        .background(Color.black)
+                        .clipShape(Capsule())
                 }
-                .font(OnboardDesignSystem.buttonFont)
-                .buttonStyle(.borderedProminent)
-                .clipShape(Capsule())
-                .controlSize(.large)
+                .buttonStyle(.plain)
             }
             .padding(.horizontal, 48)
             .padding(.bottom, 32)
@@ -91,27 +93,48 @@ struct OnboardView: View {
         .frame(width: 890, height: 480)
     }
     
-    // MARK: - Controles reaproveitados da tela de Configurações
-    /// Usa os mesmos componentes da `SettingsView` (ícone da menu bar e iniciar com o Mac),
-    /// já ligados ao `SettingsViewModel` compartilhado, então o que for definido aqui
-    /// já é a configuração real do app — sem duplicar lógica.
+    // MARK: - Subviews estruturadas
+    
+    @ViewBuilder
+    private var textGroup: some View {
+        Text(viewModel.currentStep.title)
+            .font(OnboardDesignSystem.titleFont)
+            .multilineTextAlignment(.leading)
+            // Impede as reticências e garante que quebre linhas se necessário
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .id("title_\(viewModel.currentStepIndex)")
+            .transition(.opacity)
+        
+        Text(viewModel.currentStep.description)
+            .font(OnboardDesignSystem.descriptionFont)
+            .foregroundColor(.secondary)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .id("desc_\(viewModel.currentStepIndex)")
+            .transition(.opacity)
+    }
+    
     @ViewBuilder
     private var settingsControls: some View {
         @Bindable var bindings = viewModel.settingsViewModel
         
-        VStack(alignment: .leading, spacing: 16) {
+        // Alinhamento à esquerda forçado com largura total da coluna
+        VStack(alignment: .leading, spacing: 20) {
             MenuBarIconPickerView(selectedIcon: $bindings.menuBarIconStyle)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .onChange(of: viewModel.settingsViewModel.menuBarIconStyle) { _, _ in
                     viewModel.settingsViewModel.save()
                 }
             
             LaunchAtLoginToggleView(launchAtLogin: $bindings.launchAtLogin)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .onChange(of: viewModel.settingsViewModel.launchAtLogin) { _, newValue in
                     viewModel.settingsViewModel.updateLaunchAtLogin(enabled: newValue)
                     viewModel.settingsViewModel.save()
                 }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
-
-

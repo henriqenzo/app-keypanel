@@ -9,12 +9,13 @@ import Foundation
 import SwiftUI
 
 struct OnboardDesignSystem {
-    // Definição das fontes e tamanhos
-    static let titleFont: Font = .system(size: 28, weight: .bold, design: .rounded)
+    // MARK: - Fontes e Tipografia (Atualizadas para o novo estilo)
+    // Usando .system sem .rounded e com pesos mais leves para o visual minimalista.
+    static let titleFont: Font = .system(size: 28, weight: .bold, design: .serif)
     static let descriptionFont: Font = .system(size: 14, weight: .regular, design: .default)
-    static let buttonFont: Font = .system(size: 13, weight: .medium)
+    static let buttonFont: Font = .system(size: 13, weight: .regular) // Fonte do botão mais leve
     
-    // Cores e estilos do container central (o quadrado de design)
+    // MARK: - Cores e Estilos do Container Central
     static let stepContainerWidth: CGFloat = 400
     static let stepContainerHeight: CGFloat = 280
     static let containerBackground: Color = Color(NSColor.windowBackgroundColor)

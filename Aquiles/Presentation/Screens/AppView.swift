@@ -98,6 +98,12 @@ struct AppView: View {
                 panelManager.appWindow = window
             }
         )
+        // Só existe pra facilitar testes: quando o botão de debug em Configurações reseta o
+        // onboarding, recarrega esse settingsViewModel pra voltar ao OnboardView na hora,
+        // sem precisar fechar e reabrir o app.
+        .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("OnboardingReset"))) { _ in
+            settingsViewModel.fetch()
+        }
     }
 
     // MARK: - Injeção da Barra de Busca na Toolbar Principal do Mac
