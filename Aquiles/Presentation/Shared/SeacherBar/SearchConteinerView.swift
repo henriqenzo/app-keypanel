@@ -90,6 +90,13 @@ struct SearchContentView: View {
 
             case .app:
                 // Layout em tabela completa usado na janela principal do macOS
+                Text("\(searchViewModel.results.count) resultado\(searchViewModel.results.count == 1 ? "" : "s") encontrado\(searchViewModel.results.count == 1 ? "" : "s")")
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
+                    .padding(.horizontal, 16)
+                    .padding(.top, showsResultsHeader ? 0 : 16)
+                    .padding(.bottom, 8)
+                
                 ShortcutTableView(shortcuts: searchViewModel.results)
             }
         }
