@@ -90,7 +90,6 @@ struct AppView: View {
                 // Aplica o histórico flutuante configurado para seguir a barra superior da janela principal
                 .searchHistoryOverlay(viewModel: searchViewModel, context: .app, scope: currentScope)
             }
-            .navigationSplitViewColumnWidth(min: 500, ideal: 600)
         }
         // Modificadores de tamanho e background aplicados ao container externo (serve para ambas as interfaces)
         .frame(minWidth: 650, minHeight: 400)
