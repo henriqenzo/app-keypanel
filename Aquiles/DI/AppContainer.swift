@@ -18,7 +18,13 @@ final class AppContainer {
             HistoryEntity.self,
             ShortcutEntity.self
         ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+        
+        let modelConfiguration = ModelConfiguration(
+            schema: schema,
+            isStoredInMemoryOnly: false,
+            groupContainer: .identifier("group.challenge15.aquiles")
+        )
+        
         do {
             let container = try ModelContainer(for: schema, configurations: [modelConfiguration])
             
