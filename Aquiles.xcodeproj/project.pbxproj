@@ -113,6 +113,7 @@
 				Favorites/FavoritesView.swift,
 				Favorites/FavoritesViewModel.swift,
 				FloatingPanel/PanelContentView.swift,
+				Onboard/OnboardStepContent.swift,
 				Onboard/OnboardView.swift,
 				Onboard/OnboardViewModel.swift,
 				Recommended/RecommendedView.swift,
@@ -149,6 +150,7 @@
 				SeacherBar/SearchBarView.swift,
 				SeacherBar/SearchConteinerView.swift,
 				SeacherBar/SearchViewModel.swift,
+				SideBar/SideBarButton.swift,
 			);
 			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
 		};
