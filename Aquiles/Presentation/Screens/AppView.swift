@@ -101,18 +101,10 @@ struct AppView: View {
                 
                 guard let window else { return }
                 
-                // Impede o macOS de restaurar o estado salvo desta janela em relançamentos.
-                // Sem isso, o Window State Restoration reintroduz o styleMask antigo (inclusive
-                // .resizable) DEPOIS do nosso código rodar, sobrescrevendo a trava de
-                // redimensionamento do onboarding.
-                // A titlebar agora é escondida nativamente via .windowStyle(.hiddenTitleBar)
-                // na Scene (AquilesApp.swift), então não precisamos mais configurar isso aqui.
                 window.isRestorable = false
             }
         )
-        // Só existe pra facilitar testes: quando o botão de debug em Configurações reseta o
-        // onboarding, recarrega esse settingsViewModel pra voltar ao OnboardView na hora,
-        // sem precisar fechar e reabrir o app.
+        // botão de debug em Configurações reseta o onboarding
         .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("OnboardingReset"))) { _ in
             settingsViewModel.fetch()
         }

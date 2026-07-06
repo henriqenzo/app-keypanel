@@ -48,9 +48,7 @@ class OnboardViewModel {
         settingsViewModel.save()
         settingsViewModel.markOnBoarding()
         
-        // Avisa o MenuBarManager que o onboarding acabou, liberando o ícone
-        // do painel flutuante pra aparecer na menu bar (respeitando ainda a
-        // preferência showMenuBarIcon do usuário).
+        // Avisa o MenuBarManager que o onboarding acabou, liberando o ícone do painel flutuante pra aparecer na menu bar
         NotificationCenter.default.post(
             name: NSNotification.Name("OnboardingFinished"),
             object: nil

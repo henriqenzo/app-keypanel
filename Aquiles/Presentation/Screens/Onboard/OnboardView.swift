@@ -68,6 +68,7 @@ struct OnboardView: View {
                                 Capsule()
                                     .stroke(Color.black, lineWidth: 1)
                             )
+                            .contentShape(Capsule())
                     }
                     .buttonStyle(.plain)
                 }
