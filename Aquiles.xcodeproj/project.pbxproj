@@ -150,6 +150,7 @@
 				SeacherBar/SearchBarView.swift,
 				SeacherBar/SearchConteinerView.swift,
 				SeacherBar/SearchViewModel.swift,
+				SideBar/SideBarButton.swift,
 			);
 			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
 		};

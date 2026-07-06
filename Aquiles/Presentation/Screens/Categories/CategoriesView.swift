@@ -9,26 +9,48 @@ import SwiftUI
 
 struct CategoriesView: View {
     
+    @Environment(\.colorScheme) var colorScheme
     @State private var viewModel: CategoriesViewModel = AppContainer.shared.makeCategoriesViewModel()
     
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 180, maximum: 180), spacing: 24)], alignment: .leading, spacing: 24) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 200, maximum: 200), spacing: 24)], alignment: .leading, spacing: 24) {
                     ForEach(viewModel.categories ?? []) { category in
                         NavigationLink(destination: ShortcutView(selectedCategory: category)) {
                             
                             ZStack(alignment: .bottomLeading) {
                                 Rectangle()
-                                    .fill(Color.black)
-                                    .cornerRadius(15)
+                                    .fill(colorScheme == .dark ? Color.black : Color.white)
+                                    
                                 
-                                Text(category.name)
-                                    .font(.title3)
-                                    .foregroundColor(.white)
-                                    .padding(16)
+                                VStack(alignment: .leading, spacing: 0) {
+                                    Image("category-card")
+                                        .renderingMode(.template)
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fill)
+                                        .frame(width: 176, height: 63)
+                                        .frame(maxWidth: .infinity, alignment: .center)
+                                        .padding(.top, 12)
+                                        .foregroundColor(.primary)
+                                    
+                                    Spacer()
+                                    
+                                    Text(category.name)
+                                        .font(.body)
+                                        .foregroundColor(.primary)
+                                        .multilineTextAlignment(.leading)
+                                        .lineLimit(2)
+                                        .padding([.leading, .bottom, .trailing], 16)
+                                }
                             }
-                            .frame(width: 180, height: 120)
+                            .frame(width: 200, height: 120)
+                            .cornerRadius(15)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 15)
+                                    .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                            )
+                            .shadow(color: Color.black.opacity(0.08), radius: 8, x: 0, y: 4)
                         }
                         .buttonStyle(.plain)
                     }

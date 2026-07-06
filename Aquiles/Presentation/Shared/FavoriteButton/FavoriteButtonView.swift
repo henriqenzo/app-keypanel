@@ -10,23 +10,28 @@ import SwiftData
 struct FavoriteButtonView: View{
     
     var viewModel: FavoriteButtonViewModel
+   // @State private var isHovered: Bool = false
     
     var body: some View{
        
         Button(action: {
             viewModel.toggleFavorite()
         }){
-            Image(systemName: viewModel.isFavorited ? "star.fill" : "star")
-                .font(.system(size: 14, weight: .medium))
-                //Lógica da cor: amarelo se tiver favoritado, primária caso contrária
-                .foregroundColor(viewModel.isFavorited ? .yellow : .primary)
-                .padding(6)
-                .background(Color.primary.opacity(0.0))
-                .cornerRadius(8)
+            HStack{
+                
+                Spacer()
+                
+                Image(systemName: viewModel.isFavorited ? "star.fill" : "star")
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundColor(viewModel.isFavorited ? .primary : .secondary)
+            }
+            .padding(6)
+            .frame(maxWidth: .infinity)
+            .help(viewModel.isFavorited ? "Remover dos favoritos" : "Adicionar aos favoritos")
+            
         }
         .buttonStyle(.plain)
-        //Hover que aparecer quando coloca o cursor em cima da estrela
-        .help(viewModel.isFavorited ? "Remova do seus favoritos" : "Adicione aos seus favoritos")
+        
     }// end body
 }// end view
 

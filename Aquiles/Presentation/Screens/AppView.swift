@@ -46,10 +46,26 @@ struct AppView: View {
             } else {
                 // Fluxo normal do aplicativo quando o onboarding já foi feito
                 NavigationSplitView {
-                    List(MenuItem.allCases, selection: $selectedItem) { item in
-                        Label(item.rawValue, systemImage: icon(for: item))
+                    
+                    VStack(spacing: 8){
+                        
+                        ForEach(MenuItem.allCases){ item in
+                            
+                            SideBarButton(
+                                title: item.rawValue,
+                                systemImage: icon(for: item),
+                                isSelected: selectedItem == item
+                            ){
+                                selectedItem = item
+                            }
+                            
+                        }
+                        
+                        Spacer()
                     }
-                    .navigationSplitViewColumnWidth(min: 180, ideal: 200, max: 400)
+                    .padding(8)
+                    .navigationSplitViewColumnWidth(258)
+                    
                 } detail: {
                     NavigationStack {
                         Group {
@@ -95,6 +111,8 @@ struct AppView: View {
                 .frame(minWidth: 650, minHeight: 400)
             }
         }
+        // Modificadores de tamanho e background aplicados ao container externo (serve para ambas as interfaces)
+        .frame(minWidth: 750, minHeight: 400)
         .background(
             WindowAccessor { window in
                 panelManager.appWindow = window
