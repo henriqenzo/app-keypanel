@@ -39,9 +39,21 @@ struct SettingsView: View {
                         viewModel.save()
                     }
                 
+                Divider()
+                
+                // Permite ao usuário revisitar o onboarding sempre que quiser,
+                // por exemplo pra relembrar algum atalho ou funcionalidade do app.
+                Button {
+                    viewModel.resetOnboarding()
+                } label: {
+                    Label("Rever introdução do app", systemImage: "arrow.counterclockwise")
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                
                 Spacer()
             }
-            .frame(maxWidth: .infinity, alignment: .leading) 
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }
