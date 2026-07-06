@@ -30,7 +30,6 @@ struct DailyShortcutProvider: TimelineProvider {
         let shortcuts = (try? WidgetContainer.shared.makeShortcutRepository().fetchAll()) ?? []
         
         guard !shortcuts.isEmpty else {
-            // Se não houver atalhos, tenta atualizar novamente em 1 hora
             let nextUpdate = Calendar.current.date(byAdding: .hour, value: 1, to: Date())!
             let timeline = Timeline(entries: [SimpleEntry(date: Date(), shortcut: nil)], policy: .after(nextUpdate))
             completion(timeline)
@@ -40,12 +39,10 @@ struct DailyShortcutProvider: TimelineProvider {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: Date())
         
-        // Semente baseada no dia de hoje
         let seed = Int(today.timeIntervalSince1970)
         var generator = LinearCongruentialGenerator(seed: UInt64(seed))
         let randomShortcut = shortcuts.randomElement(using: &generator)
         
-        // Define a expiração para a próxima meia-noite
         let midnight = calendar.date(byAdding: .day, value: 1, to: today)!
         
         let entry = SimpleEntry(date: today, shortcut: randomShortcut)

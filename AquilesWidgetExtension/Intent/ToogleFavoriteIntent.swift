@@ -33,6 +33,13 @@ struct ToggleFavoriteIntent: AppIntent {
         
         WidgetCenter.shared.reloadAllTimelines()
         
+        DistributedNotificationCenter.default().postNotificationName(
+            .didUpdateFavoriteFromWidget,
+            object: nil,
+            userInfo: nil,
+            deliverImmediately: true
+        )
+        
         return .result()
     }
 }
