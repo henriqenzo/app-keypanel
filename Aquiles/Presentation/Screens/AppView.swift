@@ -89,13 +89,25 @@ struct AppView: View {
                 }
                 // Aplica o histórico flutuante configurado para seguir a barra superior da janela principal
                 .searchHistoryOverlay(viewModel: searchViewModel, context: .app, scope: currentScope)
+                // Aplicado só aqui (não no Group inteiro) para não "diluir" o tamanho fixo do
+                // OnboardView aos olhos do .windowResizability(.contentSize) na Scene — assim o
+                // SwiftUI trava o resize do onboarding automaticamente, sem código manual extra.
+                .frame(minWidth: 650, minHeight: 400)
             }
         }
-        // Modificadores de tamanho e background aplicados ao container externo (serve para ambas as interfaces)
-        .frame(minWidth: 650, minHeight: 400)
         .background(
             WindowAccessor { window in
                 panelManager.appWindow = window
+                
+                guard let window else { return }
+                
+                // Impede o macOS de restaurar o estado salvo desta janela em relançamentos.
+                // Sem isso, o Window State Restoration reintroduz o styleMask antigo (inclusive
+                // .resizable) DEPOIS do nosso código rodar, sobrescrevendo a trava de
+                // redimensionamento do onboarding.
+                // A titlebar agora é escondida nativamente via .windowStyle(.hiddenTitleBar)
+                // na Scene (AquilesApp.swift), então não precisamos mais configurar isso aqui.
+                window.isRestorable = false
             }
         )
         // Só existe pra facilitar testes: quando o botão de debug em Configurações reseta o

@@ -29,7 +29,7 @@ struct OnboardView: View {
                     }
                 }
                 // Fixa rigidamente a largura da coluna para dar estabilidade aos componentes
-                .frame(width: 320, alignment: .leading)
+                .frame(width: 360, alignment: .leading)
                 .animation(.easeInOut, value: viewModel.currentStepIndex)
                 
                 // Quadrado reservado para o design/animação
