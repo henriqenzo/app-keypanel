@@ -21,6 +21,7 @@ struct AppView: View {
     @EnvironmentObject private var panelManager: PanelManager
     
     @State private var selectedItem: MenuItem = .library
+    @State private var libraryPath = NavigationPath()
     @State private var settingsViewModel = AppContainer.shared.makeSettingsViewModel()
     
     // Instancia o gerenciador de busca principal que cuidará das pesquisas na janela do app
@@ -57,6 +58,7 @@ struct AppView: View {
                                 isSelected: selectedItem == item
                             ){
                                 selectedItem = item
+                                libraryPath.removeLast(libraryPath.count) // Clear path when switching tabs
                             }
                             
                         }
@@ -67,11 +69,11 @@ struct AppView: View {
                     .navigationSplitViewColumnWidth(258)
                     
                 } detail: {
-                    NavigationStack {
-                        Group {
-                            // INTERCEPTOR: Se o usuário iniciou uma busca, congela a aba atual do app
-                            // e joga na tela a View de resultados da pesquisa global.
-                            if searchViewModel.isSearching {
+                    Group {
+                        // INTERCEPTOR: Se o usuário iniciou uma busca, congela a aba atual do app
+                        // e joga na tela a View de resultados da pesquisa global.
+                        if searchViewModel.isSearching {
+                            NavigationStack {
                                 SearchContentView(
                                     searchViewModel: searchViewModel,
                                     scope: currentScope,
@@ -79,25 +81,34 @@ struct AppView: View {
                                 )
                                 .navigationTitle("Buscando em \"\(currentScope.title)\"")
                                 .toolbar { searchToolbarItem }
-                            } else {
-                                // Fluxo de visualização padrão caso o usuário NÃO esteja pesquisando nada
-                                switch selectedItem {
-                                case .library:
+                            }
+                        } else {
+                            // Fluxo de visualização padrão caso o usuário NÃO esteja pesquisando nada
+                            switch selectedItem {
+                            case .library:
+                                NavigationStack(path: $libraryPath) {
                                     CategoriesView()
                                         .navigationTitle(selectedItem.rawValue)
                                         .toolbar { searchToolbarItem }
-                                    
-                                case .favorites:
+                                }
+                                .id(MenuItem.library)
+                                
+                            case .favorites:
+                                NavigationStack {
                                     FavoritesView(
                                         viewModel: AppContainer.shared.makeFavoritesViewModel(), windowOrigin: .app
                                     )
                                     .navigationTitle(selectedItem.rawValue)
                                     .toolbar { searchToolbarItem }
-                                    
-                                case .settings:
+                                }
+                                .id(MenuItem.favorites)
+                                
+                            case .settings:
+                                NavigationStack {
                                     SettingsView()
                                         .navigationTitle(selectedItem.rawValue)
                                 }
+                                .id(MenuItem.settings)
                             }
                         }
                     }

@@ -17,7 +17,7 @@ struct CategoriesView: View {
             VStack(alignment: .leading, spacing: 20) {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 200, maximum: 200), spacing: 24)], alignment: .leading, spacing: 24) {
                     ForEach(viewModel.categories ?? []) { category in
-                        NavigationLink(destination: ShortcutView(selectedCategory: category)) {
+                        NavigationLink(value: category) {
                             
                             ZStack(alignment: .bottomLeading) {
                                 Rectangle()
@@ -58,6 +58,9 @@ struct CategoriesView: View {
                 .padding(.horizontal)
             }
             .padding(.vertical)
+        }
+        .navigationDestination(for: Category.self) { category in
+            ShortcutView(selectedCategory: category)
         }
     }
 }
