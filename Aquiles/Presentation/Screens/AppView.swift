@@ -105,6 +105,10 @@ struct AppView: View {
                 }
                 // Aplica o histórico flutuante configurado para seguir a barra superior da janela principal
                 .searchHistoryOverlay(viewModel: searchViewModel, context: .app, scope: currentScope)
+                // Aplicado só aqui (não no Group inteiro) para não "diluir" o tamanho fixo do
+                // OnboardView aos olhos do .windowResizability(.contentSize) na Scene — assim o
+                // SwiftUI trava o resize do onboarding automaticamente, sem código manual extra.
+                .frame(minWidth: 650, minHeight: 400)
             }
         }
         // Modificadores de tamanho e background aplicados ao container externo (serve para ambas as interfaces)
@@ -112,11 +116,13 @@ struct AppView: View {
         .background(
             WindowAccessor { window in
                 panelManager.appWindow = window
+                
+                guard let window else { return }
+                
+                window.isRestorable = false
             }
         )
-        // Só existe pra facilitar testes: quando o botão de debug em Configurações reseta o
-        // onboarding, recarrega esse settingsViewModel pra voltar ao OnboardView na hora,
-        // sem precisar fechar e reabrir o app.
+        // botão de debug em Configurações reseta o onboarding
         .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("OnboardingReset"))) { _ in
             settingsViewModel.fetch()
         }

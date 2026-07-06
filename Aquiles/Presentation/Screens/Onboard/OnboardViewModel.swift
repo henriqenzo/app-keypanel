@@ -47,6 +47,13 @@ class OnboardViewModel {
     private func finishOnboarding() {
         settingsViewModel.save()
         settingsViewModel.markOnBoarding()
+        
+        // Avisa o MenuBarManager que o onboarding acabou, liberando o ícone do painel flutuante pra aparecer na menu bar
+        NotificationCenter.default.post(
+            name: NSNotification.Name("OnboardingFinished"),
+            object: nil
+        )
+        
         print("Onboarding finalizado com sucesso!")
     }
 }
