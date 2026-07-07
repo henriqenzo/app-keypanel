@@ -154,10 +154,16 @@ struct AppView: View {
     // MARK: - Injeção da Barra de Busca na Toolbar Principal do Mac
     @ToolbarContentBuilder
     private var searchToolbarItem: some ToolbarContent {
-        ToolbarItem(placement: .primaryAction) {
-            SearchBarView(viewModel: searchViewModel, context: .app, scope: currentScope)
-                .frame(width: 260, height: 28) // Altura padrão bem adaptada para o design do macOS
-                .clipped()
+        ToolbarItem(placement: .navigation) {
+            HStack{
+                
+                Spacer()
+                
+                SearchBarView(viewModel: searchViewModel, context: .app, scope: currentScope)
+                    .frame(width: 260, height: 28) // Altura padrão bem adaptada para o design do macOS
+                    .clipped()
+            }
+            .frame(maxWidth: .infinity)
         }
     }
     

@@ -34,7 +34,7 @@ struct SearchBarView: View {
     }
     
     private var verticalPadding: CGFloat {
-        context == .floatingPanel ? 6 : 8
+        context == .floatingPanel ? 6 : 4
     }
     
     private var horizontalPadding: CGFloat {
@@ -84,15 +84,16 @@ struct SearchBarView: View {
                         .fill(.ultraThinMaterial)
                         .overlay(
                             Capsule()
-                                .strokeBorder(Color.secondary.opacity(0.15), lineWidth: 1)
+                                .strokeBorder(.primary, lineWidth: 1)
+                              //  .strokeBorder(Color.secondary.opacity(0.15), lineWidth: 1)
                         )
                 } else {
-                    // Estilo invisível/padrão para o app principal (janela do macOS)
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(Color.clear)
+                    Capsule()
+                        .fill(.ultraThinMaterial)
                         .overlay(
-                            RoundedRectangle(cornerRadius: 10)
-                                .strokeBorder(Color.clear, lineWidth: 1)
+                            Capsule()
+                                .strokeBorder(.primary, lineWidth: 1)
+                              //  .strokeBorder(Color.secondary.opacity(0.15), lineWidth: 1)
                         )
                 }
             }
