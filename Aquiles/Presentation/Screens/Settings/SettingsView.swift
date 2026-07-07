@@ -39,17 +39,17 @@ struct SettingsView: View {
                         viewModel.save()
                     }
                 
-                #if DEBUG
                 Divider()
                 
-                Button(role: .destructive) {
+                // Permite ao usuário revisitar o onboarding sempre que quiser,
+                // por exemplo pra relembrar algum atalho ou funcionalidade do app.
+                Button {
                     viewModel.resetOnboarding()
                 } label: {
-                    Label("Resetar Onboarding (Debug)", systemImage: "arrow.counterclockwise")
+                    Label("Rever introdução do app", systemImage: "arrow.counterclockwise")
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
-                #endif
                 
                 Spacer()
             }

@@ -21,6 +21,7 @@ struct AppView: View {
     @EnvironmentObject private var panelManager: PanelManager
     
     @State private var selectedItem: MenuItem = .library
+    @State private var libraryPath = NavigationPath()
     @State private var settingsViewModel = AppContainer.shared.makeSettingsViewModel()
     
     // Instancia o gerenciador de busca principal que cuidará das pesquisas na janela do app
@@ -46,16 +47,33 @@ struct AppView: View {
             } else {
                 // Fluxo normal do aplicativo quando o onboarding já foi feito
                 NavigationSplitView {
-                    List(MenuItem.allCases, selection: $selectedItem) { item in
-                        Label(item.rawValue, systemImage: icon(for: item))
+                    
+                    VStack(spacing: 8){
+                        
+                        ForEach(MenuItem.allCases){ item in
+                            
+                            SideBarButton(
+                                title: item.rawValue,
+                                systemImage: icon(for: item),
+                                isSelected: selectedItem == item
+                            ){
+                                selectedItem = item
+                                libraryPath.removeLast(libraryPath.count) // Clear path when switching tabs
+                            }
+                            
+                        }
+                        
+                        Spacer()
                     }
-                    .navigationSplitViewColumnWidth(min: 180, ideal: 200, max: 400)
+                    .padding(8)
+                    .navigationSplitViewColumnWidth(258)
+                    
                 } detail: {
-                    NavigationStack {
-                        Group {
-                            // INTERCEPTOR: Se o usuário iniciou uma busca, congela a aba atual do app
-                            // e joga na tela a View de resultados da pesquisa global.
-                            if searchViewModel.isSearching {
+                    Group {
+                        // INTERCEPTOR: Se o usuário iniciou uma busca, congela a aba atual do app
+                        // e joga na tela a View de resultados da pesquisa global.
+                        if searchViewModel.isSearching {
+                            NavigationStack {
                                 SearchContentView(
                                     searchViewModel: searchViewModel,
                                     scope: currentScope,
@@ -63,25 +81,34 @@ struct AppView: View {
                                 )
                                 .navigationTitle("Buscando em \"\(currentScope.title)\"")
                                 .toolbar { searchToolbarItem }
-                            } else {
-                                // Fluxo de visualização padrão caso o usuário NÃO esteja pesquisando nada
-                                switch selectedItem {
-                                case .library:
+                            }
+                        } else {
+                            // Fluxo de visualização padrão caso o usuário NÃO esteja pesquisando nada
+                            switch selectedItem {
+                            case .library:
+                                NavigationStack(path: $libraryPath) {
                                     CategoriesView()
                                         .navigationTitle(selectedItem.rawValue)
                                         .toolbar { searchToolbarItem }
-                                    
-                                case .favorites:
+                                }
+                                .id(MenuItem.library)
+                                
+                            case .favorites:
+                                NavigationStack {
                                     FavoritesView(
                                         viewModel: AppContainer.shared.makeFavoritesViewModel(), windowOrigin: .app
                                     )
                                     .navigationTitle(selectedItem.rawValue)
                                     .toolbar { searchToolbarItem }
-                                    
-                                case .settings:
+                                }
+                                .id(MenuItem.favorites)
+                                
+                            case .settings:
+                                NavigationStack {
                                     SettingsView()
                                         .navigationTitle(selectedItem.rawValue)
                                 }
+                                .id(MenuItem.settings)
                             }
                         }
                     }
@@ -89,6 +116,10 @@ struct AppView: View {
                 }
                 // Aplica o histórico flutuante configurado para seguir a barra superior da janela principal
                 .searchHistoryOverlay(viewModel: searchViewModel, context: .app, scope: currentScope)
+                // Aplicado só aqui (não no Group inteiro) para não "diluir" o tamanho fixo do
+                // OnboardView aos olhos do .windowResizability(.contentSize) na Scene — assim o
+                // SwiftUI trava o resize do onboarding automaticamente, sem código manual extra.
+                .frame(minWidth: 650, minHeight: 400)
             }
         }
         // Modificadores de tamanho e background aplicados ao container externo (serve para ambas as interfaces)
@@ -96,11 +127,25 @@ struct AppView: View {
         .background(
             WindowAccessor { window in
                 panelManager.appWindow = window
+                
+                guard let window else { return }
+                
+                window.isRestorable = false
             }
         )
-        // Só existe pra facilitar testes: quando o botão de debug em Configurações reseta o
-        // onboarding, recarrega esse settingsViewModel pra voltar ao OnboardView na hora,
-        // sem precisar fechar e reabrir o app.
+        .onOpenURL { url in
+            if url.scheme == "aquiles" && url.host == "library" {
+                // Força o app a selecionar o menu de Biblioteca imediatamente
+                withAnimation {
+                    self.selectedItem = .library
+                }
+                
+                // Opcional: Traz a janela do macOS para a frente caso ela esteja oculta/atrás
+                NSApp.activate(ignoringOtherApps: true)
+                
+                panelManager.closePanel()
+            }
+        }
         .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("OnboardingReset"))) { _ in
             settingsViewModel.fetch()
         }

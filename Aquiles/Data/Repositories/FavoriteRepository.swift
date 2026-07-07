@@ -7,6 +7,7 @@
 
 import Foundation
 import SwiftData
+import WidgetKit
 
 
 final class FavoriteRepository: FavoriteRepositoryProtocol {
@@ -80,6 +81,8 @@ final class FavoriteRepository: FavoriteRepositoryProtocol {
         
         //Salva as alterações no banco
         try modelContext.save()
+        
+        WidgetCenter.shared.reloadAllTimelines()
     }
     
     // Retorna true se o atalho for favorito, false se não for
