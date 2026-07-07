@@ -23,6 +23,19 @@ final class FavoritesViewModel {
     //Construtor exige que, ao criar a View Model, passe
     init(repository: FavoriteRepositoryProtocol){
         self.repository = repository
+        
+        DistributedNotificationCenter.default().addObserver(
+            self,
+            selector: #selector(handleWidgetUpdate),
+            name: .didUpdateFavoriteFromWidget,
+            object: nil
+        )
+    }
+    
+    @objc private func handleWidgetUpdate() {
+        DispatchQueue.main.async { [weak self] in
+            self?.loadFavorites()
+        }
     }
     
     //Função para buscar no BD os favoritados
@@ -40,5 +53,9 @@ final class FavoritesViewModel {
             print("Erro no banco de dados FavoritesViewModel: \(error)")
         }
         isLoading = false // Desligar o "carregando"
+    }
+    
+    deinit {
+        DistributedNotificationCenter.default().removeObserver(self)
     }
 }
