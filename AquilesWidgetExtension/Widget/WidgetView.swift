@@ -32,7 +32,6 @@ struct DailyShortcutWidgetView: View {
                         }
                         .buttonStyle(.plain)
                     }
-                    .widgetURL(URL(string: "aquiles://shortcut?id=\(shortcut.id.uuidString)"))
                     
                     Text(shortcut.shortcutDescription ?? "")
                         .font(.system(size: 12))
@@ -50,6 +49,7 @@ struct DailyShortcutWidgetView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .containerBackground(.background, for: .widget)
+            .widgetURL(URL(string: "aquiles://library"))
         } else if family == .systemMedium {
             VStack(alignment: .leading, spacing: 16) {
                 if let shortcut = entry.shortcut {
@@ -84,6 +84,7 @@ struct DailyShortcutWidgetView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .padding(6)
             .containerBackground(.background, for: .widget)
+            .widgetURL(URL(string: "aquiles://library"))
         }
     }
 }

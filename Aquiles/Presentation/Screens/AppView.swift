@@ -122,7 +122,19 @@ struct AppView: View {
                 window.isRestorable = false
             }
         )
-        // botão de debug em Configurações reseta o onboarding
+        .onOpenURL { url in
+            if url.scheme == "aquiles" && url.host == "library" {
+                // Força o app a selecionar o menu de Biblioteca imediatamente
+                withAnimation {
+                    self.selectedItem = .library
+                }
+                
+                // Opcional: Traz a janela do macOS para a frente caso ela esteja oculta/atrás
+                NSApp.activate(ignoringOtherApps: true)
+                
+                panelManager.closePanel()
+            }
+        }
         .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("OnboardingReset"))) { _ in
             settingsViewModel.fetch()
         }
