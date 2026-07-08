@@ -19,11 +19,21 @@ struct FavoritesView: View {
             if viewModel.isLoading{
                 ProgressView("Carregando favoritos")
             } else if viewModel.favoriteShortcuts.isEmpty{
-                ContentUnavailableView(
-                    "Sua lista está vazia.",
-                    systemImage: "",
-                    description: Text("Toque no ícone de estrela ao lado de qualquer ação do atalho para guardá-lo aqui.")
-                )
+                ContentUnavailableView{
+                    VStack{
+                        Image("semFavoritos")
+                        
+                        Text("Sua lista está vazia.")
+                            .font(.system(size: 16,
+                                           weight: .bold,
+                                           design: .serif))
+                        
+                        Text("Toque no ícone de estrela ao lado de qualquer ação do atalho para guardá-lo aqui.")
+                            .font(.body)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                    }
+                }
             }else{
                 if windowOrigin == .app {
                     VStack {

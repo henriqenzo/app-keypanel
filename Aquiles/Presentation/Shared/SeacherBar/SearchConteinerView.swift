@@ -55,18 +55,23 @@ struct SearchContentView: View {
 
         // Estado Vazio: Texto exibido se nada for encontrado
         if searchViewModel.hasNoResults {
-            VStack(spacing: 4) {
-                Text("Nenhum atalho encontrado para a sua busca.")
+            VStack(spacing: 4){
+                
+                Image("semAtalhos")
+                
+                Text("Nenhum atalho encontrado.")
+                    .font(.system(size: 16,
+                                   weight: .bold,
+                                   design: .serif))
+                    .foregroundStyle(.secondary)
+                
+                Text("Verifique a ortografia ou tente pesquisar usando termos mais simples.")
                     .font(.body)
-                Text("Tente ampliar o critério de busca.")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 24)
-            .padding(.horizontal, 16)
             
-            Spacer() //para manter a barra de pesquisa no topo mesmo apos nao encontrar nenhum resultado.
+            //Spacer() //para manter a barra de pesquisa no topo mesmo apos nao encontrar nenhum resultado.
         } else {
             // Se encontrou atalhos, escolhe o layout com base no contexto (Painel Flutuante ou App Principal)
             switch context {

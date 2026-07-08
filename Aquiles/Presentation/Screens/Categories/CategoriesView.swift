@@ -25,8 +25,8 @@ struct CategoriesView: View {
                                     
                                 
                                 VStack(alignment: .leading, spacing: 0) {
-                                    Image("category-card")
-                                        .renderingMode(.template)
+                                    Image(imageName(for: category.name))
+                                        .renderingMode(.original)
                                         .resizable()
                                         .aspectRatio(contentMode: .fill)
                                         .frame(width: 176, height: 63)
@@ -61,6 +61,29 @@ struct CategoriesView: View {
         }
         .navigationDestination(for: Category.self) { category in
             ShortcutView(selectedCategory: category)
+        }
+    }
+    
+    private func imageName(for categoryName: String) -> String{
+        switch categoryName.lowercased(){
+        case "acessibilidade":
+            return "acessibilidade"
+        case "Atalhos Gerais":
+            return "atalhosGerais"
+        case "atalhos gerais de outros apps nativos":
+            return "appsNativos"
+        case "capturas de tela":
+            return "capturaTela"
+        case "edição de texto":
+            return "edicaoTexto"
+        case "finder e arquivos":
+            return "finder"
+        case "safari":
+            return "safari"
+        case "sistema e área de trabalho":
+            return "areaTrabalho"
+        default:
+            return "atalhosGerais"
         }
     }
 }
