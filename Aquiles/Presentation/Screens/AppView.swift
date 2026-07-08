@@ -164,6 +164,7 @@ struct AppView: View {
                     .font(.system(size: 18,
                                    weight: .bold,
                                    design: .serif))
+                    .fixedSize()
                     .padding(.leading, 12)
             }
             .sharedBackgroundVisibility(.hidden)
