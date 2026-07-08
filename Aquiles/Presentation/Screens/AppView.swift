@@ -164,8 +164,8 @@ struct AppView: View {
                     .font(.system(size: 18,
                                    weight: .bold,
                                    design: .serif))
-                    .fixedSize()
                     .padding(.leading, 12)
+                    .fixedSize()
             }
             .sharedBackgroundVisibility(.hidden)
 
@@ -174,7 +174,7 @@ struct AppView: View {
                     Spacer()
                     SearchBarView(viewModel: searchViewModel, context: .app, scope: currentScope)
                         .frame(width: 260)
-                        .padding(.trailing, 30)
+                        .padding(.trailing, 25)
                 }
                 .sharedBackgroundVisibility(.hidden)
             }
@@ -189,7 +189,7 @@ struct AppView: View {
                     Spacer()
                     SearchBarView(viewModel: searchViewModel, context: .app, scope: currentScope)
                         .frame(width: 260)
-                        .padding(.trailing, 30)
+                        .padding(.trailing, 25)
                 }
             }
         }
