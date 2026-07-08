@@ -80,7 +80,7 @@ struct AppView: View {
                                     showsResultsHeader: false
                                 )
                                 .navigationTitle("Buscando em \"\(currentScope.title)\"")
-                                .toolbar { searchToolbarItem }
+                               // .toolbar { searchToolbarItem }
                             }
                         } else {
                             // Fluxo de visualização padrão caso o usuário NÃO esteja pesquisando nada
@@ -89,7 +89,8 @@ struct AppView: View {
                                 NavigationStack(path: $libraryPath) {
                                     CategoriesView()
                                         .navigationTitle(selectedItem.rawValue)
-                                        .toolbar { searchToolbarItem }
+                                        //.toolbar { searchToolbarItem }
+                                       
                                 }
                                 .id(MenuItem.library)
                                 
@@ -99,7 +100,7 @@ struct AppView: View {
                                         viewModel: AppContainer.shared.makeFavoritesViewModel(), windowOrigin: .app
                                     )
                                     .navigationTitle(selectedItem.rawValue)
-                                    .toolbar { searchToolbarItem }
+                                    //.toolbar { searchToolbarItem }
                                 }
                                 .id(MenuItem.favorites)
                                 
@@ -114,6 +115,7 @@ struct AppView: View {
                     }
                     .navigationSplitViewColumnWidth(min: 450, ideal: 600)
                 }
+                .toolbar { searchToolbarItem }
                 // Aplica o histórico flutuante configurado para seguir a barra superior da janela principal
                 .searchHistoryOverlay(viewModel: searchViewModel, context: .app, scope: currentScope)
                 // Aplicado só aqui (não no Group inteiro) para não "diluir" o tamanho fixo do
@@ -149,21 +151,46 @@ struct AppView: View {
         .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("OnboardingReset"))) { _ in
             settingsViewModel.fetch()
         }
+        
     }
 
     // MARK: - Injeção da Barra de Busca na Toolbar Principal do Mac
+    // MARK: - Injeção da Barra de Busca na Toolbar Principal do Mac
     @ToolbarContentBuilder
     private var searchToolbarItem: some ToolbarContent {
-        ToolbarItem(placement: .navigation) {
-            HStack{
-                
-                Spacer()
-                
-                SearchBarView(viewModel: searchViewModel, context: .app, scope: currentScope)
-                    .frame(width: 260, height: 28) // Altura padrão bem adaptada para o design do macOS
-                    .clipped()
+        if #available(macOS 26.0, *) {
+            ToolbarItem(placement: .navigation) {
+                Text(selectedItem.rawValue)
+                    .font(.system(size: 18,
+                                   weight: .bold,
+                                   design: .serif))
+                    .padding(.leading, 12)
             }
-            .frame(maxWidth: .infinity)
+            .sharedBackgroundVisibility(.hidden)
+
+            if selectedItem != .settings {
+                ToolbarItemGroup(placement: .primaryAction) {
+                    Spacer()
+                    SearchBarView(viewModel: searchViewModel, context: .app, scope: currentScope)
+                        .frame(width: 260)
+                        .padding(.trailing, 30)
+                }
+                .sharedBackgroundVisibility(.hidden)
+            }
+        } else {
+            ToolbarItem(placement: .navigation) {
+                Text(selectedItem.rawValue)
+                    .font(.title3.weight(.semibold))
+            }
+
+            if selectedItem != .settings {
+                ToolbarItemGroup(placement: .primaryAction) {
+                    Spacer()
+                    SearchBarView(viewModel: searchViewModel, context: .app, scope: currentScope)
+                        .frame(width: 260)
+                        .padding(.trailing, 30)
+                }
+            }
         }
     }
     
@@ -179,3 +206,5 @@ struct AppView: View {
 #Preview {
     AppView()
 }
+
+

@@ -26,7 +26,7 @@ struct PanelContentView: View {
                     panelManager.closePanel()
                 } label: {
                     Image(systemName: "x.circle.fill")
-                        .foregroundStyle(.black)
+                        .foregroundStyle(.secondary)
                 }
                 .buttonStyle(.plain)
                 

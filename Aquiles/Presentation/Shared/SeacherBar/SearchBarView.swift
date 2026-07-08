@@ -88,13 +88,12 @@ struct SearchBarView: View {
                               //  .strokeBorder(Color.secondary.opacity(0.15), lineWidth: 1)
                         )
                 } else {
-                    Capsule()
-                        .fill(.ultraThinMaterial)
-                        .overlay(
-                            Capsule()
-                                .strokeBorder(.primary, lineWidth: 1)
-                              //  .strokeBorder(Color.secondary.opacity(0.15), lineWidth: 1)
-                        )
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .fill(Color(nsColor: .controlBackgroundColor))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                    .stroke(Color.primary, lineWidth: 1)
+                            )
                 }
             }
         )
