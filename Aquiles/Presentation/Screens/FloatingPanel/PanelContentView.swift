@@ -70,7 +70,7 @@ struct PanelContentView: View {
                         selectedMenu = 0
                     } label: {
                         Text("Recomendações")
-                            .font(.system(size: 12, weight: .semibold))
+                            .font(.system(size: 14, weight: .semibold, design: .serif))
                             .foregroundColor(selectedMenu == 0 ? .white : .secondary )
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 6)
@@ -85,7 +85,7 @@ struct PanelContentView: View {
                         selectedMenu = 1
                     } label: {
                         Text("Favoritos")
-                            .font(.system(size: 12, weight: .semibold))
+                            .font(.system(size: 14, weight: .semibold, design: .serif))
                             .foregroundColor(selectedMenu == 1 ? .white : .secondary )
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 6)
