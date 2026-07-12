@@ -96,6 +96,9 @@ struct SearchBarView: View {
                             )
                 }
             }
+                .onTapGesture { // <- gesture movido pra cá
+                          viewModel.isFocused = true
+                      }
         )
         // MARK: - Compartilhamento de Posição da Barra
         // Descobre o tamanho e a posição exata da barra na tela e envia essa informação
@@ -120,12 +123,12 @@ struct SearchBarView: View {
                 isTextFieldFocused = focused
             }
         }
-        // Garante que o foco seja ativado mesmo se o usuário clicar na bordinha da barra
-        .simultaneousGesture(
-            TapGesture().onEnded {
-                viewModel.isFocused = true
-            }
-        )
+//        // Garante que o foco seja ativado mesmo se o usuário clicar na bordinha da barra
+//        .simultaneousGesture(
+//            TapGesture().onEnded {
+//                viewModel.isFocused = true
+//            }
+//        )
     }
     
     private var placeholder: String {
