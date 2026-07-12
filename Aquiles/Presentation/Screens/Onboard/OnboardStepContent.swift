@@ -52,24 +52,15 @@ enum OnboardStepContent: Int, CaseIterable, Identifiable {
         self == .finalSetup
     }
     
+    // MARK: - Vídeo de cada etapa
+    var videoName: String {
+        "Onboarding\(self.rawValue + 1)"
+    }
+    
     // MARK: - Área de design central (quadrado)
-    /// Espaço reservado para a ilustração/animação de cada etapa, que ainda está sendo
-    /// construída separadamente e será componentizada depois.
-    ///
-    /// Quando o componente de cada etapa estiver pronto, é só trocar o `Color.clear`
-    /// por algo como:
-    /// ```
-    /// switch self {
-    /// case .welcome:          WelcomeAnimationView()
-    /// case .menuPanel:        MenuPanelAnimationView()
-    /// case .smartSearch:      SmartSearchAnimationView()
-    /// case .favoritesHistory: FavoritesAnimationView()
-    /// case .finalSetup:       FinalSetupAnimationView()
-    /// }
-    /// ```
+    /// Toca o mini vídeo correspondente em loop, mudo e sem controles.
     @ViewBuilder
     func makeCustomDesignView() -> some View {
-        // TODO: substituir pelo componente de animação/ilustração definitivo desta etapa
-        Color.clear
+        LoopingVideoPlayerView(videoName: videoName)
     }
 }

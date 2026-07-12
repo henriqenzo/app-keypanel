@@ -33,17 +33,20 @@ struct OnboardView: View {
                 .animation(.easeInOut, value: viewModel.currentStepIndex)
                 
                 // Quadrado reservado para o design/animação
-                RoundedRectangle(cornerRadius: OnboardDesignSystem.containerCornerRadius)
-                    .fill(OnboardDesignSystem.containerBackground)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: OnboardDesignSystem.containerCornerRadius)
-                            .stroke(OnboardDesignSystem.containerStrokeColor, lineWidth: 1)
-                    )
-                    .frame(width: OnboardDesignSystem.stepContainerWidth, height: OnboardDesignSystem.stepContainerHeight)
-                    .overlay(
-                        viewModel.currentStep.makeCustomDesignView()
-                            .padding(20)
-                    )
+                ZStack {
+                    // Fundo, funciona como placeholder enquanto o vídeo carrega
+                    RoundedRectangle(cornerRadius: OnboardDesignSystem.containerCornerRadius)
+                        .fill(OnboardDesignSystem.containerBackground)
+
+                    // Vídeo preenche o card inteiro (sem padding), cortado nos cantos arredondados
+                    viewModel.currentStep.makeCustomDesignView()
+                        .clipShape(RoundedRectangle(cornerRadius: OnboardDesignSystem.containerCornerRadius))
+                        // .id força o SwiftUI a destruir e recriar a view a cada troca de step,
+                        // o que reinicia o AVQueuePlayer do zero (tanto avançando quanto voltando).
+                        .id(viewModel.currentStepIndex)
+
+                }
+                .frame(width: OnboardDesignSystem.stepContainerWidth, height: OnboardDesignSystem.stepContainerHeight)
             }
             .padding(.horizontal, 48)
             // Padding perfeito do topo para manter o texto alinhado visualmente com o protótipo
