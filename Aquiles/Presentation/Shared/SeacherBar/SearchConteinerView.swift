@@ -20,7 +20,8 @@ struct SearchContentView: View {
             if searchViewModel.isSearching {
                 resultsSection // Mostra os resultados encontrados
             } else {
-                // Se não está buscando, renderiza a lista de histórico de forma fixa (inline) na tela
+                // Se a busca ainda não foi confirmada, o conteúdo vira o histórico.
+                // No app principal ele normalmente aparece como overlay; no painel flutuante ocupa o corpo.
                 SearchHistoryListView(
                     searchViewModel: searchViewModel,
                     context: context,
@@ -28,6 +29,7 @@ struct SearchContentView: View {
                 )
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
     // MARK: - Seção de Resultados
@@ -55,6 +57,8 @@ struct SearchContentView: View {
 
         // Estado Vazio: Texto exibido se nada for encontrado
         if searchViewModel.hasNoResults {
+            // O estado vazio ocupa a área abaixo da Search Bar.
+            // Isso evita que a barra se mova quando não há resultados.
             VStack(spacing: 4){
                 
                 Image("semAtalhos")
@@ -70,8 +74,7 @@ struct SearchContentView: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
-            
-            //Spacer() //para manter a barra de pesquisa no topo mesmo apos nao encontrar nenhum resultado.
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
         } else {
             // Se encontrou atalhos, escolhe o layout com base no contexto (Painel Flutuante ou App Principal)
             switch context {

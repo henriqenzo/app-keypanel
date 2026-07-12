@@ -12,7 +12,8 @@ struct ShortcutView: View {
     
     @State private var shortcutViewModel: ShortcutViewModel
     
-    // Cria o estado de busca dedicado exclusivamente para esta tela de categoria
+    // Estado de busca exclusivo desta categoria.
+    // Ele não reutiliza o ViewModel da Biblioteca para que o texto e os resultados da tela anterior não vazem.
     @State private var searchViewModel = AppContainer.shared.makeSearchViewModel()
         
     let selectedCategory: Category
@@ -41,18 +42,17 @@ struct ShortcutView: View {
             }
         }
         // Muda o título da barra superior caso esteja rolando uma pesquisa
-        .navigationTitle(searchViewModel.isSearching ? "Buscando em \"\(selectedCategory.name)\"" : selectedCategory.name)
+        .navigationTitle(currentNavigationTitle)
         
-        // Adiciona a barra de pesquisa física no topo direito (Toolbar) da tela
+        // A categoria também usa toolbar manual:
+        // - título à esquerda, para manter o mesmo visual da Biblioteca/Favoritos;
+        // - Search Bar à direita, separada do botão voltar nativo do NavigationStack.
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                SearchBarView(
-                    viewModel: searchViewModel,
-                    context: .app,
-                    scope: .category(selectedCategory)
-                )
-                .frame(width: 260)
-            }
+            SearchScreenTitleToolbarItem(title: currentNavigationTitle)
+            SearchBarToolbarItem(
+                viewModel: searchViewModel,
+                scope: .category(selectedCategory)
+            )
         }
         // Ativa o histórico flutuante embaixo da barra de pesquisa dessa tela
         .searchHistoryOverlay(
@@ -65,7 +65,9 @@ struct ShortcutView: View {
         }
     }
 
-
+    private var currentNavigationTitle: String {
+        searchViewModel.isSearching ? "Buscando em \"\(selectedCategory.name)\"" : selectedCategory.name
+    }
 }
 
 #Preview {

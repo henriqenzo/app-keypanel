@@ -26,29 +26,41 @@ enum SearchScope {
     }
 }
 
-/// Gerenciador central da busca. Controla o texto digitado, os resultados encontrados e o histórico.
+/// Gerenciador da busca de uma tela.
+/// Cada superfície que possui Search Bar deve criar sua própria instância para evitar vazamento de estado entre telas.
 @Observable
 final class SearchViewModel {
 
     // MARK: - Estado da Interface
-    var searchText: String = ""         // Texto que o usuário está digitando
-    var results: [Shortcut] = []        // Lista de atalhos encontrados
-    var recentHistory: [History] = []   // Lista de pesquisas recentes
-    var isSearching: Bool = false       // Indica se uma busca foi confirmada e está na tela
-    var hasNoResults: Bool = false      // Fica 'true' se a busca não encontrar nenhum atalho
+    /// Texto atual do campo. Ele pertence somente à tela que criou este ViewModel.
+    var searchText: String = ""
 
-    /// Diz se o campo de texto da barra de busca está ativo/clicado.
-    var isFocused: Bool = false
+    /// Resultado da última busca confirmada com Enter ou clique no histórico.
+    var results: [Shortcut] = []
 
-    /// Controla quando o histórico deve aparecer: apenas quando o usuário clica na barra, mas ainda não digitou/pesquisou nada.
+    /// Histórico recente é compartilhado no banco, mas a exibição dele é controlada por cada tela.
+    var recentHistory: [History] = []
+
+    /// `true` quando a tela deve trocar seu conteúdo principal pelos resultados da busca.
+    var isSearching: Bool = false
+
+    /// Diz se o campo de texto da barra de busca desta tela está ativo.
+    var isSearchFieldFocused: Bool = false
+
+    /// O histórico aparece somente quando o usuário iniciou a interação, mas ainda não digitou nem confirmou uma busca.
     var shouldShowHistoryOverlay: Bool {
-        let result = isFocused && !isSearching
-        return result
+        isSearchFieldFocused && !isSearching && !hasSearchText
     }
 
     /// Verifica se o usuário de fato digitou algo válido (ignora espaços em branco).
     var hasSearchText: Bool {
         !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    /// Estado vazio derivado dos resultados.
+    /// Assim não existe uma flag manual que possa ficar desatualizada.
+    var hasNoResults: Bool {
+        isSearching && results.isEmpty
     }
 
     // MARK: - Conexão com o Banco de Dados (Repositories)
@@ -98,12 +110,14 @@ final class SearchViewModel {
         historyRepository.upsert(query: trimmed)
         loadHistory() // Atualiza a lista visual do histórico
 
-        // Busca os atalhos correspondentes no banco
+        // Busca os atalhos correspondentes no escopo atual.
+        // O escopo evita duplicar ViewModels para biblioteca, favoritos e categoria.
         let found = fetchResults(for: trimmed, in: scope)
 
-        results = found
+        // Depois do Enter, a Search Bar perde foco para não manter o histórico aberto.
+        isSearchFieldFocused = false
         isSearching = true
-        hasNoResults = found.isEmpty
+        results = found
     }
 
     /// Atualiza os resultados da pesquisa atual sem criar uma nova linha no histórico.
@@ -113,7 +127,6 @@ final class SearchViewModel {
 
         let found = fetchResults(for: searchText, in: lastScope)
         results = found
-        hasNoResults = found.isEmpty
     }
 
     /// Filtra a lista de atalhos recebida do banco de dados com base no escopo escolhido.
@@ -143,19 +156,22 @@ final class SearchViewModel {
     }
 
     /// Reseta todos os estados da busca, limpando o texto e fechando os resultados da tela.
-    func clearSearch(keepingText: Bool = false) {
-        if !keepingText {
-            searchText = ""
-        }
+    func reset() {
+        searchText = ""
         results = []
         isSearching = false
-        hasNoResults = false
-        isFocused = false
+        isSearchFieldFocused = false
         loadHistory()
+    }
+
+    /// Ação semântica usada pelo botão "X" da Search Bar.
+    /// Hoje ela faz um reset completo para voltar a tela ao estado inicial.
+    func clearSearch() {
+        reset()
     }
 
     /// Apenas fecha a caixinha/overlay de histórico sem apagar os resultados de uma busca que já está na tela.
     func dismissHistoryOverlay() {
-        isFocused = false
+        isSearchFieldFocused = false
     }
 }

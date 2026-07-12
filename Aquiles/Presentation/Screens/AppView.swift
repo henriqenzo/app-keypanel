@@ -23,21 +23,11 @@ struct AppView: View {
     @State private var selectedItem: MenuItem = .library
     @State private var libraryPath = NavigationPath()
     @State private var settingsViewModel = AppContainer.shared.makeSettingsViewModel()
-    
-    // Instancia o gerenciador de busca principal que cuidará das pesquisas na janela do app
-    @State private var searchViewModel = AppContainer.shared.makeSearchViewModel()
-    
-    // Define onde a busca deve procurar dependendo de qual aba do menu lateral está selecionada
-    private var currentScope: SearchScope {
-        switch selectedItem {
-        case .library:
-            return .library     // Busca na biblioteca inteira
-        case .favorites:
-            return .favorites   // Filtra e busca apenas entre os favoritos
-        case .settings:
-            return .library
-        }
-    }
+
+    // Cada aba com Search Bar tem seu próprio ViewModel.
+    // Isso impede que texto, foco ou resultados da Biblioteca vazem para Favoritos/Configurações.
+    @State private var librarySearchViewModel = AppContainer.shared.makeSearchViewModel()
+    @State private var favoritesSearchViewModel = AppContainer.shared.makeSearchViewModel()
     
     var body: some View {
         Group {
@@ -57,8 +47,7 @@ struct AppView: View {
                                 systemImage: icon(for: item),
                                 isSelected: selectedItem == item
                             ){
-                                selectedItem = item
-                                libraryPath.removeLast(libraryPath.count) // Clear path when switching tabs
+                                select(item)
                             }
                             
                         }
@@ -69,55 +58,9 @@ struct AppView: View {
                     .navigationSplitViewColumnWidth(258)
                     
                 } detail: {
-                    Group {
-                        // INTERCEPTOR: Se o usuário iniciou uma busca, congela a aba atual do app
-                        // e joga na tela a View de resultados da pesquisa global.
-                        if searchViewModel.isSearching {
-                            NavigationStack {
-                                SearchContentView(
-                                    searchViewModel: searchViewModel,
-                                    scope: currentScope,
-                                    showsResultsHeader: false
-                                )
-                                .navigationTitle("Buscando em \"\(currentScope.title)\"")
-                               // .toolbar { searchToolbarItem }
-                            }
-                        } else {
-                            // Fluxo de visualização padrão caso o usuário NÃO esteja pesquisando nada
-                            switch selectedItem {
-                            case .library:
-                                NavigationStack(path: $libraryPath) {
-                                    CategoriesView()
-                                        .navigationTitle(selectedItem.rawValue)
-                                        //.toolbar { searchToolbarItem }
-                                       
-                                }
-                                .id(MenuItem.library)
-                                
-                            case .favorites:
-                                NavigationStack {
-                                    FavoritesView(
-                                        viewModel: AppContainer.shared.makeFavoritesViewModel(), windowOrigin: .app
-                                    )
-                                    .navigationTitle(selectedItem.rawValue)
-                                    //.toolbar { searchToolbarItem }
-                                }
-                                .id(MenuItem.favorites)
-                                
-                            case .settings:
-                                NavigationStack {
-                                    SettingsView()
-                                        .navigationTitle(selectedItem.rawValue)
-                                }
-                                .id(MenuItem.settings)
-                            }
-                        }
-                    }
+                    detailContent
                     .navigationSplitViewColumnWidth(min: 450, ideal: 600)
                 }
-                .toolbar { searchToolbarItem }
-                // Aplica o histórico flutuante configurado para seguir a barra superior da janela principal
-                .searchHistoryOverlay(viewModel: searchViewModel, context: .app, scope: currentScope)
                 // Aplicado só aqui (não no Group inteiro) para não "diluir" o tamanho fixo do
                 // OnboardView aos olhos do .windowResizability(.contentSize) na Scene — assim o
                 // SwiftUI trava o resize do onboarding automaticamente, sem código manual extra.
@@ -140,6 +83,8 @@ struct AppView: View {
                 // Força o app a selecionar o menu de Biblioteca imediatamente
                 withAnimation {
                     self.selectedItem = .library
+                    resetAllSearchState()
+                    libraryPath.removeLast(libraryPath.count)
                 }
                 
                 // Opcional: Traz a janela do macOS para a frente caso ela esteja oculta/atrás
@@ -154,45 +99,107 @@ struct AppView: View {
         
     }
 
-    // MARK: - Injeção da Barra de Busca na Toolbar Principal do Mac
-    // MARK: - Injeção da Barra de Busca na Toolbar Principal do Mac
-    @ToolbarContentBuilder
-    private var searchToolbarItem: some ToolbarContent {
-        if #available(macOS 26.0, *) {
-            ToolbarItem(placement: .navigation) {
-                Text(selectedItem.rawValue)
-                    .font(.system(size: 18,
-                                   weight: .bold,
-                                   design: .serif))
-                    .padding(.leading, 12)
-                    .fixedSize()
-            }
-            .sharedBackgroundVisibility(.hidden)
+    @ViewBuilder
+    private var detailContent: some View {
+        switch selectedItem {
+        case .library:
+            NavigationStack(path: $libraryPath) {
+                libraryContent
+                    .navigationDestination(for: Category.self) { category in
+                        ShortcutView(selectedCategory: category)
+                            .onAppear {
+                                // Ao entrar em uma categoria, a busca da Biblioteca raiz sai de cena.
+                                // A categoria possui sua própria busca dentro de ShortcutView.
+                                librarySearchViewModel.reset()
+                            }
+                    }
+                    .toolbar {
+                        SearchScreenTitleToolbarItem(title: MenuItem.library.rawValue)
 
-            if selectedItem != .settings {
-                ToolbarItemGroup(placement: .primaryAction) {
-                    Spacer()
-                    SearchBarView(viewModel: searchViewModel, context: .app, scope: currentScope)
-                        .frame(width: 260)
-                        .padding(.trailing, 25)
-                }
-                .sharedBackgroundVisibility(.hidden)
+                        if libraryPath.isEmpty {
+                            SearchBarToolbarItem(
+                                viewModel: librarySearchViewModel,
+                                scope: .library
+                            )
+                        }
+                    }
             }
-        } else {
-            ToolbarItem(placement: .navigation) {
-                Text(selectedItem.rawValue)
-                    .font(.title3.weight(.semibold))
-            }
+            .id(MenuItem.library)
+            .searchHistoryOverlay(viewModel: librarySearchViewModel, context: .app, scope: .library)
 
-            if selectedItem != .settings {
-                ToolbarItemGroup(placement: .primaryAction) {
-                    Spacer()
-                    SearchBarView(viewModel: searchViewModel, context: .app, scope: currentScope)
-                        .frame(width: 260)
-                        .padding(.trailing, 25)
-                }
+        case .favorites:
+            NavigationStack {
+                favoritesContent
+                    .toolbar {
+                        SearchScreenTitleToolbarItem(title: MenuItem.favorites.rawValue)
+
+                        SearchBarToolbarItem(
+                            viewModel: favoritesSearchViewModel,
+                            scope: .favorites
+                        )
+                    }
             }
+            .id(MenuItem.favorites)
+            .searchHistoryOverlay(viewModel: favoritesSearchViewModel, context: .app, scope: .favorites)
+
+        case .settings:
+            NavigationStack {
+                SettingsView()
+                    .navigationTitle(selectedItem.rawValue)
+                    .toolbar {
+                        SearchScreenTitleToolbarItem(title: MenuItem.settings.rawValue)
+                    }
+            }
+            .id(MenuItem.settings)
         }
+    }
+
+    @ViewBuilder
+    private var libraryContent: some View {
+        if librarySearchViewModel.isSearching {
+            SearchContentView(
+                searchViewModel: librarySearchViewModel,
+                scope: .library,
+                showsResultsHeader: false
+            )
+            .navigationTitle("Buscando em \"Biblioteca\"")
+        } else {
+            CategoriesView()
+                .navigationTitle(MenuItem.library.rawValue)
+        }
+    }
+
+    @ViewBuilder
+    private var favoritesContent: some View {
+        if favoritesSearchViewModel.isSearching {
+            SearchContentView(
+                searchViewModel: favoritesSearchViewModel,
+                scope: .favorites,
+                showsResultsHeader: false
+            )
+            .navigationTitle("Buscando em \"Favoritos\"")
+        } else {
+            FavoritesView(
+                viewModel: AppContainer.shared.makeFavoritesViewModel(),
+                windowOrigin: .app
+            )
+            .navigationTitle(MenuItem.favorites.rawValue)
+        }
+    }
+
+    private func select(_ item: MenuItem) {
+        guard selectedItem != item else { return }
+
+        // Trocar de aba sempre reinicia a busca e remove foco.
+        // Assim Configurações e Favoritos nunca herdam estado visual da Biblioteca.
+        resetAllSearchState()
+        selectedItem = item
+        libraryPath.removeLast(libraryPath.count)
+    }
+
+    private func resetAllSearchState() {
+        librarySearchViewModel.reset()
+        favoritesSearchViewModel.reset()
     }
     
     private func icon(for item: MenuItem) -> String {
@@ -207,5 +214,3 @@ struct AppView: View {
 #Preview {
     AppView()
 }
-
-

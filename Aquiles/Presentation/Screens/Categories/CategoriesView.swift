@@ -59,9 +59,6 @@ struct CategoriesView: View {
             }
             .padding(.vertical)
         }
-        .navigationDestination(for: Category.self) { category in
-            ShortcutView(selectedCategory: category)
-        }
     }
     
     private func imageName(for categoryName: String) -> String{

@@ -51,7 +51,7 @@ struct SearchBarView: View {
             // Campo de digitação
             TextField(placeholder, text: $viewModel.searchText, onEditingChanged: { editing in
                 if editing {
-                    viewModel.isFocused = true
+                    viewModel.isSearchFieldFocused = true
                 }
             })
             .textFieldStyle(.plain)
@@ -65,6 +65,7 @@ struct SearchBarView: View {
             if viewModel.hasSearchText {
                 Button(action: {
                     viewModel.clearSearch()
+                    isTextFieldFocused = false
                 }) {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: iconSize, weight: .medium))
@@ -97,7 +98,7 @@ struct SearchBarView: View {
                 }
             }
                 .onTapGesture { // <- gesture movido pra cá
-                          viewModel.isFocused = true
+                          viewModel.isSearchFieldFocused = true
                       }
         )
         // MARK: - Compartilhamento de Posição da Barra
@@ -115,20 +116,14 @@ struct SearchBarView: View {
         // Mantém o estado de foco do campo de texto e do ViewModel sempre sincronizados
         .onChange(of: isTextFieldFocused) { _, focused in
             if focused {
-                viewModel.isFocused = true
+                viewModel.isSearchFieldFocused = true
             }
         }
-        .onChange(of: viewModel.isFocused) { _, focused in
+        .onChange(of: viewModel.isSearchFieldFocused) { _, focused in
             if isTextFieldFocused != focused {
                 isTextFieldFocused = focused
             }
         }
-//        // Garante que o foco seja ativado mesmo se o usuário clicar na bordinha da barra
-//        .simultaneousGesture(
-//            TapGesture().onEnded {
-//                viewModel.isFocused = true
-//            }
-//        )
     }
     
     private var placeholder: String {
@@ -137,4 +132,59 @@ struct SearchBarView: View {
     
     /// Nome do espaço de coordenadas usado para medir a posição da barra na tela.
     static let coordinateSpaceName = "aquilesSearchBarSpace"
+}
+
+// MARK: - Toolbar da Busca
+
+/// Título usado nas telas que possuem a Search Bar na toolbar.
+/// Ele fica separado do `navigationTitle` porque, no macOS, a combinação de
+/// `NavigationSplitView` + toolbar customizada pode esconder ou deslocar o título nativo.
+struct SearchScreenTitleToolbarItem: ToolbarContent {
+    let title: String
+
+    var body: some ToolbarContent {
+        if #available(macOS 26.0, *) {
+            ToolbarItem(placement: .navigation) {
+                Text(title)
+                    .font(.system(size: 18, weight: .bold, design: .serif))
+                    .padding(.leading, 12)
+                    .fixedSize()
+            }
+            .sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItem(placement: .navigation) {
+                Text(title)
+                    .font(.title3.weight(.semibold))
+                    .fixedSize()
+            }
+        }
+    }
+}
+
+/// Item de toolbar que posiciona a Search Bar no canto direito da janela.
+/// Recebe sempre o ViewModel da tela atual, preservando o isolamento entre Biblioteca,
+/// Favoritos, Categorias e Painel Flutuante.
+struct SearchBarToolbarItem: ToolbarContent {
+    let viewModel: SearchViewModel
+    let scope: SearchScope
+    var trailingPadding: CGFloat = 25
+
+    var body: some ToolbarContent {
+        if #available(macOS 26.0, *) {
+            ToolbarItemGroup(placement: .primaryAction) {
+                Spacer()
+                SearchBarView(viewModel: viewModel, context: .app, scope: scope)
+                    .frame(width: 260)
+                    .padding(.trailing, trailingPadding)
+            }
+            .sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItemGroup(placement: .primaryAction) {
+                Spacer()
+                SearchBarView(viewModel: viewModel, context: .app, scope: scope)
+                    .frame(width: 260)
+                    .padding(.trailing, trailingPadding)
+            }
+        }
+    }
 }
