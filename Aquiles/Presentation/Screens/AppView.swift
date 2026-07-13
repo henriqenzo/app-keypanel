@@ -64,17 +64,24 @@ struct AppView: View {
                 .frame(minWidth: 650, minHeight: 400)
             }
         }
-        // Modificadores de tamanho e background aplicados ao container externo (serve para ambas as interfaces)
-        .frame(minWidth: 750, minHeight: 400)
         .background(
-            WindowAccessor { window in
-                panelManager.appWindow = window
-                
-                guard let window else { return }
-                
-                window.isRestorable = false
-            }
-        )
+             WindowAccessor { window in
+                 panelManager.appWindow = window
+                 
+                 guard let window else { return }
+                 
+                 window.isRestorable = false
+                 
+                 // enquanto o onboarding estiver ativo, a janela não pode ser redimensionada e o botão verde (zoom) fica desabilitado.
+                 if !settingsViewModel.onBoardingDone {
+                     window.styleMask.remove(.resizable)
+                     window.standardWindowButton(.zoomButton)?.isEnabled = false
+                 } else {
+                     window.styleMask.insert(.resizable)
+                     window.standardWindowButton(.zoomButton)?.isEnabled = true
+                 }
+             }
+         )
         .onOpenURL { url in
             if url.scheme == "aquiles" && url.host == "library" {
                 // Força o app a selecionar o menu de Biblioteca imediatamente
