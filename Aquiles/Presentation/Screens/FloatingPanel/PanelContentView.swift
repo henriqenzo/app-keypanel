@@ -12,6 +12,8 @@ struct PanelContentView: View {
     
     @EnvironmentObject var panelManager: PanelManager
     
+    // ViewModel de busca exclusivo do painel flutuante — isolado do da janela principal (AppView),
+    // então digitar aqui não afeta a busca da Biblioteca/Favoritos e vice-versa.
     @State private var searchViewModel = AppContainer.shared.makeSearchViewModel()
     
     @State var selectedMenu: Int = 0
@@ -30,6 +32,8 @@ struct PanelContentView: View {
                 }
                 .buttonStyle(.plain)
                 
+                // context: .floatingPanel muda o visual pra pílula compacta; scope: .library porque
+                // o painel sempre busca na biblioteca inteira (não tem conceito de categoria aqui).
                 SearchBarView(viewModel: searchViewModel, context: .floatingPanel, scope: .library)
                     .frame(maxWidth: .infinity)
 
@@ -44,86 +48,99 @@ struct PanelContentView: View {
             .padding(.top, 10)
             .padding(.bottom, 8)
 
-            // MARK: - Controle de Telas do Painel Flutuante
-            if searchViewModel.isSearching {
-                // Caso 1: Busca concluída -> Mostra a lista compacta com os resultados encontrados
-                SearchContentView(
-                       searchViewModel: searchViewModel,
-                       context: .floatingPanel,
-                       scope: .library,
-                       showsResultsHeader: false
-                   )
-            } else if searchViewModel.shouldShowHistoryOverlay {
-                // Caso 2: Usuário clicou no campo de texto -> O histórico ocupa o corpo inteiro temporariamente
-                ScrollView {
-                    SearchHistoryListView(
-                        searchViewModel: searchViewModel,
-                        context: .floatingPanel,
-                        scope: .library
-                    )
-                }
-            } else {
-                
-                // Barra de abas customizada (os botões que alteram o selectedMenu)
-                HStack(spacing: 8){
-                    Button {
-                        selectedMenu = 0
-                    } label: {
-                        Text("Recomendações")
-                            .font(.system(size: 14, weight: .semibold, design: .serif))
-                            .foregroundColor(selectedMenu == 0 ? .white : .secondary )
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 6)
-                            .background(
-                                RoundedRectangle(cornerRadius: 6)
-                                    .fill(selectedMenu == 0 ? Color.black : Color.clear)
-                            )
-                    }
-                    .buttonStyle(.plain)
-                    
-                    Button {
-                        selectedMenu = 1
-                    } label: {
-                        Text("Favoritos")
-                            .font(.system(size: 14, weight: .semibold, design: .serif))
-                            .foregroundColor(selectedMenu == 1 ? .white : .secondary )
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 6)
-                            .background(
-                                RoundedRectangle(cornerRadius: 6)
-                                    .fill(selectedMenu == 1 ? Color.black : Color.clear)
-                            )
-                    }
-                    .buttonStyle(.plain)
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 8)
-                .padding(.bottom, 12)
-                
-                Divider()
-                    .padding(.horizontal, 20)
-                
-                // Chaveia as visões internas baseado na aba ativa
-                if selectedMenu == 0 {
-                    RecommendedView(viewModel: AppContainer.shared.makeRecommendedViewModel())
-                        .id(refreshID)
-                } else {
-                    FavoritesView(viewModel: AppContainer.shared.makeFavoritesViewModel(), windowOrigin: .panel)
-                        .id(refreshID)
-                }
-            } //end else
+            panelBody
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
-        .frame(width: 400, height: 300)
+        .frame(width: 400, height: 300, alignment: .top)
         .background(.ultraThinMaterial)
         .cornerRadius(16)
+        // Clicar em qualquer lugar do painel (fora da barra) fecha o histórico flutuante, se estiver aberto
         .onTapGesture {
             if searchViewModel.shouldShowHistoryOverlay {
                 searchViewModel.dismissHistoryOverlay()
             }
         }
+        // Toda vez que a janela do painel volta a ficar em foco (reabre pelo atalho), a busca é zerada
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
             self.selectedMenu = 0
             self.refreshID = UUID()
+            searchViewModel.reset()
+        }
+    }
+
+    // Aqui o corpo do painel troca de conteúdo com base no estado da busca, em 3 níveis:
+    // 1) isSearching → resultados da busca confirmada
+    // 2) shouldShowHistoryOverlay → lista de histórico (campo focado, ainda sem busca confirmada)
+    // 3) nenhum dos dois → conteúdo normal do painel (recomendações/favoritos)
+    @ViewBuilder
+    private var panelBody: some View {
+        if searchViewModel.isSearching {
+            SearchContentView(
+                searchViewModel: searchViewModel,
+                context: .floatingPanel,
+                scope: .library,
+                showsResultsHeader: false
+            )
+        } else if searchViewModel.shouldShowHistoryOverlay {
+            ScrollView {
+                SearchHistoryListView(
+                    searchViewModel: searchViewModel,
+                    context: .floatingPanel,
+                    scope: .library
+                )
+            }
+        } else {
+            mainPanelContent
+        }
+    }
+
+    private var mainPanelContent: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 8) {
+                Button {
+                    selectedMenu = 0
+                } label: {
+                    Text("Recomendações")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundColor(selectedMenu == 0 ? .white : .secondary)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                        .background(
+                            RoundedRectangle(cornerRadius: 6)
+                                .fill(selectedMenu == 0 ? Color.black : Color.clear)
+                        )
+                }
+                .buttonStyle(.plain)
+
+                Button {
+                    selectedMenu = 1
+                } label: {
+                    Text("Favoritos")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundColor(selectedMenu == 1 ? .white : .secondary)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                        .background(
+                            RoundedRectangle(cornerRadius: 6)
+                                .fill(selectedMenu == 1 ? Color.black : Color.clear)
+                        )
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
+            .padding(.bottom, 12)
+
+            Divider()
+                .padding(.horizontal, 20)
+
+            if selectedMenu == 0 {
+                RecommendedView(viewModel: AppContainer.shared.makeRecommendedViewModel())
+                    .id(refreshID)
+            } else {
+                FavoritesView(viewModel: AppContainer.shared.makeFavoritesViewModel(), windowOrigin: .panel)
+                    .id(refreshID)
+            }
         }
     }
 }

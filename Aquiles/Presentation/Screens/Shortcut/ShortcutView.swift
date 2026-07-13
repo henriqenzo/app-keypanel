@@ -12,7 +12,8 @@ struct ShortcutView: View {
     
     @State private var shortcutViewModel: ShortcutViewModel
     
-    // Cria o estado de busca dedicado exclusivamente para esta tela de categoria
+    // Estado de busca exclusivo desta categoria.
+    // (Toda tela com Search Bar cria sua própria instância — mesmo padrão de PanelContentView e AppView.)
     @State private var searchViewModel = AppContainer.shared.makeSearchViewModel()
         
     let selectedCategory: Category
@@ -41,18 +42,16 @@ struct ShortcutView: View {
             }
         }
         // Muda o título da barra superior caso esteja rolando uma pesquisa
-        .navigationTitle(searchViewModel.isSearching ? "Buscando em \"\(selectedCategory.name)\"" : selectedCategory.name)
+        .navigationTitle(currentNavigationTitle)
         
-        // Adiciona a barra de pesquisa física no topo direito (Toolbar) da tela
+        // A categoria também usa toolbar manual:
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                SearchBarView(
-                    viewModel: searchViewModel,
-                    context: .app,
-                    scope: .category(selectedCategory)
-                )
-                .frame(width: 260)
-            }
+            SearchScreenTitleToolbarItem(title: currentNavigationTitle)
+            // Coloca a SearchBarView (context .app) no canto direito da toolbar desta categoria
+            SearchBarToolbarItem(
+                viewModel: searchViewModel,
+                scope: .category(selectedCategory)
+            )
         }
         // Ativa o histórico flutuante embaixo da barra de pesquisa dessa tela
         .searchHistoryOverlay(
@@ -65,7 +64,10 @@ struct ShortcutView: View {
         }
     }
 
-
+    // Título muda pra "Buscando em ..." enquanto isSearching for true, senão mostra o nome normal da categoria
+    private var currentNavigationTitle: String {
+        searchViewModel.isSearching ? "Buscando em \"\(selectedCategory.name)\"" : selectedCategory.name
+    }
 }
 
 #Preview {
