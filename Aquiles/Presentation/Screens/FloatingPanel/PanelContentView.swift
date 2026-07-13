@@ -12,6 +12,8 @@ struct PanelContentView: View {
     
     @EnvironmentObject var panelManager: PanelManager
     
+    // ViewModel de busca exclusivo do painel flutuante — isolado do da janela principal (AppView),
+    // então digitar aqui não afeta a busca da Biblioteca/Favoritos e vice-versa.
     @State private var searchViewModel = AppContainer.shared.makeSearchViewModel()
     
     @State var selectedMenu: Int = 0
@@ -30,6 +32,8 @@ struct PanelContentView: View {
                 }
                 .buttonStyle(.plain)
                 
+                // context: .floatingPanel muda o visual pra pílula compacta; scope: .library porque
+                // o painel sempre busca na biblioteca inteira (não tem conceito de categoria aqui).
                 SearchBarView(viewModel: searchViewModel, context: .floatingPanel, scope: .library)
                     .frame(maxWidth: .infinity)
 
@@ -50,11 +54,13 @@ struct PanelContentView: View {
         .frame(width: 400, height: 300, alignment: .top)
         .background(.ultraThinMaterial)
         .cornerRadius(16)
+        // Clicar em qualquer lugar do painel (fora da barra) fecha o histórico flutuante, se estiver aberto
         .onTapGesture {
             if searchViewModel.shouldShowHistoryOverlay {
                 searchViewModel.dismissHistoryOverlay()
             }
         }
+        // Toda vez que a janela do painel volta a ficar em foco (reabre pelo atalho), a busca é zerada
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
             self.selectedMenu = 0
             self.refreshID = UUID()
@@ -62,6 +68,10 @@ struct PanelContentView: View {
         }
     }
 
+    // Aqui o corpo do painel troca de conteúdo com base no estado da busca, em 3 níveis:
+    // 1) isSearching → resultados da busca confirmada
+    // 2) shouldShowHistoryOverlay → lista de histórico (campo focado, ainda sem busca confirmada)
+    // 3) nenhum dos dois → conteúdo normal do painel (recomendações/favoritos)
     @ViewBuilder
     private var panelBody: some View {
         if searchViewModel.isSearching {

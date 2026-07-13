@@ -10,6 +10,8 @@ import SwiftUI
 /// Tela que gerencia o conteúdo principal da busca.
 /// Se o usuário está buscando algo, mostra os resultados. Se não está, mostra a lista estática de histórico.
 struct SearchContentView: View {
+    // Recebe o MESMO viewModel da tela que está chamando (Biblioteca, Favoritos, Categoria...),
+    // por isso não cria a própria SearchBarView aqui — só reage ao estado dela.
     var searchViewModel: SearchViewModel
     var context: SearchBarContext = .app
     var scope: SearchScope = .library
@@ -17,6 +19,8 @@ struct SearchContentView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
+            // Decide entre mostrar resultados de busca já confirmada (Enter/histórico)
+            // ou a lista de histórico, com base em searchViewModel.isSearching
             if searchViewModel.isSearching {
                 resultsSection // Mostra os resultados encontrados
             } else {
@@ -33,12 +37,13 @@ struct SearchContentView: View {
     }
 
     // MARK: - Seção de Resultados
-
     @ViewBuilder
     private var resultsSection: some View {
         // Título superior com botão de voltar (limpar busca)
         if showsResultsHeader {
             HStack(spacing: 6) {
+                // Botão "voltar": não navega, apenas chama clearSearch() no viewModel,
+                // que reseta a busca e faz a tela voltar a mostrar o conteúdo normal (sem resultados).
                 Button(action: {
                     searchViewModel.clearSearch()
                 }) {
@@ -55,10 +60,9 @@ struct SearchContentView: View {
             .padding(.bottom, 6)
         }
 
-        // Estado Vazio: Texto exibido se nada for encontrado
+        // Estado Vazio: Texto exibido se nada for encontrado.
         if searchViewModel.hasNoResults {
             // O estado vazio ocupa a área abaixo da Search Bar.
-            // Isso evita que a barra se mova quando não há resultados.
             VStack(spacing: 4){
                 
                 Image("semAtalhos")
@@ -76,7 +80,7 @@ struct SearchContentView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
         } else {
-            // Se encontrou atalhos, escolhe o layout com base no contexto (Painel Flutuante ou App Principal)
+            // Se encontrou atalhos, escolhe o layout com base no contexto (Painel Flutuante ou App Principal).
             switch context {
             case .floatingPanel:
                 // Layout compacto em lista simples usado no painel flutuante
@@ -89,7 +93,6 @@ struct SearchContentView: View {
                             .padding(.horizontal, 16)
 
                             if shortcut.id != searchViewModel.results.last?.id {
-//                                Divider().padding(.horizontal, 16)
                             }
                         }
                     }
@@ -98,6 +101,7 @@ struct SearchContentView: View {
 
             case .app:
                 // Layout em tabela completa usado na janela principal do macOS
+                // Contador de resultados também vem direto de searchViewModel.results.count
                 Text("\(searchViewModel.results.count) resultado\(searchViewModel.results.count == 1 ? "" : "s") encontrado\(searchViewModel.results.count == 1 ? "" : "s")")
                     .font(.subheadline)
                     .foregroundColor(.secondary)
@@ -112,15 +116,13 @@ struct SearchContentView: View {
 }
 
 // MARK: - Lista do Histórico (Reutilizável)
-
-/// A lista visual das linhas de pesquisas antigas.
-/// É usada tanto de forma "fixa" na tela pelo SearchContentView quanto de forma "suspensa/flutuante" no SearchHistoryOverlayView.
 struct SearchHistoryListView: View {
     var searchViewModel: SearchViewModel
     var context: SearchBarContext = .app
     var scope: SearchScope = .library
 
     var body: some View {
+        // recentHistory vem do banco (via searchViewModel.loadHistory()), carregado na init do viewModel
         if searchViewModel.recentHistory.isEmpty {
             // Mensagem caso o histórico esteja limpo
             Text("Explore a biblioteca para começar a buscar atalhos.")
@@ -133,6 +135,7 @@ struct SearchHistoryListView: View {
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(searchViewModel.recentHistory, id: \.id) { item in
                     Button(action: {
+                        // Clicar num item do histórico dispara a mesma busca de novo, no scope desta tela
                         searchViewModel.repeatSearch(from: item, in: scope) // Repete a busca ao clicar na linha
                     }) {
                         HStack(spacing: 8) {

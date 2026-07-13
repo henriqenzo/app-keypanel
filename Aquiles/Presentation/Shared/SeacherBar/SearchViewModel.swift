@@ -8,7 +8,7 @@
 import Foundation
 import Observation
 
-/// Indica em qual lugar do app a busca deve filtrar os atalhos (Na biblioteca inteira, em uma categoria ou nos favoritos).
+// É o "onde buscar"
 enum SearchScope {
     case library
     case category(Category)
@@ -58,7 +58,6 @@ final class SearchViewModel {
     }
 
     /// Estado vazio derivado dos resultados.
-    /// Assim não existe uma flag manual que possa ficar desatualizada.
     var hasNoResults: Bool {
         isSearching && results.isEmpty
     }
@@ -82,14 +81,12 @@ final class SearchViewModel {
     }
 
     // MARK: - Funções do Histórico
-
     /// Pede ao banco de dados as últimas 5 pesquisas e atualiza a lista da tela.
     func loadHistory() {
         recentHistory = historyRepository.fetchRecent(limit: 5)
     }
 
     // MARK: - Funções de Busca
-
     /// Executa a busca usando o texto atual do campo quando o usuário aperta "Enter".
     func submitSearch(in scope: SearchScope = .library) {
         search(query: searchText, in: scope)
@@ -103,7 +100,7 @@ final class SearchViewModel {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
         searchText = trimmed
 
-        // Se o usuário tentar buscar algo vazio, limpa tudo e para por aqui
+        // Se o usuário tentar buscar algo vazio, limpa tudo e para por aqui (barra volta ao estado inicial)
         guard !trimmed.isEmpty else { clearSearch(); return }
 
         // Salva ou atualiza o termo pesquisado no banco de dados
@@ -114,14 +111,15 @@ final class SearchViewModel {
         // O escopo evita duplicar ViewModels para biblioteca, favoritos e categoria.
         let found = fetchResults(for: trimmed, in: scope)
 
-        // Depois do Enter, a Search Bar perde foco para não manter o histórico aberto.
+ 
+        // e a tela troca pra modo "resultados" (isSearching = true).
         isSearchFieldFocused = false
         isSearching = true
         results = found
     }
 
     /// Atualiza os resultados da pesquisa atual sem criar uma nova linha no histórico.
-    /// Útil se o usuário favoritar um atalho dentro da tela de resultado e a lista precisar se atualizar.
+    // Diferente de search(), não mexe no histórico nem no foco — só reexecuta o filtro atual.
     func refreshResults() {
         guard isSearching, !searchText.isEmpty else { return }
 
@@ -130,6 +128,7 @@ final class SearchViewModel {
     }
 
     /// Filtra a lista de atalhos recebida do banco de dados com base no escopo escolhido.
+    // É aqui que o SearchScope passado desde a SearchBarView (context/scope) realmente afeta o resultado.
     private func fetchResults(for query: String, in scope: SearchScope) -> [Shortcut] {
         switch scope {
         case .library:
@@ -151,6 +150,7 @@ final class SearchViewModel {
     // MARK: - Funções Auxiliares
 
     /// Executa uma busca novamente quando o usuário clica em um item do histórico recente.
+    // Chamado pelo Button dentro de SearchHistoryListView.
     func repeatSearch(from history: History, in scope: SearchScope = .library) {
         search(query: history.query, in: scope)
     }
@@ -164,8 +164,7 @@ final class SearchViewModel {
         loadHistory()
     }
 
-    /// Ação semântica usada pelo botão "X" da Search Bar.
-    /// Hoje ela faz um reset completo para voltar a tela ao estado inicial.
+    /// Ação semântica usada pelo botão "X" da Search Bar. ela faz um reset completo para voltar a tela ao estado inicial.
     func clearSearch() {
         reset()
     }

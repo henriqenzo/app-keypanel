@@ -61,9 +61,6 @@ struct AppView: View {
                     detailContent
                     .navigationSplitViewColumnWidth(min: 450, ideal: 600)
                 }
-                // Aplicado só aqui (não no Group inteiro) para não "diluir" o tamanho fixo do
-                // OnboardView aos olhos do .windowResizability(.contentSize) na Scene — assim o
-                // SwiftUI trava o resize do onboarding automaticamente, sem código manual extra.
                 .frame(minWidth: 650, minHeight: 400)
             }
         }
@@ -106,6 +103,7 @@ struct AppView: View {
             NavigationStack(path: $libraryPath) {
                 libraryContent
                     .navigationDestination(for: Category.self) { category in
+                        // ShortcutView cria seu PRÓPRIO searchViewModel internamente (isolado deste)
                         ShortcutView(selectedCategory: category)
                             .onAppear {
                                 // Ao entrar em uma categoria, a busca da Biblioteca raiz sai de cena.
@@ -116,6 +114,7 @@ struct AppView: View {
                     .toolbar {
                         SearchScreenTitleToolbarItem(title: MenuItem.library.rawValue)
 
+                        // A barra de busca da Biblioteca raiz só aparece quando NÃO se navegou pra dentro
                         if libraryPath.isEmpty {
                             SearchBarToolbarItem(
                                 viewModel: librarySearchViewModel,
@@ -125,6 +124,7 @@ struct AppView: View {
                     }
             }
             .id(MenuItem.library)
+            // Overlay de histórico específico da busca da Biblioteca (usa librarySearchViewModel)
             .searchHistoryOverlay(viewModel: librarySearchViewModel, context: .app, scope: .library)
 
         case .favorites:
@@ -133,6 +133,8 @@ struct AppView: View {
                     .toolbar {
                         SearchScreenTitleToolbarItem(title: MenuItem.favorites.rawValue)
 
+                        // Mesmo padrão da Biblioteca, mas com seu próprio viewModel e scope: .favorites
+                        // (fetchResults no SearchViewModel filtra só os shortcuts com favorited == true)
                         SearchBarToolbarItem(
                             viewModel: favoritesSearchViewModel,
                             scope: .favorites
@@ -154,6 +156,7 @@ struct AppView: View {
         }
     }
 
+    // Mesmo padrão de troca de conteúdo usado no painel (isSearching decide entre grade normal e resultados)
     @ViewBuilder
     private var libraryContent: some View {
         if librarySearchViewModel.isSearching {
@@ -191,12 +194,12 @@ struct AppView: View {
         guard selectedItem != item else { return }
 
         // Trocar de aba sempre reinicia a busca e remove foco.
-        // Assim Configurações e Favoritos nunca herdam estado visual da Biblioteca.
         resetAllSearchState()
         selectedItem = item
         libraryPath.removeLast(libraryPath.count)
     }
 
+    // Zera os DOIS viewModels de busca de uma vez (chamado ao trocar de aba ou via onOpenURL)
     private func resetAllSearchState() {
         librarySearchViewModel.reset()
         favoritesSearchViewModel.reset()
