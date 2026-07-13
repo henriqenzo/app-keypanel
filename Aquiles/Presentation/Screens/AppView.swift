@@ -72,7 +72,7 @@ struct AppView: View {
                     Group {
                         // INTERCEPTOR: Se o usuário iniciou uma busca, congela a aba atual do app
                         // e joga na tela a View de resultados da pesquisa global.
-                        if searchViewModel.isSearching {
+                        if searchViewModel.isSearching && selectedItem != .settings {
                             NavigationStack {
                                 SearchContentView(
                                     searchViewModel: searchViewModel,
@@ -135,6 +135,9 @@ struct AppView: View {
                 window.isRestorable = false
             }
         )
+        .onChange(of: selectedItem, { _, newValue in
+            searchViewModel.clearSearch()
+        })
         .onOpenURL { url in
             if url.scheme == "aquiles" && url.host == "library" {
                 // Força o app a selecionar o menu de Biblioteca imediatamente
@@ -155,7 +158,6 @@ struct AppView: View {
     }
 
     // MARK: - Injeção da Barra de Busca na Toolbar Principal do Mac
-    // MARK: - Injeção da Barra de Busca na Toolbar Principal do Mac
     @ToolbarContentBuilder
     private var searchToolbarItem: some ToolbarContent {
         if #available(macOS 26.0, *) {
@@ -164,7 +166,7 @@ struct AppView: View {
                     .font(.system(size: 18,
                                    weight: .bold,
                                    design: .serif))
-                    .padding(.leading, 12)
+                    .padding(.leading, 14)
                     .fixedSize()
             }
             .sharedBackgroundVisibility(.hidden)
@@ -175,6 +177,7 @@ struct AppView: View {
                     SearchBarView(viewModel: searchViewModel, context: .app, scope: currentScope)
                         .frame(width: 260)
                         .padding(.trailing, 25)
+                        .fixedSize()
                 }
                 .sharedBackgroundVisibility(.hidden)
             }
@@ -182,6 +185,7 @@ struct AppView: View {
             ToolbarItem(placement: .navigation) {
                 Text(selectedItem.rawValue)
                     .font(.title3.weight(.semibold))
+                    .fixedSize()
             }
 
             if selectedItem != .settings {
@@ -190,6 +194,7 @@ struct AppView: View {
                     SearchBarView(viewModel: searchViewModel, context: .app, scope: currentScope)
                         .frame(width: 260)
                         .padding(.trailing, 25)
+                        .fixedSize()
                 }
             }
         }
