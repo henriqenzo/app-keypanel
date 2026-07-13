@@ -125,14 +125,14 @@ struct OnboardView: View {
         @Bindable var bindings = viewModel.settingsViewModel
         
         // Alinhamento à esquerda forçado com largura total da coluna
-        VStack(alignment: .leading, spacing: 20) {
+        VStack(alignment: .leading, spacing: 12) {
             MenuBarIconPickerView(selectedIcon: $bindings.menuBarIconStyle)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .onChange(of: viewModel.settingsViewModel.menuBarIconStyle) { _, _ in
                     viewModel.settingsViewModel.save()
                 }
             
-            LaunchAtLoginToggleView(launchAtLogin: $bindings.launchAtLogin)
+            LaunchAtLoginToggleView(launchAtLogin: $bindings.launchAtLogin, compact: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .onChange(of: viewModel.settingsViewModel.launchAtLogin) { _, newValue in
                     viewModel.settingsViewModel.updateLaunchAtLogin(enabled: newValue)
