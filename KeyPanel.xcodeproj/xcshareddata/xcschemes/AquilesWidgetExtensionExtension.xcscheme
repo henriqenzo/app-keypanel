@@ -17,9 +17,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "2A194BF02FF55A7D00C32D35"
-               BuildableName = "AquilesWidgetExtensionExtension.appex"
-               BlueprintName = "AquilesWidgetExtensionExtension"
-               ReferencedContainer = "container:Aquiles.xcodeproj">
+               BuildableName = "KeyPanelWidgetExtensionExtension.appex"
+               BlueprintName = "KeyPanelWidgetExtensionExtension"
+               ReferencedContainer = "container:KeyPanel.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -31,9 +31,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "2A8456BA2FE983F3003CF308"
-               BuildableName = "Aquiles.app"
-               BlueprintName = "Aquiles"
-               ReferencedContainer = "container:Aquiles.xcodeproj">
+               BuildableName = "KeyPanel.app"
+               BlueprintName = "KeyPanel"
+               ReferencedContainer = "container:KeyPanel.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -64,18 +64,18 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "2A194BF02FF55A7D00C32D35"
-            BuildableName = "AquilesWidgetExtensionExtension.appex"
-            BlueprintName = "AquilesWidgetExtensionExtension"
-            ReferencedContainer = "container:Aquiles.xcodeproj">
+            BuildableName = "KeyPanelWidgetExtensionExtension.appex"
+            BlueprintName = "KeyPanelWidgetExtensionExtension"
+            ReferencedContainer = "container:KeyPanel.xcodeproj">
          </BuildableReference>
       </RemoteRunnable>
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "2A8456BA2FE983F3003CF308"
-            BuildableName = "Aquiles.app"
-            BlueprintName = "Aquiles"
-            ReferencedContainer = "container:Aquiles.xcodeproj">
+            BuildableName = "KeyPanel.app"
+            BlueprintName = "KeyPanel"
+            ReferencedContainer = "container:KeyPanel.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <EnvironmentVariables>
@@ -109,9 +109,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "2A8456BA2FE983F3003CF308"
-            BuildableName = "Aquiles.app"
-            BlueprintName = "Aquiles"
-            ReferencedContainer = "container:Aquiles.xcodeproj">
+            BuildableName = "KeyPanel.app"
+            BlueprintName = "KeyPanel"
+            ReferencedContainer = "container:KeyPanel.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

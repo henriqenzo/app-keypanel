@@ -9,7 +9,7 @@
 /* Begin PBXBuildFile section */
 		2A194BF42FF55A7D00C32D35 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2A194BF32FF55A7D00C32D35 /* WidgetKit.framework */; };
 		2A194BF62FF55A7D00C32D35 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2A194BF52FF55A7D00C32D35 /* SwiftUI.framework */; };
-		2A194C032FF55A7D00C32D35 /* AquilesWidgetExtensionExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2A194BF12FF55A7D00C32D35 /* AquilesWidgetExtensionExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2A194C032FF55A7D00C32D35 /* KeyPanelWidgetExtensionExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2A194BF12FF55A7D00C32D35 /* KeyPanelWidgetExtensionExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		2A194C5D2FF55D8400C32D35 /* WidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A194C572FF55D8400C32D35 /* WidgetBundle.swift */; };
 		2A194C5F2FF55D8400C32D35 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2A194C592FF55D8400C32D35 /* Assets.xcassets */; };
 		2A4E427D2FFC28C200F7D0CD /* KeyCombinationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4E427B2FFC28C200F7D0CD /* KeyCombinationView.swift */; };
@@ -48,7 +48,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				2A194C032FF55A7D00C32D35 /* AquilesWidgetExtensionExtension.appex in Embed Foundation Extensions */,
+				2A194C032FF55A7D00C32D35 /* KeyPanelWidgetExtensionExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -57,7 +57,7 @@
 
 /* Begin PBXFileReference section */
 		2A194BEC2FF557F700C32D35 /* Aquiles.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Aquiles.entitlements; sourceTree = "<group>"; };
-		2A194BF12FF55A7D00C32D35 /* AquilesWidgetExtensionExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AquilesWidgetExtensionExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		2A194BF12FF55A7D00C32D35 /* KeyPanelWidgetExtensionExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KeyPanelWidgetExtensionExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		2A194BF32FF55A7D00C32D35 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		2A194BF52FF55A7D00C32D35 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		2A194C542FF55C2E00C32D35 /* AquilesWidgetExtensionExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AquilesWidgetExtensionExtension.entitlements; sourceTree = "<group>"; };
@@ -70,7 +70,7 @@
 		2A4E43342FFC41E200F7D0CD /* Notification+Ext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Notification+Ext.swift"; sourceTree = "<group>"; };
 		2A8456F52FE9A6F4003CF308 /* AquilesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AquilesApp.swift; sourceTree = "<group>"; };
 		2A8457082FE9A6F4003CF308 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		2A8457162FE9CCA3003CF308 /* Aquiles.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aquiles.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2A8457162FE9CCA3003CF308 /* KeyPanel.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KeyPanel.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2A8458152FEB070B003CF308 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		2A8458872FED76FB003CF308 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		2AAA3F562FF7044A009675F9 /* Widget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widget.swift; sourceTree = "<group>"; };
@@ -83,14 +83,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		2A1947D72FF44BD900C32D35 /* Exceptions for "Enums" folder in "Aquiles" target */ = {
+		2A1947D72FF44BD900C32D35 /* Exceptions for "Enums" folder in "KeyPanel" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				WindowOrigin.swift,
 			);
-			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
+			target = 2A8456BA2FE983F3003CF308 /* KeyPanel */;
 		};
-		2A84575B2FEAA927003CF308 /* Exceptions for "Repositories" folder in "Aquiles" target */ = {
+		2A84575B2FEAA927003CF308 /* Exceptions for "Repositories" folder in "KeyPanel" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				AppSettingsRepository.swift,
@@ -100,9 +100,9 @@
 				ShortcutRepository.swift,
 				WidgetTipRepository.swift,
 			);
-			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
+			target = 2A8456BA2FE983F3003CF308 /* KeyPanel */;
 		};
-		2A84575F2FEAA95D003CF308 /* Exceptions for "Protocols" folder in "Aquiles" target */ = {
+		2A84575F2FEAA95D003CF308 /* Exceptions for "Protocols" folder in "KeyPanel" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				AppSettingsRepositoryProtocol.swift,
@@ -112,9 +112,9 @@
 				ShortcutRepositoryProtocol.swift,
 				WidgetTipRepositoryProtocol.swift,
 			);
-			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
+			target = 2A8456BA2FE983F3003CF308 /* KeyPanel */;
 		};
-		2A8457742FEAB1D4003CF308 /* Exceptions for "Extensions" folder in "Aquiles" target */ = {
+		2A8457742FEAB1D4003CF308 /* Exceptions for "Extensions" folder in "KeyPanel" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				"Category+Ext.swift",
@@ -122,9 +122,9 @@
 				"Shortcut+Ext.swift",
 				"String+Ext.swift",
 			);
-			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
+			target = 2A8456BA2FE983F3003CF308 /* KeyPanel */;
 		};
-		2A8458122FEAFE54003CF308 /* Exceptions for "Screens" folder in "Aquiles" target */ = {
+		2A8458122FEAFE54003CF308 /* Exceptions for "Screens" folder in "KeyPanel" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				AppView.swift,
@@ -150,57 +150,57 @@
 				Shortcut/ShortcutView.swift,
 				Shortcut/ShortcutViewModel.swift,
 			);
-			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
+			target = 2A8456BA2FE983F3003CF308 /* KeyPanel */;
 		};
-		2A8458242FEC4799003CF308 /* Exceptions for "Helpers" folder in "Aquiles" target */ = {
+		2A8458242FEC4799003CF308 /* Exceptions for "Helpers" folder in "KeyPanel" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				DataSeeder.swift,
 				PreviewMockContainer.swift,
 				WindowAcessor.swift,
 			);
-			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
+			target = 2A8456BA2FE983F3003CF308 /* KeyPanel */;
 		};
-		2AAA3FC62FF83031009675F9 /* Exceptions for "Protocols" folder in "AquilesWidgetExtensionExtension" target */ = {
+		2AAA3FC62FF83031009675F9 /* Exceptions for "Protocols" folder in "KeyPanelWidgetExtensionExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				FavoriteRepositoryProtocol.swift,
 				ShortcutRepositoryProtocol.swift,
 			);
-			target = 2A194BF02FF55A7D00C32D35 /* AquilesWidgetExtensionExtension */;
+			target = 2A194BF02FF55A7D00C32D35 /* KeyPanelWidgetExtensionExtension */;
 		};
-		2AAA3FC82FF83078009675F9 /* Exceptions for "Models" folder in "AquilesWidgetExtensionExtension" target */ = {
+		2AAA3FC82FF83078009675F9 /* Exceptions for "Models" folder in "KeyPanelWidgetExtensionExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Category.swift,
 				Shortcut.swift,
 			);
-			target = 2A194BF02FF55A7D00C32D35 /* AquilesWidgetExtensionExtension */;
+			target = 2A194BF02FF55A7D00C32D35 /* KeyPanelWidgetExtensionExtension */;
 		};
-		2AAA3FD52FF83684009675F9 /* Exceptions for "Entities" folder in "AquilesWidgetExtensionExtension" target */ = {
+		2AAA3FD52FF83684009675F9 /* Exceptions for "Entities" folder in "KeyPanelWidgetExtensionExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				CategoryEntity.swift,
 				ShortcutEntity.swift,
 			);
-			target = 2A194BF02FF55A7D00C32D35 /* AquilesWidgetExtensionExtension */;
+			target = 2A194BF02FF55A7D00C32D35 /* KeyPanelWidgetExtensionExtension */;
 		};
-		2AAA3FD72FF8368C009675F9 /* Exceptions for "Repositories" folder in "AquilesWidgetExtensionExtension" target */ = {
+		2AAA3FD72FF8368C009675F9 /* Exceptions for "Repositories" folder in "KeyPanelWidgetExtensionExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				FavoriteRepository.swift,
 				ShortcutRepository.swift,
 			);
-			target = 2A194BF02FF55A7D00C32D35 /* AquilesWidgetExtensionExtension */;
+			target = 2A194BF02FF55A7D00C32D35 /* KeyPanelWidgetExtensionExtension */;
 		};
-		2AAA3FDC2FF836DD009675F9 /* Exceptions for "Extensions" folder in "AquilesWidgetExtensionExtension" target */ = {
+		2AAA3FDC2FF836DD009675F9 /* Exceptions for "Extensions" folder in "KeyPanelWidgetExtensionExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				"Shortcut+Ext.swift",
 			);
-			target = 2A194BF02FF55A7D00C32D35 /* AquilesWidgetExtensionExtension */;
+			target = 2A194BF02FF55A7D00C32D35 /* KeyPanelWidgetExtensionExtension */;
 		};
-		57FD67832FEC657F000E4EE5 /* Exceptions for "Shared" folder in "Aquiles" target */ = {
+		57FD67832FEC657F000E4EE5 /* Exceptions for "Shared" folder in "KeyPanel" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				FavoriteButton/FavoriteButtonView.swift,
@@ -213,7 +213,7 @@
 				SeacherBar/SearchViewModel.swift,
 				SideBar/SideBarButton.swift,
 			);
-			target = 2A8456BA2FE983F3003CF308 /* Aquiles */;
+			target = 2A8456BA2FE983F3003CF308 /* KeyPanel */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -221,7 +221,7 @@
 		2A1947D42FF44BD000C32D35 /* Enums */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				2A1947D72FF44BD900C32D35 /* Exceptions for "Enums" folder in "Aquiles" target */,
+				2A1947D72FF44BD900C32D35 /* Exceptions for "Enums" folder in "KeyPanel" target */,
 			);
 			path = Enums;
 			sourceTree = "<group>";
@@ -229,7 +229,7 @@
 		2A8457202FE9D237003CF308 /* Entities */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				2AAA3FD52FF83684009675F9 /* Exceptions for "Entities" folder in "AquilesWidgetExtensionExtension" target */,
+				2AAA3FD52FF83684009675F9 /* Exceptions for "Entities" folder in "KeyPanelWidgetExtensionExtension" target */,
 			);
 			path = Entities;
 			sourceTree = "<group>";
@@ -237,8 +237,8 @@
 		2A8457222FE9D237003CF308 /* Repositories */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				2A84575B2FEAA927003CF308 /* Exceptions for "Repositories" folder in "Aquiles" target */,
-				2AAA3FD72FF8368C009675F9 /* Exceptions for "Repositories" folder in "AquilesWidgetExtensionExtension" target */,
+				2A84575B2FEAA927003CF308 /* Exceptions for "Repositories" folder in "KeyPanel" target */,
+				2AAA3FD72FF8368C009675F9 /* Exceptions for "Repositories" folder in "KeyPanelWidgetExtensionExtension" target */,
 			);
 			path = Repositories;
 			sourceTree = "<group>";
@@ -246,8 +246,8 @@
 		2A8457232FE9D23B003CF308 /* Protocols */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				2A84575F2FEAA95D003CF308 /* Exceptions for "Protocols" folder in "Aquiles" target */,
-				2AAA3FC62FF83031009675F9 /* Exceptions for "Protocols" folder in "AquilesWidgetExtensionExtension" target */,
+				2A84575F2FEAA95D003CF308 /* Exceptions for "Protocols" folder in "KeyPanel" target */,
+				2AAA3FC62FF83031009675F9 /* Exceptions for "Protocols" folder in "KeyPanelWidgetExtensionExtension" target */,
 			);
 			path = Protocols;
 			sourceTree = "<group>";
@@ -255,7 +255,7 @@
 		2A8457252FE9D23B003CF308 /* Models */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				2AAA3FC82FF83078009675F9 /* Exceptions for "Models" folder in "AquilesWidgetExtensionExtension" target */,
+				2AAA3FC82FF83078009675F9 /* Exceptions for "Models" folder in "KeyPanelWidgetExtensionExtension" target */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -263,7 +263,7 @@
 		2A8457282FE9D23E003CF308 /* Helpers */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				2A8458242FEC4799003CF308 /* Exceptions for "Helpers" folder in "Aquiles" target */,
+				2A8458242FEC4799003CF308 /* Exceptions for "Helpers" folder in "KeyPanel" target */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -271,8 +271,8 @@
 		2A8457292FE9D23E003CF308 /* Extensions */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				2A8457742FEAB1D4003CF308 /* Exceptions for "Extensions" folder in "Aquiles" target */,
-				2AAA3FDC2FF836DD009675F9 /* Exceptions for "Extensions" folder in "AquilesWidgetExtensionExtension" target */,
+				2A8457742FEAB1D4003CF308 /* Exceptions for "Extensions" folder in "KeyPanel" target */,
+				2AAA3FDC2FF836DD009675F9 /* Exceptions for "Extensions" folder in "KeyPanelWidgetExtensionExtension" target */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -280,7 +280,7 @@
 		2A8457EB2FEAFE47003CF308 /* Screens */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				2A8458122FEAFE54003CF308 /* Exceptions for "Screens" folder in "Aquiles" target */,
+				2A8458122FEAFE54003CF308 /* Exceptions for "Screens" folder in "KeyPanel" target */,
 			);
 			path = Screens;
 			sourceTree = "<group>";
@@ -303,7 +303,7 @@
 		57FD677E2FEC5A66000E4EE5 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				57FD67832FEC657F000E4EE5 /* Exceptions for "Shared" folder in "Aquiles" target */,
+				57FD67832FEC657F000E4EE5 /* Exceptions for "Shared" folder in "KeyPanel" target */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -352,8 +352,8 @@
 		2A194C552FF55D6A00C32D35 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				2A8457162FE9CCA3003CF308 /* Aquiles.app */,
-				2A194BF12FF55A7D00C32D35 /* AquilesWidgetExtensionExtension.appex */,
+				2A8457162FE9CCA3003CF308 /* KeyPanel.app */,
+				2A194BF12FF55A7D00C32D35 /* KeyPanelWidgetExtensionExtension.appex */,
 			);
 			path = Products;
 			sourceTree = "<group>";
@@ -523,9 +523,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		2A194BF02FF55A7D00C32D35 /* AquilesWidgetExtensionExtension */ = {
+		2A194BF02FF55A7D00C32D35 /* KeyPanelWidgetExtensionExtension */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 2A194C042FF55A7D00C32D35 /* Build configuration list for PBXNativeTarget "AquilesWidgetExtensionExtension" */;
+			buildConfigurationList = 2A194C042FF55A7D00C32D35 /* Build configuration list for PBXNativeTarget "KeyPanelWidgetExtensionExtension" */;
 			buildPhases = (
 				2A194BED2FF55A7D00C32D35 /* Sources */,
 				2A194BEE2FF55A7D00C32D35 /* Frameworks */,
@@ -535,16 +535,16 @@
 			);
 			dependencies = (
 			);
-			name = AquilesWidgetExtensionExtension;
+			name = KeyPanelWidgetExtensionExtension;
 			packageProductDependencies = (
 			);
 			productName = AquilesWidgetExtensionExtension;
-			productReference = 2A194BF12FF55A7D00C32D35 /* AquilesWidgetExtensionExtension.appex */;
+			productReference = 2A194BF12FF55A7D00C32D35 /* KeyPanelWidgetExtensionExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-		2A8456BA2FE983F3003CF308 /* Aquiles */ = {
+		2A8456BA2FE983F3003CF308 /* KeyPanel */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 2A8456C62FE983F4003CF308 /* Build configuration list for PBXNativeTarget "Aquiles" */;
+			buildConfigurationList = 2A8456C62FE983F4003CF308 /* Build configuration list for PBXNativeTarget "KeyPanel" */;
 			buildPhases = (
 				2A8456B72FE983F3003CF308 /* Sources */,
 				2A8456B82FE983F3003CF308 /* Frameworks */,
@@ -565,11 +565,11 @@
 				E700AF682FFC30CD000DC128 /* DesignSystemApp */,
 				E707C66330042DE3009D8B07 /* VideosOnboarding */,
 			);
-			name = Aquiles;
+			name = KeyPanel;
 			packageProductDependencies = (
 			);
 			productName = Aquiles;
-			productReference = 2A8457162FE9CCA3003CF308 /* Aquiles.app */;
+			productReference = 2A8457162FE9CCA3003CF308 /* KeyPanel.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -590,7 +590,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 2A8456B62FE983F3003CF308 /* Build configuration list for PBXProject "Aquiles" */;
+			buildConfigurationList = 2A8456B62FE983F3003CF308 /* Build configuration list for PBXProject "KeyPanel" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -604,8 +604,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				2A8456BA2FE983F3003CF308 /* Aquiles */,
-				2A194BF02FF55A7D00C32D35 /* AquilesWidgetExtensionExtension */,
+				2A8456BA2FE983F3003CF308 /* KeyPanel */,
+				2A194BF02FF55A7D00C32D35 /* KeyPanelWidgetExtensionExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -666,7 +666,7 @@
 /* Begin PBXTargetDependency section */
 		2A194C022FF55A7D00C32D35 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 2A194BF02FF55A7D00C32D35 /* AquilesWidgetExtensionExtension */;
+			target = 2A194BF02FF55A7D00C32D35 /* KeyPanelWidgetExtensionExtension */;
 			targetProxy = 2A194C012FF55A7D00C32D35 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -681,7 +681,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=macosx*]" = TWDCHYXP2J;
 				ENABLE_APP_SANDBOX = YES;
@@ -696,7 +696,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.7;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = br.com.henriqenzo.Aquiles.AquilesWidgetExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -720,7 +720,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=macosx*]" = TWDCHYXP2J;
 				ENABLE_APP_SANDBOX = YES;
@@ -735,7 +735,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.7;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = br.com.henriqenzo.Aquiles.AquilesWidgetExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -880,7 +880,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=macosx*]" = TWDCHYXP2J;
 				ENABLE_APP_SANDBOX = YES;
@@ -906,7 +906,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = br.com.henriqenzo.Aquiles;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -931,7 +931,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=macosx*]" = TWDCHYXP2J;
 				ENABLE_APP_SANDBOX = YES;
@@ -957,7 +957,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = br.com.henriqenzo.Aquiles;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -975,7 +975,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		2A194C042FF55A7D00C32D35 /* Build configuration list for PBXNativeTarget "AquilesWidgetExtensionExtension" */ = {
+		2A194C042FF55A7D00C32D35 /* Build configuration list for PBXNativeTarget "KeyPanelWidgetExtensionExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2A194C052FF55A7D00C32D35 /* Debug */,
@@ -984,7 +984,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		2A8456B62FE983F3003CF308 /* Build configuration list for PBXProject "Aquiles" */ = {
+		2A8456B62FE983F3003CF308 /* Build configuration list for PBXProject "KeyPanel" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2A8456C42FE983F4003CF308 /* Debug */,
@@ -993,7 +993,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		2A8456C62FE983F4003CF308 /* Build configuration list for PBXNativeTarget "Aquiles" */ = {
+		2A8456C62FE983F4003CF308 /* Build configuration list for PBXNativeTarget "KeyPanel" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2A8456C72FE983F4003CF308 /* Debug */,

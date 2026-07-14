@@ -18,9 +18,5 @@ struct AquilesApp: App {
         }
         .windowResizability(.contentSize)
         .windowStyle(.hiddenTitleBar)
-        
-        Settings {
-            EmptyView()
-        }
     }
 }
