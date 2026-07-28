@@ -32,7 +32,7 @@ struct LaunchAtLoginToggleView: View {
             Toggle("", isOn: $launchAtLogin)
                 .labelsHidden()
                 .toggleStyle(.switch)
-                .tint(.black)
+                .tint(Color("ToggleTint"))
                 
         }
         .padding(.horizontal, compact ? 0 : 16)

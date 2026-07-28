@@ -34,6 +34,7 @@ struct FavoritesView: View {
                             .multilineTextAlignment(.center)
                     }
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }else{
                 if windowOrigin == .app {
                     VStack {
