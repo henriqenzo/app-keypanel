@@ -17,10 +17,6 @@ struct AquilesApp: App {
                 .environmentObject(appDelegate.panelManager)
         }
         .windowResizability(.contentSize)
-        
-        Settings {
-            EmptyView()
-        }
+        .windowStyle(.hiddenTitleBar)
     }
 }
-

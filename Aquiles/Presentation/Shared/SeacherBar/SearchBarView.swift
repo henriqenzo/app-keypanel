@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// Controla o visual da barra: se ela está no painel flutuante ou no app principal.
+//enum que diz se vai se comportar no painel ou no app normal
 enum SearchBarContext {
     case floatingPanel
     case app
@@ -16,11 +16,18 @@ enum SearchBarContext {
 /// componente da barra de pesquisa visual
 struct SearchBarView: View {
     
+    // @Bindable porque a barra precisa ler E escrever no viewModel
+    // Cada tela que usa essa view injeta sua PRÓPRIA instância de SearchViewModel (ver AppView/PanelContentView),
+    // então o estado de uma busca nunca vaza pra outra tela.
     @Bindable var viewModel: SearchViewModel
+    
     var context: SearchBarContext = .app
+    
+    // Define ONDE a busca vai filtrar (biblioteca inteira, uma categoria, ou favoritos).
     var scope: SearchScope = .library
     
-    // Controle do foco do teclado nativo do sistema
+    
+    //  Controle do foco do teclado nativo do sistema. Esse foco é LOCAL a esta view, e fica sincronizado (nos .onChange lá embaixo)
     @FocusState private var isTextFieldFocused: Bool
     
     // MARK: - Ajustes Visuais Dinâmicos
@@ -34,7 +41,7 @@ struct SearchBarView: View {
     }
     
     private var verticalPadding: CGFloat {
-        context == .floatingPanel ? 6 : 8
+        context == .floatingPanel ? 6 : 4
     }
     
     private var horizontalPadding: CGFloat {
@@ -51,20 +58,21 @@ struct SearchBarView: View {
             // Campo de digitação
             TextField(placeholder, text: $viewModel.searchText, onEditingChanged: { editing in
                 if editing {
-                    viewModel.isFocused = true
+                    viewModel.isSearchFieldFocused = true
                 }
             })
             .textFieldStyle(.plain)
             .font(.system(size: fontSize))
             .focused($isTextFieldFocused)
             .onSubmit {
-                viewModel.submitSearch(in: scope) // Busca ao apertar Enter
+                viewModel.submitSearch(in: scope) // Busca ao apertar Enter, usando o scope desta tela
             }
             
             // Botão "X" para limpar o texto (só aparece se tiver algo escrito)
             if viewModel.hasSearchText {
                 Button(action: {
                     viewModel.clearSearch()
+                    isTextFieldFocused = false // tira o foco do teclado ao limpar
                 }) {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: iconSize, weight: .medium))
@@ -84,22 +92,25 @@ struct SearchBarView: View {
                         .fill(.ultraThinMaterial)
                         .overlay(
                             Capsule()
-                                .strokeBorder(Color.secondary.opacity(0.15), lineWidth: 1)
+                                .strokeBorder(.primary, lineWidth: 1)
+                            //  .strokeBorder(Color.secondary.opacity(0.15), lineWidth: 1)
                         )
                 } else {
-                    // Estilo invisível/padrão para o app principal (janela do macOS)
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(Color.clear)
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(Color(nsColor: .controlBackgroundColor))
                         .overlay(
-                            RoundedRectangle(cornerRadius: 10)
-                                .strokeBorder(Color.clear, lineWidth: 1)
+                            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                .stroke(Color.primary, lineWidth: 1)
                         )
                 }
             }
+                .onTapGesture {
+                    // Clicar em qualquer parte do fundo da barra (não só no texto) também ativa o foco/histórico
+                    viewModel.isSearchFieldFocused = true
+                }
         )
         // MARK: - Compartilhamento de Posição da Barra
-        // Descobre o tamanho e a posição exata da barra na tela e envia essa informação
-        // para o PreferenceKey, permitindo posicionar o histórico flutuante logo abaixo dela.
+        // Descobre o tamanho e a posição exata da barra na tela, permitindo posicionar o histórico flutuante logo abaixo dela.
         .background(
             GeometryReader { proxy in
                 Color.clear
@@ -109,29 +120,75 @@ struct SearchBarView: View {
                     )
             }
         )
-        // Mantém o estado de foco do campo de texto e do ViewModel sempre sincronizados
+        // Mantém o estado de foco do campo de texto e do ViewModel sempre sincronizados.
         .onChange(of: isTextFieldFocused) { _, focused in
             if focused {
-                viewModel.isFocused = true
+                viewModel.isSearchFieldFocused = true
             }
         }
-        .onChange(of: viewModel.isFocused) { _, focused in
+        .onChange(of: viewModel.isSearchFieldFocused) { _, focused in
             if isTextFieldFocused != focused {
                 isTextFieldFocused = focused
             }
         }
-        // Garante que o foco seja ativado mesmo se o usuário clicar na bordinha da barra
-        .simultaneousGesture(
-            TapGesture().onEnded {
-                viewModel.isFocused = true
-            }
-        )
     }
     
     private var placeholder: String {
         context == .floatingPanel ? "Buscar" : "Buscar atalho"
     }
     
-    /// Nome do espaço de coordenadas usado para medir a posição da barra na tela.
+    //  pra saber exatamente onde a barra está, e assim posicionar o overlay de histórico logo abaixo dela.
     static let coordinateSpaceName = "aquilesSearchBarSpace"
+}
+
+// MARK: - Toolbar da Busca
+/// Título usado nas telas que possuem a Search Bar na toolbar.
+struct SearchScreenTitleToolbarItem: ToolbarContent {
+    let title: String
+    
+    var body: some ToolbarContent {
+        if #available(macOS 26.0, *) {
+            ToolbarItem(placement: .navigation) {
+                Text(title)
+                    .font(.system(size: 18, weight: .bold, design: .serif))
+                    .padding(.leading, 12)
+                    .fixedSize()
+            }
+            .sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItem(placement: .navigation) {
+                Text(title)
+                    .font(.title3.weight(.semibold))
+                    .fixedSize()
+            }
+        }
+    }
+}
+
+
+// É essa struct que efetivamente coloca a SearchBarView (context: .app) dentro da toolbar
+// nativa do macOS, em cada tela que chama .toolbar { SearchBarToolbarItem(...) } (ver ShortcutView e AppView).
+struct SearchBarToolbarItem: ToolbarContent {
+    let viewModel: SearchViewModel
+    let scope: SearchScope
+    var trailingPadding: CGFloat = 25
+    
+    var body: some ToolbarContent {
+        if #available(macOS 26.0, *) {
+            ToolbarItemGroup(placement: .primaryAction) {
+                Spacer()
+                SearchBarView(viewModel: viewModel, context: .app, scope: scope)
+                    .frame(width: 260)
+                    .padding(.trailing, trailingPadding)
+            }
+            .sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItemGroup(placement: .primaryAction) {
+                Spacer()
+                SearchBarView(viewModel: viewModel, context: .app, scope: scope)
+                    .frame(width: 260)
+                    .padding(.trailing, trailingPadding)
+            }
+        }
+    }
 }

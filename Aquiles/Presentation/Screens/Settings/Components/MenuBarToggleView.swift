@@ -26,13 +26,14 @@ struct MenuBarToggleView: View {
             Toggle("", isOn: $showMenuBarIcon)
                 .labelsHidden()
                 .toggleStyle(.switch)
-                .tint(.accentColor)
+                .tint(.toggleTint)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 16)
         .background(Color(NSColor.controlBackgroundColor).opacity(0.5)) 
     }
 }
+
 
 #Preview {
     struct PreviewWrapper: View {

@@ -1,61 +1,61 @@
 {
   "images" : [
     {
-      "filename" : "azul16.png",
+      "filename" : "Ícone keypanel 16.png",
       "idiom" : "mac",
       "scale" : "1x",
       "size" : "16x16"
     },
     {
-      "filename" : "azul32 1.png",
+      "filename" : "Ícone keypanel 32.png",
       "idiom" : "mac",
       "scale" : "2x",
       "size" : "16x16"
     },
     {
-      "filename" : "azul32.png",
+      "filename" : "Ícone keypanel 33.png",
       "idiom" : "mac",
       "scale" : "1x",
       "size" : "32x32"
     },
     {
-      "filename" : "azul64.png",
+      "filename" : "Ícone keypanel 64.png",
       "idiom" : "mac",
       "scale" : "2x",
       "size" : "32x32"
     },
     {
-      "filename" : "azul128.png",
+      "filename" : "Ícone keypanel 128.png",
       "idiom" : "mac",
       "scale" : "1x",
       "size" : "128x128"
     },
     {
-      "filename" : "azul256 1.png",
+      "filename" : "Ícone keypanel 256.png",
       "idiom" : "mac",
       "scale" : "2x",
       "size" : "128x128"
     },
     {
-      "filename" : "azul256.png",
+      "filename" : "Ícone keypanel 257.png",
       "idiom" : "mac",
       "scale" : "1x",
       "size" : "256x256"
     },
     {
-      "filename" : "iconeAzul.png",
+      "filename" : "Ícone keypanel 512.png",
       "idiom" : "mac",
       "scale" : "2x",
       "size" : "256x256"
     },
     {
-      "filename" : "azul512.png",
+      "filename" : "Ícone keypanel 513.png",
       "idiom" : "mac",
       "scale" : "1x",
       "size" : "512x512"
     },
     {
-      "filename" : "azul1024.png",
+      "filename" : "Ícone keypanel 1032.png",
       "idiom" : "mac",
       "scale" : "2x",
       "size" : "512x512"

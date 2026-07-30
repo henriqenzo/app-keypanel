@@ -6,7 +6,7 @@
 import SwiftUI
 
 struct MenuBarIconPickerView: View {
-
+    
     @Binding var selectedIcon: String
 
     let availableIcons = [
