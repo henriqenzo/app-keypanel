@@ -65,7 +65,6 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "2A194BF02FF55A7D00C32D35"
             BuildableName = "KeyPanelWidgetExtensionExtension.appex"
-            BlueprintName = "KeyPanelWidgetExtensionExtension"
             ReferencedContainer = "container:KeyPanel.xcodeproj">
          </BuildableReference>
       </RemoteRunnable>
