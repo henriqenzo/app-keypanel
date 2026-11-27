@@ -309,9 +309,9 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
-		E700AF682FFC30CD000DC128 /* DesignSystemApp */ = {
+		E700AF682FFC30CD000DC128 /* DesignSystem */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = DesignSystemApp;
+			path = DesignSystem;
 			sourceTree = "<group>";
 		};
 		E707C66330042DE3009D8B07 /* VideosOnboarding */ = {
@@ -450,7 +450,7 @@
 			isa = PBXGroup;
 			children = (
 				E707C66330042DE3009D8B07 /* VideosOnboarding */,
-				E700AF682FFC30CD000DC128 /* DesignSystemApp */,
+				E700AF682FFC30CD000DC128 /* DesignSystem */,
 				2AD0E1F72FEE1FCE008AB0FE /* Seed */,
 				2A8457082FE9A6F4003CF308 /* Assets.xcassets */,
 			);
@@ -563,7 +563,7 @@
 				2A8458182FEB097F003CF308 /* MenuBar */,
 				2A8458192FEB0988003CF308 /* FloatingPanel */,
 				2AD0E1F72FEE1FCE008AB0FE /* Seed */,
-				E700AF682FFC30CD000DC128 /* DesignSystemApp */,
+				E700AF682FFC30CD000DC128 /* DesignSystem */,
 				E707C66330042DE3009D8B07 /* VideosOnboarding */,
 			);
 			name = KeyPanel;

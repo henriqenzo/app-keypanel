@@ -19,7 +19,7 @@ struct KeyCombinationView: View {
                 if index < keys.count - 1 {
                     Text("+")
                         .font(.title3)
-                        .foregroundColor(.primary)
+                        .foregroundStyle(Color.DS.Content.primary)
                 }
             }
         }

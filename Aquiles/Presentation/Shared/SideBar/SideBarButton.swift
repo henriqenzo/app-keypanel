@@ -16,28 +16,14 @@ struct SideBarButton: View{
     
     @State private var isHovered = false
     
-    @Environment(\.colorScheme) private var colorScheme
-    
-    private var selectedBackground: Color {
-        colorScheme == .dark ? .white : .black
+    // Figma › Sidebar Button: selecionado = Background/Emphasis + Content/Inverse;
+    // padrão = transparente + Content/Primary. Contorno sempre Border/Strong.
+    private var background: Color {
+        isSelected ? Color.DS.Background.emphasis : .clear
     }
 
-    private var selectedForeground: Color {
-        colorScheme == .dark ? .black : .white
-    }
-
-    private var normalBackground: Color {
-        colorScheme == .dark
-            ? Color.black
-            : Color.white
-    }
-
-    private var normalForeground: Color {
-        .primary
-    }
-
-    private var borderColor: Color {
-        .primary
+    private var foreground: Color {
+        isSelected ? Color.DS.Content.inverse : Color.DS.Content.primary
     }
     
     var body: some View{
@@ -60,16 +46,16 @@ struct SideBarButton: View{
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .frame(width: 234, height: 44)
-            .foregroundStyle(isSelected ? selectedForeground : normalForeground)
+            .foregroundStyle(foreground)
             .background(
                 RoundedRectangle(cornerRadius: 10)
-                    .fill(isSelected ? selectedBackground : normalBackground)
-                
+                    .fill(background)
             )
             .overlay{
                 RoundedRectangle(cornerRadius: 10)
-                    .stroke(colorScheme == .dark ? Color.white : Color.black, lineWidth: 1)
+                    .stroke(Color.DS.Border.strong, lineWidth: DS.BorderWidth.regular)
             }
+            .contentShape(RoundedRectangle(cornerRadius: 10))
         }
         .buttonStyle(.plain)
         .scaleEffect(isHovered ? 1.02 : 1)

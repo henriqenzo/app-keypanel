@@ -22,6 +22,8 @@ struct DailyShortcutWidgetView: View {
                     HStack {
                         Text(shortcut.name)
                             .font(.system(size: 14, weight: .bold))
+                            .foregroundStyle(.primary)
+                            .widgetAccentable()
                             .minimumScaleFactor(0.6)
                         
                         Spacer()
@@ -35,7 +37,7 @@ struct DailyShortcutWidgetView: View {
                     
                     Text(shortcut.shortcutDescription ?? "")
                         .font(.system(size: 12))
-                        .opacity(0.5)
+                        .foregroundStyle(.secondary)
                         .lineLimit(nil)
                         .multilineTextAlignment(.leading)
                         .minimumScaleFactor(0.5)
@@ -56,6 +58,8 @@ struct DailyShortcutWidgetView: View {
                     HStack {
                         Text(shortcut.name)
                             .font(.system(size: 14, weight: .bold))
+                            .foregroundStyle(.primary)
+                            .widgetAccentable()
                         
                         Spacer()
                         
@@ -68,9 +72,8 @@ struct DailyShortcutWidgetView: View {
                     
                     Text(shortcut.shortcutDescription ?? "")
                         .font(.system(size: 12))
-                        .opacity(0.5)
+                        .foregroundStyle(.secondary)
                         .lineLimit(nil)
-                        .multilineTextAlignment(.leading)
                         .multilineTextAlignment(.leading)
                     
                     KeyCombinationView(keys: shortcut.keyCombination.parseKeyCombination())

@@ -61,19 +61,8 @@ struct OnboardView: View {
                         withAnimation { viewModel.previousStep() }
                     }) {
                         Text("Voltar")
-                            .font(OnboardDesignSystem.buttonFont)
-                            .foregroundColor(.primary)
-                            .padding(.vertical, 8)
-                            .frame(minWidth: 120)
-                            .background(Color.clear)
-                            .clipShape(Capsule())
-                            .overlay(
-                                Capsule()
-                                    .stroke(Color.black, lineWidth: 1)
-                            )
-                            .contentShape(Capsule())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(DSButtonStyle(hierarchy: .secondary, font: OnboardDesignSystem.buttonFont))
                 }
                 
                 Spacer()
@@ -82,14 +71,8 @@ struct OnboardView: View {
                     withAnimation { viewModel.nextStep() }
                 }) {
                     Text(viewModel.isLastStep ? "Começar a usar" : "Continuar")
-                        .font(OnboardDesignSystem.buttonFont)
-                        .foregroundColor(.white)
-                        .padding(.vertical, 8)
-                        .frame(minWidth: 120)
-                        .background(Color.black)
-                        .clipShape(Capsule())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(DSButtonStyle(hierarchy: .primary, font: OnboardDesignSystem.buttonFont))
             }
             .padding(.horizontal, 48)
             .padding(.bottom, 32)
@@ -103,6 +86,7 @@ struct OnboardView: View {
     private var textGroup: some View {
         Text(viewModel.currentStep.title)
             .font(OnboardDesignSystem.titleFont)
+            .foregroundStyle(Color.DS.Content.primary)
             .multilineTextAlignment(.leading)
             // Impede as reticências e garante que quebre linhas se necessário
             .fixedSize(horizontal: false, vertical: true)
@@ -112,7 +96,7 @@ struct OnboardView: View {
         
         Text(viewModel.currentStep.description)
             .font(OnboardDesignSystem.descriptionFont)
-            .foregroundColor(.secondary)
+            .foregroundStyle(Color.DS.Content.secondary)
             .multilineTextAlignment(.leading)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)

@@ -28,18 +28,15 @@ struct SearchHistoryOverlayView: View {
         .frame(maxHeight: 280)
         .fixedSize(horizontal: false, vertical: true)
         .background(
-                    RoundedRectangle(cornerRadius: 12)
-                        .fill(.ultraThinMaterial) // O material de vidro fosco mais fino e transparente do sistema
-                )
-                .background(
-                    RoundedRectangle(cornerRadius: 12)
-                        .fill(Color(nsColor: .windowBackgroundColor)) // Apenas uma névoa mínima para dar contraste no modo claro/escuro
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .strokeBorder(Color.primary.opacity(0.06), lineWidth: 1) // Bordinha ultra fina quase imperceptível, igual ao protótipo
-                )
+            RoundedRectangle(cornerRadius: 12)
+                .fill(Color.DS.Background.surface)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 12)
+                .strokeBorder(Color.DS.Border.subtle, lineWidth: DS.BorderWidth.regular) // Bordinha ultra fina, igual ao protótipo
+        )
         .compositingGroup()
+        .shadow(color: Color.DS.Effect.shadowMedium, radius: 8, x: 0, y: 4)
     }
 }
 

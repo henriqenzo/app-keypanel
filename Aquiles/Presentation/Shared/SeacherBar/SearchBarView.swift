@@ -53,7 +53,7 @@ struct SearchBarView: View {
             // Ícone de Lupa
             Image(systemName: "magnifyingglass")
                 .font(.system(size: iconSize, weight: .medium))
-                .foregroundColor(.secondary)
+                .foregroundStyle(Color.DS.Icon.primary)
             
             // Campo de digitação
             TextField(placeholder, text: $viewModel.searchText, onEditingChanged: { editing in
@@ -63,6 +63,7 @@ struct SearchBarView: View {
             })
             .textFieldStyle(.plain)
             .font(.system(size: fontSize))
+            .foregroundStyle(Color.DS.Content.primary)
             .focused($isTextFieldFocused)
             .onSubmit {
                 viewModel.submitSearch(in: scope) // Busca ao apertar Enter, usando o scope desta tela
@@ -76,7 +77,7 @@ struct SearchBarView: View {
                 }) {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: iconSize, weight: .medium))
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(Color.DS.Icon.primary)
                 }
                 .buttonStyle(.plain)
                 .help("Limpar busca")
@@ -89,18 +90,17 @@ struct SearchBarView: View {
                 if context == .floatingPanel {
                     // Estilo em formato de pílula para o painel flutuante
                     Capsule()
-                        .fill(.ultraThinMaterial)
+                        .fill(Color.DS.Background.field)
                         .overlay(
                             Capsule()
-                                .strokeBorder(.primary, lineWidth: 1)
-                            //  .strokeBorder(Color.secondary.opacity(0.15), lineWidth: 1)
+                                .strokeBorder(Color.DS.Border.strong, lineWidth: DS.BorderWidth.regular)
                         )
                 } else {
                     RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .fill(Color(nsColor: .controlBackgroundColor))
+                        .fill(Color.DS.Background.surface)
                         .overlay(
                             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                .stroke(Color.primary, lineWidth: 1)
+                                .stroke(Color.DS.Border.strong, lineWidth: DS.BorderWidth.regular)
                         )
                 }
             }

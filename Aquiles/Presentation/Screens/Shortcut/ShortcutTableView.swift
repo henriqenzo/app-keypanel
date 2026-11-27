@@ -17,13 +17,15 @@ struct ShortcutTableView: View {
                 Text("Ação do atalho")
                     .font(.system(size: 12))
                     .fontWeight(.bold)
+                    .foregroundStyle(Color.DS.Content.primarySoft)
             ) { shortcut in
                 VStack(alignment: .leading, spacing: 4) {
                     Text(shortcut.name)
                         .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(Color.DS.Content.primary)
                     Text(shortcut.shortcutDescription ?? "")
                         .font(.system(size: 10))
-                        .foregroundStyle(.primary.opacity(0.5))
+                        .foregroundStyle(Color.DS.Content.secondary)
                 }
             }
             .width(min: 200)
@@ -31,7 +33,7 @@ struct ShortcutTableView: View {
                 Text("Teclas")
                     .font(.system(size: 12))
                     .fontWeight(.medium)
-                    .foregroundStyle(.primary.opacity(0.5))
+                    .foregroundStyle(Color.DS.Content.secondary)
             ) { shortcut in
                 let keysArray = shortcut.keyCombination.parseKeyCombination()
                 KeyCombinationView(keys: keysArray)
@@ -41,13 +43,15 @@ struct ShortcutTableView: View {
                 Text("Favorito")
                     .font(.system(size: 12))
                     .fontWeight(.medium)
-                    .foregroundStyle(.primary.opacity(0.5))
+                    .foregroundStyle(Color.DS.Content.secondary)
             ) { shortcut in
                 FavoriteButtonView(viewModel: AppContainer.shared.makeFavoriteButtonViewModel(shortcutId: shortcut.id))
             }
             .width(80)
         }
         .scrollIndicators(.hidden, axes: .horizontal)
+        // Deixa o fundo da janela (Background/Window) aparecer atrás das linhas, como no Figma
+        .scrollContentBackground(.hidden)
     }
 }
 

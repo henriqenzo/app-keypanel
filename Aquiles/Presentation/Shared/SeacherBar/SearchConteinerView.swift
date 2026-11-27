@@ -66,16 +66,18 @@ struct SearchContentView: View {
             VStack(spacing: 4){
                 
                 Image("semAtalhos")
-                
+                    .renderingMode(.template)
+                    .foregroundStyle(Color.DS.Content.primary)
+
                 Text("Nenhum atalho encontrado.")
                     .font(.system(size: 16,
                                    weight: .bold,
                                    design: .serif))
-                    .foregroundStyle(.secondary)
-                
+                    .foregroundStyle(Color.DS.Content.secondary)
+
                 Text("Verifique a ortografia ou tente pesquisar usando termos mais simples.")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.DS.Content.secondary)
                     .multilineTextAlignment(.center)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
@@ -104,7 +106,7 @@ struct SearchContentView: View {
                 // Contador de resultados também vem direto de searchViewModel.results.count
                 Text("\(searchViewModel.results.count) resultado\(searchViewModel.results.count == 1 ? "" : "s") encontrado\(searchViewModel.results.count == 1 ? "" : "s")")
                     .font(.subheadline)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(Color.DS.Content.secondary)
                     .padding(.horizontal, 16)
                     .padding(.top, showsResultsHeader ? 0 : 16)
                     .padding(.bottom, 8)
@@ -127,7 +129,7 @@ struct SearchHistoryListView: View {
             // Mensagem caso o histórico esteja limpo
             Text("Explore a biblioteca para começar a buscar atalhos.")
                 .font(.caption)
-                .foregroundColor(.secondary)
+                .foregroundStyle(Color.DS.Content.secondary)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
         } else {
@@ -141,10 +143,10 @@ struct SearchHistoryListView: View {
                         HStack(spacing: 8) {
                             Image(systemName: "clock.arrow.circlepath")
                                 .font(.system(size: context == .floatingPanel ? 11 : 12))
-                                .foregroundColor(.secondary)
+                                .foregroundStyle(Color.DS.Content.secondary)
                             Text(item.query)
                                 .font(.system(size: 13))
-                                .foregroundColor(.primary)
+                                .foregroundStyle(Color.DS.Content.primary)
                             Spacer()
                         }
                         .padding(.horizontal, 16)

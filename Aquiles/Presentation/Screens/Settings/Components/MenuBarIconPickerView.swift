@@ -20,6 +20,7 @@ struct MenuBarIconPickerView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Escolher ícone da menu bar")
+                .foregroundStyle(Color.DS.Content.primarySoft)
 
             HStack(spacing: 8) {
                 ForEach(availableIcons, id: \.self) { iconName in
@@ -29,15 +30,20 @@ struct MenuBarIconPickerView: View {
                         Image(systemName: iconName)
                             .font(.system(size: 16, weight: .semibold))
 
-                            .foregroundColor(selectedIcon == iconName ? Color(NSColor.windowBackgroundColor) : .primary)
+                            .foregroundStyle(Color.DS.Content.primary)
                             .frame(width: 32, height: 32)
-
-                            .background(selectedIcon == iconName ? Color.primary : Color.clear)
-                            .cornerRadius(8)
+                            // Figma › Status Bar Icon Option: selecionado = Background/Selected + Border/Strong;
+                            // padrão = transparente + Border/Medium
+                            .background(selectedIcon == iconName ? Color.DS.Background.selected : Color.clear)
+                            .cornerRadius(DS.Radius.l)
                             .overlay(
-                                RoundedRectangle(cornerRadius: 8)
-                                    .stroke(Color.primary, lineWidth: selectedIcon == iconName ? 0 : 1.5)
+                                RoundedRectangle(cornerRadius: DS.Radius.l)
+                                    .stroke(
+                                        selectedIcon == iconName ? Color.DS.Border.strong : Color.DS.Border.medium,
+                                        lineWidth: DS.BorderWidth.regular
+                                    )
                             )
+                            .contentShape(RoundedRectangle(cornerRadius: DS.Radius.l))
                     }
                     .buttonStyle(.plain)
                 }
