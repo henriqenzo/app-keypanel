@@ -28,7 +28,7 @@ struct PanelContentView: View {
                     panelManager.closePanel()
                 } label: {
                     Image(systemName: "x.circle.fill")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.DS.Content.secondary)
                 }
                 .buttonStyle(.plain)
                 
@@ -41,6 +41,7 @@ struct PanelContentView: View {
                     panelManager.showApp()
                 } label: {
                     Image(systemName: "house")
+                        .foregroundStyle(Color.DS.Icon.primary)
                 }
                 .buttonStyle(.plain)
             }
@@ -52,6 +53,8 @@ struct PanelContentView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
         .frame(width: 400, height: 300, alignment: .top)
+        // Figma › Material/Popover: branco sólido no claro, #1E1E20 a 94% no escuro (deixa o blur aparecer de leve)
+        .background(Color.DS.Material.popover)
         .background(.ultraThinMaterial)
         .cornerRadius(16)
         // Clicar em qualquer lugar do painel (fora da barra) fecha o histórico flutuante, se estiver aberto
@@ -102,13 +105,14 @@ struct PanelContentView: View {
                 } label: {
                     Text("Recomendações")
                         .font(.system(size: 14, weight: .semibold, design: .serif))
-                        .foregroundColor(selectedMenu == 0 ? .white : .secondary)
+                        .foregroundStyle(selectedMenu == 0 ? Color.DS.Content.inverse : Color.DS.Content.secondary)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 6)
                         .background(
                             RoundedRectangle(cornerRadius: 6)
-                                .fill(selectedMenu == 0 ? Color.black : Color.clear)
+                                .fill(selectedMenu == 0 ? Color.DS.Background.emphasis : Color.clear)
                         )
+                        .contentShape(RoundedRectangle(cornerRadius: 6))
                 }
                 .buttonStyle(.plain)
 
@@ -117,13 +121,14 @@ struct PanelContentView: View {
                 } label: {
                     Text("Favoritos")
                         .font(.system(size: 14, weight: .semibold, design: .serif))
-                        .foregroundColor(selectedMenu == 1 ? .white : .secondary)
+                        .foregroundStyle(selectedMenu == 1 ? Color.DS.Content.inverse : Color.DS.Content.secondary)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 6)
                         .background(
                             RoundedRectangle(cornerRadius: 6)
-                                .fill(selectedMenu == 1 ? Color.black : Color.clear)
+                                .fill(selectedMenu == 1 ? Color.DS.Background.emphasis : Color.clear)
                         )
+                        .contentShape(RoundedRectangle(cornerRadius: 6))
                 }
                 .buttonStyle(.plain)
             }
@@ -131,7 +136,7 @@ struct PanelContentView: View {
             .padding(.top, 8)
             .padding(.bottom, 12)
 
-            Divider()
+            DSDivider()
                 .padding(.horizontal, 20)
 
             if selectedMenu == 0 {

@@ -23,7 +23,8 @@ struct FavoriteButtonView: View{
                 
                 Image(systemName: viewModel.isFavorited ? "star.fill" : "star")
                     .font(.system(size: 14, weight: .medium))
-                    .foregroundColor(viewModel.isFavorited ? .primary : .secondary)
+                    // Figma › Favorite: estrela cheia e vazia usam Content/Primary
+                    .foregroundStyle(Color.DS.Content.primary)
             }
             .padding(6)
             .frame(maxWidth: .infinity)

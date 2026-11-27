@@ -19,7 +19,7 @@ struct RecommendedView: View {
                     
                     // Verifica se não é o último item da lista para desenhar o divisor
                     if shortcut.id != viewModel.recommendedShortcuts.last?.id {
-                        Divider()
+                        DSDivider()
                             .padding(.horizontal, 20)
                     }
                 }

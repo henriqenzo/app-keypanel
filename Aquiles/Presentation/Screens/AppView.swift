@@ -55,6 +55,11 @@ struct AppView: View {
                         Spacer()
                     }
                     .padding(8)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    // Figma › Material/Sidebar: cobre o vidro padrão do sistema (que puxa a cor do
+                    // papel de parede) com o cinza do protótipo. ignoresSafeArea estende por baixo
+                    // da área dos botões da janela.
+                    .background(Color.DS.Material.sidebar.ignoresSafeArea())
                     .navigationSplitViewColumnWidth(258)
                     
                 } detail: {
@@ -64,6 +69,8 @@ struct AppView: View {
                 .frame(minWidth: 650, minHeight: 400)
             }
         }
+        // Figma › Background/Window: fundo base da janela (claro #F4F4F4 / escuro #1C1C1E)
+        .containerBackground(Color.DS.Background.window, for: .window)
         .background(
              WindowAccessor { window in
                  panelManager.appWindow = window

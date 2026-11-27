@@ -15,12 +15,12 @@ struct KeyView: View {
         ZStack {
             Rectangle()
                 .frame(width: 22, height: 22)
-                .foregroundStyle(.primary)
+                .foregroundStyle(Color.DS.Key.background)
                 .cornerRadius(4)
             
             Text(keyString.displayValue)
                 .font(.system(size: keyString.fontSize, weight: .medium))
-                .foregroundStyle(.background)
+                .foregroundStyle(Color.DS.Key.label)
         }
     }
 }

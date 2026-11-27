@@ -9,7 +9,6 @@ import SwiftUI
 
 struct CategoriesView: View {
     
-    @Environment(\.colorScheme) var colorScheme
     @State private var viewModel: CategoriesViewModel = AppContainer.shared.makeCategoriesViewModel()
     
     var body: some View {
@@ -20,8 +19,7 @@ struct CategoriesView: View {
                         NavigationLink(value: category) {
                             CategoryCardView(
                                 category: category,
-                                imageName: imageName(for: category.name),
-                                colorScheme: colorScheme
+                                imageName: imageName(for: category.name)
                             )
                         }
                         .buttonStyle(.plain)
@@ -63,7 +61,6 @@ private struct CategoryCardView: View{
     
     let category: Category
     let imageName: String
-    let colorScheme: ColorScheme
     
     @State private var isHovered = false
     
@@ -71,7 +68,7 @@ private struct CategoryCardView: View{
         
         ZStack(alignment: .bottomLeading){
             Rectangle()
-                .fill(colorScheme == .dark ? Color.black : Color.white)
+                .fill(Color.DS.Background.surface)
             
             VStack(alignment: .leading, spacing: 0){
                 Image(imageName)
@@ -79,13 +76,13 @@ private struct CategoryCardView: View{
                     .aspectRatio(contentMode: .fit)
                     .frame(width: 196, height: 73)
                     .frame(maxWidth: .infinity, alignment: .center)
-                    .foregroundColor(.primary)
+                    .adaptiveLineArt()
                 
                 Spacer()
                 
                 Text(category.name)
                     .font(.system(size: 16, weight: .regular, design: .default))
-                    .foregroundColor(.primary)
+                    .foregroundStyle(Color.DS.Content.primary)
                     .multilineTextAlignment(.leading)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
@@ -97,15 +94,36 @@ private struct CategoryCardView: View{
         .cornerRadius(15)
         .overlay(
             RoundedRectangle(cornerRadius: 15)
-                .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                .stroke(Color.DS.Border.subtle, lineWidth: DS.BorderWidth.regular)
         )
-        .shadow(color: Color.black.opacity(isHovered ? 0.16 : 0.08), radius: isHovered ? 14 : 8, x: 0, y: isHovered ? 8 : 4)
+        .shadow(color: isHovered ? Color.DS.Effect.cardShadowRaised : Color.DS.Effect.cardShadow, radius: isHovered ? 14 : 8, x: 0, y: isHovered ? 8 : 4)
         .scaleEffect(isHovered ? 1.03 : 1.0)
         .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isHovered)
         .onHover { hovering in
             isHovered = hovering
         }
     }
+}
+
+// As ilustrações das categorias são PNGs de traço preto sobre fundo BRANCO opaco.
+// No claro, `.multiply` faz o branco "sumir" sobre a superfície do card.
+// No escuro, inverte (traço branco sobre preto) e `.screen` faz o preto sumir,
+// igual ao protótipo escuro do Figma. Quando houver versões das imagens com fundo
+// transparente (ou variantes dark no asset catalog), este modificador pode sair.
+private struct AdaptiveLineArt: ViewModifier {
+    @Environment(\.colorScheme) private var colorScheme
+
+    func body(content: Content) -> some View {
+        if colorScheme == .dark {
+            content.colorInvert().blendMode(.screen)
+        } else {
+            content.blendMode(.multiply)
+        }
+    }
+}
+
+private extension View {
+    func adaptiveLineArt() -> some View { modifier(AdaptiveLineArt()) }
 }
 
 #Preview {

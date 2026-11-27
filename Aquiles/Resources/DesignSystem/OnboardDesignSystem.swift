@@ -1,5 +1,5 @@
 //
-//  Typography.swift
+//  OnboardDesignSystem.swift
 //  Aquiles
 //
 //  Created by Késia Silva Viana on 02/07/26.
@@ -18,7 +18,7 @@ struct OnboardDesignSystem {
     // MARK: - Cores e Estilos do Container Central
     static let stepContainerWidth: CGFloat = 400
     static let stepContainerHeight: CGFloat = 280
-    static let containerBackground: Color = Color(NSColor.windowBackgroundColor)
-    static let containerCornerRadius: CGFloat = 12
-    static let containerStrokeColor: Color = Color.gray.opacity(0.2)
+    static let containerBackground: Color = Color.DS.Background.surface
+    static let containerCornerRadius: CGFloat = DS.Radius.xl2
+    static let containerStrokeColor: Color = Color.DS.Border.subtle
 }

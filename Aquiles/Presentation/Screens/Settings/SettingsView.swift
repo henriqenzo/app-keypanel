@@ -24,14 +24,14 @@ struct SettingsView: View {
                         viewModel.save()
                     }
                 
-                Divider()
+                DSDivider()
                 
                 MenuBarToggleView(showMenuBarIcon: $bindings.showMenuBarIcon)
                     .onChange(of: viewModel.showMenuBarIcon) { oldValue, newValue in
                         viewModel.save()
                     }
                 
-                Divider()
+                DSDivider()
                 
                 LaunchAtLoginToggleView(launchAtLogin: $bindings.launchAtLogin)
                     .onChange(of: viewModel.launchAtLogin) { oldValue, newValue in
@@ -39,7 +39,7 @@ struct SettingsView: View {
                         viewModel.save()
                     }
                 
-                Divider()
+                DSDivider()
                 
                 // Permite ao usuário revisitar o onboarding sempre que quiser,
                 // por exemplo pra relembrar algum atalho ou funcionalidade do app.

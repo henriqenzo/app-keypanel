@@ -22,15 +22,18 @@ struct FavoritesView: View {
                 ContentUnavailableView{
                     VStack{
                         Image("semFavoritos")
+                            .renderingMode(.template)
+                            .foregroundStyle(Color.DS.Content.primary)
                         
                         Text("Sua lista está vazia.")
                             .font(.system(size: 16,
                                            weight: .bold,
                                            design: .serif))
+                            .foregroundStyle(Color.DS.Content.primary)
                         
                         Text("Toque no ícone de estrela ao lado de qualquer ação do atalho para guardá-lo aqui.")
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.DS.Content.secondary)
                             .multilineTextAlignment(.center)
                     }
                 }
@@ -48,7 +51,7 @@ struct FavoritesView: View {
                                 .padding(.horizontal, 20)
                                 
                                 if shortcut.id != viewModel.favoriteShortcuts.last?.id {
-                                    Divider()
+                                    DSDivider()
                                         .padding(.horizontal, 20)
                                 }
                             }
